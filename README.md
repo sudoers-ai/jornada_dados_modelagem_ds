@@ -391,6 +391,35 @@ O banco tem três *schemas* que importam:
 
 ---
 
+## 📺 Recursos complementares
+
+Vídeos do canal da Sudoers que explicam a base do que esta disciplina põe em
+prática. São opcionais: assista antes da etapa indicada.
+
+**Antes de começar**
+- [Diferenças entre BI e Data Science](https://www.youtube.com/watch?v=hjhMhx9cqEM&list=PLG3GQy8QFLFg) (3 min) — por que o DW não basta para treinar um modelo  
+- [Metodologia CRISP-DM](https://www.youtube.com/watch?v=lYmb30gK3DU&list=PLG3GQy8QFLFg) (29 min) — onde a preparação dos dados entra num projeto  
+- [Python - Introdução, manipulação e visualização de dados no Pandas](https://www.youtube.com/watch?v=DMOymoucCLc&list=PLD3-a_5KsN3kGMyVbxtoaioFqmJd4mgHP) (25 min) — se o pandas ainda não é natural para você  
+
+**Antes da etapa 2 — o notebook herdado**
+- [Avaliação de Modelos](https://www.youtube.com/watch?v=nLCIvI3KPtw&list=PLG3GQy8QFLFg) (11 min) — como saber se um modelo é bom  
+- [Matriz de Confusão para Classificação](https://www.youtube.com/watch?v=3Ssae0I67YA&list=PLG3GQy8QFLFg) (8 min) — acertos e erros, lado a lado  
+- [Curva ROC](https://www.youtube.com/watch?v=Td-1KXaLD88&list=PLG3GQy8QFLFg) (7 min) — de onde vem o AUC do notebook  
+- [O que é Overfitting?](https://www.youtube.com/watch?v=Pixx1TFsshg&list=PLG3GQy8QFLFg) (3 min) — uma causa comum de número bom demais. A desta etapa é **outra**: descubra qual  
+
+**Antes da etapa 4 — a tabela de treino**
+- [Modelagem Supervisionada - Classificação](https://www.youtube.com/watch?v=iOxAR-nNzsw&list=PLG3GQy8QFLFg) (6 min) — o tipo de problema do antifraude  
+- [Validação Cruzada](https://www.youtube.com/watch?v=_0CxkzVyFBM&list=PLG3GQy8QFLFg) (6 min) — como se valida um modelo  
+
+**Antes da etapa 6 — a série temporal**
+- [Modelagem Supervisionada - Regressão](https://www.youtube.com/watch?v=eKaOJot51bM&list=PLG3GQy8QFLFg) (10 min) — prever um número, e não uma classe  
+
+O curso completo: [Curso do Data Science até o Machine Learning](https://www.youtube.com/playlist?list=PLG3GQy8QFLFg).
+
+Deixe seu like e comentário nos vídeos do YouTube, isso ajuda e incentiva nosso trabalho.
+
+---
+
 ## 📚 Material de apoio
 
 * [📐 Do star schema à tabela de treino](./docs/modelagem.md) — o texto que explica o **porquê** de tudo
