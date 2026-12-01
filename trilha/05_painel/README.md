@@ -39,8 +39,10 @@ tabela.
    devolvidos não contam; a janela de 3 meses só olha para trás) e rode.
 5. Rode a conferência e a seção 5.5, que usa o painel.
 
+<!-- teste: make testar-trilha args="--notebook 05" -->
 ## ✅ A prova
 
+<!-- rodar: shell -->
 ```bash
 make conferir t=ds_cliente_mes
 ```
@@ -54,6 +56,37 @@ make conferir t=ds_cliente_mes
 
 ✅ analytics.ds_cliente_mes conferida. Etapa 5 concluída!
 ```
+
+## ✔️ Confira a etapa 5
+
+Feche a etapa com a conferência da trilha. No terminal, na pasta do repositório:
+
+<!-- rodar: shell -->
+```bash
+make conferir e=5
+```
+
+```text
+Conferindo a etapa 5 - Painel cliente × mês (trilha/05_painel/README.md)
+
+  ✅ a tabela existe
+  ✅ as 7 colunas do modelo estão lá, com os tipos certos
+  ✅ grão: 1 linha por (id_pessoa, mes), nenhuma repetida
+  ✅ linhas: 2.500 (esperado 2.500)
+  ✅ conteúdo: as 5 colunas batem com a referência, linha a linha
+
+✅ Etapa 5 conferida. Roteiro seguinte: trilha/06_serie_temporal/README.md
+```
+
+São as mesmas cinco linhas do `make conferir t=ds_cliente_mes`: o que esta etapa deixa no
+ambiente é a tabela, então conferir a etapa é conferir a tabela. O que muda é o
+formato, igual em todas as etapas, e a última linha, que diz qual é o roteiro seguinte.
+
+Saiu algum ❌? Cada um diz o que está diferente e, quando dá, mostra um exemplo e uma
+dica. Corrija no notebook, rode a célula de novo e confira outra vez: o comando não mexe
+no seu trabalho, então pode ser repetido quantas vezes você quiser. (Quando há ❌, a
+última linha é `make: *** [...] Error 1`: é só o `make` avisando que a conferência não
+passou.)
 
 ## 🆘 Se deu errado
 
@@ -71,6 +104,7 @@ make conferir t=ds_cliente_mes
 * [ ] Sei por que o `LEAD` só funciona com a grade completa
 * [ ] Sei por que se usam só meses completos
 * [ ] `make conferir t=ds_cliente_mes` deu ✅
+* [ ] `make conferir e=5` termina com **✅ Etapa 5 conferida**
 
 ---
 

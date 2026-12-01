@@ -40,8 +40,10 @@ caminhão.
 5. Rode a 6.5: a mesma série no formato **longo** e no **largo** (`pivot`), e o gráfico
    semanal.
 
+<!-- teste: make testar-trilha args="--notebook 06" -->
 ## ✅ A prova
 
+<!-- rodar: shell -->
 ```bash
 make conferir t=ds_peso_dia
 ```
@@ -55,6 +57,37 @@ make conferir t=ds_peso_dia
 
 ✅ analytics.ds_peso_dia conferida. Etapa 6 concluída!
 ```
+
+## ✔️ Confira a etapa 6
+
+Feche a etapa com a conferência da trilha. No terminal, na pasta do repositório:
+
+<!-- rodar: shell -->
+```bash
+make conferir e=6
+```
+
+```text
+Conferindo a etapa 6 - Série temporal do peso (trilha/06_serie_temporal/README.md)
+
+  ✅ a tabela existe
+  ✅ as 10 colunas do modelo estão lá, com os tipos certos
+  ✅ grão: 1 linha por (data, id_transportadora), nenhuma repetida
+  ✅ linhas: 895 (esperado 895)
+  ✅ conteúdo: as 8 colunas batem com a referência, linha a linha
+
+✅ Etapa 6 conferida. Roteiro seguinte: trilha/07_rotulo_por_regra/README.md
+```
+
+São as mesmas cinco linhas do `make conferir t=ds_peso_dia`: o que esta etapa deixa no
+ambiente é a tabela, então conferir a etapa é conferir a tabela. O que muda é o
+formato, igual em todas as etapas, e a última linha, que diz qual é o roteiro seguinte.
+
+Saiu algum ❌? Cada um diz o que está diferente e, quando dá, mostra um exemplo e uma
+dica. Corrija no notebook, rode a célula de novo e confira outra vez: o comando não mexe
+no seu trabalho, então pode ser repetido quantas vezes você quiser. (Quando há ❌, a
+última linha é `make: *** [...] Error 1`: é só o `make` avisando que a conferência não
+passou.)
 
 ## 🆘 Se deu errado
 
@@ -72,6 +105,7 @@ make conferir t=ds_peso_dia
 * [ ] Sei montar a grade dia × transportadora
 * [ ] Sei a diferença entre formato longo e largo, e quando usar cada um
 * [ ] `make conferir t=ds_peso_dia` deu ✅
+* [ ] `make conferir e=6` termina com **✅ Etapa 6 conferida**
 
 ---
 

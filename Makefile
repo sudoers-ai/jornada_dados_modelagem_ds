@@ -4,6 +4,10 @@
 #   make ajuda      lista tudo
 #
 # Todo `make` corresponde a comandos `docker` (veja docs/comandos.md).
+#
+# Dois atalhos acompanham a trilha inteira:
+#   make status          onde eu parei?  (os servicos e o resumo de cada etapa)
+#   make conferir e=N    fiz certo?      (uma etapa, item por item)
 # ==========================================================================
 .DEFAULT_GOAL := ajuda
 SHELL := /bin/bash
@@ -27,8 +31,11 @@ ajuda:  ## mostra esta ajuda
 	@echo ""
 	@echo "  Liga Sudoers - Modelagem de Dados para Cientistas de Dados"
 	@echo "  ---------------------------------------------------------------"
-	@grep -E '^[a-zA-Z0-9_-]+:.*?## .*$$' $(MAKEFILE_LIST) \
+	@grep -hE '^[a-zA-Z0-9_-]+:.*?## .*$$' $(MAKEFILE_LIST) \
 	  | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[1m%-16s\033[0m %s\n", $$1, $$2}'
+	@echo ""
+	@echo "  Etapas do make conferir e=N: 0 ambiente, 1 conhecer o DW, 2 notebook herdado,"
+	@echo "  3 feature table, 4 tabela de treino, 5 painel, 6 serie temporal, 7 rotulo por regra"
 	@echo ""
 
 # ---------------------------------------------------------------- ambiente
@@ -42,15 +49,16 @@ subir:       ## sobe o banco e o JupyterLab, e carrega o DW na primeira vez
 	@$(NO_JUPYTER) bash carga/carregar.sh
 	@echo ""
 	@echo "  Tudo no ar. Abra o JupyterLab: http://localhost:$${PORTA_JUPYTER:-8899}"
-	@echo "  e continue em trilha/01_conhecer_o_dw/README.md"
+	@echo "  Primeira vez? Continue em trilha/01_conhecer_o_dw/README.md"
+	@echo "  Voltando?     make status mostra onde voce parou"
 	@echo ""
 
 carregar:    ## carrega o DW (args=--limpar apaga TUDO e carrega de novo)
 	@bash scripts/esperar.sh
 	@$(NO_JUPYTER) bash carga/carregar.sh $(args)
 
-status:      ## mostra o estado dos containers
-	@$(DC) ps -a --format 'table {{.Name}}\t{{.Service}}\t{{.Status}}'
+status:      ## onde eu parei? os servicos e o que ja foi feito em cada etapa
+	@bash scripts/status.sh
 
 derruba:     ## para os containers (MANTEM os dados e o seu trabalho)
 	$(DC) down
@@ -80,9 +88,12 @@ sql:         ## roda um arquivo .sql no DW (make sql f=caminho.sql)
 	@$(NO_JUPYTER) psql -v ON_ERROR_STOP=1 -f $(f)
 
 # ---------------------------------------------------------------- provas
-conferir:    ## confere uma tabela sua contra o modelo (make conferir t=fs_cliente)
-	@bash scripts/esperar.sh
-	@$(NO_JUPYTER) python -m liga.conferir $(t)
+conferir:    ## fiz certo? uma etapa (make conferir e=3) ou uma tabela (make conferir t=fs_cliente)
+	@if [ -n "$(e)" ]; then \
+	   bash scripts/conferir.sh "$(e)"; \
+	 else \
+	   bash scripts/esperar.sh && $(NO_JUPYTER) python -m liga.conferir $(t); \
+	 fi
 
 progresso:   ## o seu placar: o que ja esta pronto na trilha
 	@bash scripts/esperar.sh

@@ -61,10 +61,12 @@ As colunas e a regra de cada uma estão em
 
 4. Rode a seção **3.6**, a prova.
 
+<!-- teste: make testar-trilha args="--notebook 03" -->
 ## ✅ A prova
 
 No notebook, `conferir("fs_cliente")`. Ou, no terminal:
 
+<!-- rodar: shell -->
 ```bash
 make conferir t=fs_cliente
 ```
@@ -107,6 +109,37 @@ O melhor jeito de entender a janela "até ontem" é quebrá-la de propósito.
 3. Desfaça a troca (`Ctrl + Z` na célula), rode a célula e confira outra vez até voltar
    o ✅.
 
+## ✔️ Confira a etapa 3
+
+Feche a etapa com a conferência da trilha. No terminal, na pasta do repositório:
+
+<!-- rodar: shell -->
+```bash
+make conferir e=3
+```
+
+```text
+Conferindo a etapa 3 - Feature table do cliente (trilha/03_feature_table/README.md)
+
+  ✅ a tabela existe
+  ✅ as 9 colunas do modelo estão lá, com os tipos certos
+  ✅ grão: 1 linha por (id_pessoa, data), nenhuma repetida
+  ✅ linhas: 90.500 (esperado 90.500)
+  ✅ conteúdo: as 7 colunas batem com a referência, linha a linha
+
+✅ Etapa 3 conferida. Roteiro seguinte: trilha/04_tabela_de_treino/README.md
+```
+
+São as mesmas cinco linhas do `make conferir t=fs_cliente`: o que esta etapa deixa no
+ambiente é a tabela, então conferir a etapa é conferir a tabela. O que muda é o
+formato, igual em todas as etapas, e a última linha, que diz qual é o roteiro seguinte.
+
+Saiu algum ❌? Cada um diz o que está diferente e, quando dá, mostra um exemplo e uma
+dica. Corrija no notebook, rode a célula de novo e confira outra vez: o comando não mexe
+no seu trabalho, então pode ser repetido quantas vezes você quiser. (Quando há ❌, a
+última linha é `make: *** [...] Error 1`: é só o `make` avisando que a conferência não
+passou.)
+
 ## 🆘 Se deu errado
 
 | O que apareceu | O que fazer |
@@ -124,6 +157,7 @@ O melhor jeito de entender a janela "até ontem" é quebrá-la de propósito.
 * [ ] Sei fazer um *as-of join* com `dt_inicio` e `dt_fim`
 * [ ] Fiz o "experimente errar" e vi a conferência apontar o erro
 * [ ] `make conferir t=fs_cliente` deu ✅
+* [ ] `make conferir e=3` termina com **✅ Etapa 3 conferida**
 
 ---
 

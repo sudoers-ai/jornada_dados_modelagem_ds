@@ -6,6 +6,9 @@ Use este checklist para não se perder entre as etapas. Marque cada item
 **somente depois de ver a evidência** correspondente. O detalhe de cada
 evidência está em [validacao_evidencia.md](./validacao_evidencia.md).
 
+Dois comandos ajudam a preencher esta lista: `make status` mostra onde você
+parou, e `make conferir e=N` confere a etapa `N`, item por item.
+
 ### 0) Preparação do ambiente
 
 * [ ] **Windows:** segui o guia [Preparando o Windows](./windows.md) e estou no terminal do Ubuntu (WSL)
@@ -13,7 +16,8 @@ evidência está em [validacao_evidencia.md](./validacao_evidencia.md).
 * [ ] `make --version` mostra a versão do `make`
 * [ ] `make verificar` terminou com **Tudo certo**
 * [ ] `make subir` terminou com **Tudo no ar**
-* [ ] `make status` mostra os 2 containers `healthy`
+* [ ] `make status` mostra **2 de 2 prontos**
+* [ ] `make conferir e=0`: **Etapa 0 conferida**
 * [ ] http://localhost:8899 abre o JupyterLab na pasta `notebooks`
 
 ### 1) Conhecer o DW
@@ -22,6 +26,7 @@ evidência está em [validacao_evidencia.md](./validacao_evidencia.md).
 * [ ] Sei o grão das quatro fatos
 * [ ] Sei por que juntar com a `dim_pessoas` pelo `id` multiplica linhas
 * [ ] Sei por que a fraude da última semana parece menor
+* [ ] Salvei o notebook (`Ctrl + S`) e `make conferir e=1` deu **Etapa 1 conferida**, sem ⚠️
 
 ### 2) O notebook herdado
 
@@ -29,29 +34,36 @@ evidência está em [validacao_evidencia.md](./validacao_evidencia.md).
 * [ ] `make avaliar t=legado` mostrou a queda para 0,627 em produção
 * [ ] Sei explicar os sete erros
 * [ ] `make progresso` mostra a etapa 2 como **investigado**
+* [ ] `make conferir e=2`: **Etapa 2 conferida**
 
 ### 3) Feature table do cliente
 
 * [ ] `make conferir t=fs_cliente` deu ✅ (90.500 linhas)
 * [ ] Fiz o "experimente errar" e vi a conferência apontar a coluna
+* [ ] `make conferir e=3`: **Etapa 3 conferida**
 
 ### 4) Tabela de treino
 
 * [ ] `make conferir t=ds_pedido_fraude` deu ✅ (5.000 linhas)
 * [ ] `make avaliar t=fraude` mostrou notebook e produção iguais (0,942)
+* [ ] `make conferir e=4`: **Etapa 4 conferida**
 
 ### 5) Painel cliente × mês
 
 * [ ] `make conferir t=ds_cliente_mes` deu ✅ (2.500 linhas)
+* [ ] `make conferir e=5`: **Etapa 5 conferida**
 
 ### 6) Série temporal
 
 * [ ] `make conferir t=ds_peso_dia` deu ✅ (895 linhas)
+* [ ] `make conferir e=6`: **Etapa 6 conferida**
 
 ### 7) Rótulo por regra
 
 * [ ] `make conferir t=ds_entrega` deu ✅ (4.599 linhas)
 * [ ] `make progresso` mostra **6 de 6**
+* [ ] `make conferir e=7`: **Etapa 7 conferida**
+* [ ] `make status` termina com **🏁 Trilha guiada concluída**
 
 ### 8) Desafios
 

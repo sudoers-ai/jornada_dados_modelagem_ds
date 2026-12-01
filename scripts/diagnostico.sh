@@ -23,6 +23,9 @@ docker ps -a --filter "name=modelagem_ds_" --format 'table {{.Names}}\t{{.Status
 linha "tabelas do DW e as suas (schema analytics)"
 docker exec modelagem_ds_postgres psql -U sudoers -d liga_sudoers_dw -c '\dt public.*' -c '\dt analytics.*' 2>&1 | head -40
 
+linha "onde o aluno esta na trilha (make status)"
+bash scripts/status.sh 2>&1 | sed 's/\x1b\[[0-9;]*m//g'
+
 linha "progresso"
 docker compose exec -T jupyter python -m liga.progresso 2>&1 | tail -30
 

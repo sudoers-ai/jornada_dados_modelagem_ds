@@ -181,7 +181,7 @@ progresso. Na próxima aula: abra o Docker Desktop, abra o Ubuntu,
 | Tudo muito lento | O repositório está em `/mnt/c/...` | Rode `pwd`. Se o caminho começar com `/mnt/`, clone de novo dentro de `~` (passo 4) |
 | `$'\r': command not found` ou `bad interpreter` | Os arquivos foram baixados com final de linha do Windows | Clone de novo **pelo terminal do Ubuntu**, dentro de `~` |
 | O computador fica sem memória | O WSL usa, por padrão, até metade da RAM | Feche o que não estiver usando. A trilha roda com 8 GB de RAM |
-| `http://localhost:8899` não abre no navegador | O JupyterLab ainda está subindo, ou o Docker foi fechado | `make status`. Espere os 2 containers ficarem `healthy` |
+| `http://localhost:8899` não abre no navegador | O JupyterLab ainda está subindo, ou o Docker foi fechado | `make status`. Espere aparecer `2 de 2 prontos` |
 | `ports are not available` ou `address already in use` no `make subir` | Outro programa do Windows usa a porta 8899 ou a 5450 | Abra o arquivo `.env` (`nano .env`), troque `PORTA_JUPYTER=8899` por `PORTA_JUPYTER=8999` (ou `PORTA_POSTGRES=5450` por `5550`), salve com `Ctrl+O`, `Enter`, `Ctrl+X` e rode `make subir` de novo. O endereço passa a ser http://localhost:8999 |
 | O JupyterLab abre mas pede *token* ou senha | Você abriu outro Jupyter, o seu do Windows | Confira o endereço: tem que ser a porta **8899** |
 | `Permission denied` ao salvar um notebook | O repositório foi clonado com `sudo` ou dentro de `/mnt/c` | Clone de novo, **sem** `sudo`, dentro de `~` (passo 4) |

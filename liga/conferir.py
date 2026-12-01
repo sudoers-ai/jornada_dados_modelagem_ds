@@ -102,7 +102,16 @@ def conferiu(tabela=None, silencioso=True):
         print("%s❌ Não conheço a tabela '%s'.%s As da trilha são: %s"
               % (R, tabela, F, ", ".join(contrato.TABELAS)))
         return False
+    linhas_saida, pend = examinar(tabela)
+    return _final(tabela, contrato.TABELAS[tabela][0], linhas_saida, pend, silencioso)
 
+
+def examinar(tabela):
+    """Confere UMA tabela e devolve (linhas do relatorio, pendencias), sem imprimir nada.
+
+    E o miolo do `make conferir t=<tabela>`; o `make conferir e=N` e o
+    `make status` (liga/trilha.py) usam o mesmo resultado.
+    """
     etapa, pasta, _, deps = contrato.TABELAS[tabela]
     modelo = contrato.ler()[tabela]
     chave = modelo["chave"]
@@ -124,7 +133,7 @@ def conferiu(tabela=None, silencioso=True):
         if not reais:
             erro("analytics.%s ainda não existe" % tabela,
                  "ela é construída na etapa %d: %s/README.md" % (etapa, pasta))
-            return _final(tabela, etapa, linhas_saida, pend, silencioso)
+            return linhas_saida, pend
         ok("a tabela existe")
 
         # ---------------------------------------------------- estrutura
@@ -142,7 +151,7 @@ def conferiu(tabela=None, silencioso=True):
         if sobrando:
             linhas_saida.append("  %s⚠️  colunas a mais (não impedem): %s%s" % (A, ", ".join(sobrando), F))
         if faltando or any(k not in reais for k in chave):
-            return _final(tabela, etapa, linhas_saida, pend, silencioso)
+            return linhas_saida, pend
 
         # ---------------------------------------------------------- grao
         lista_chave = ", ".join(chave)
@@ -203,7 +212,7 @@ def conferiu(tabela=None, silencioso=True):
     finally:
         cur.close()
         con.close()
-    return _final(tabela, etapa, linhas_saida, pend, silencioso)
+    return linhas_saida, pend
 
 
 def _final(tabela, etapa, linhas_saida, pend, silencioso):

@@ -61,7 +61,9 @@ entre um número de notebook e um número de produção.
 3. **Toda etapa termina com uma prova.** A conferência compara a sua tabela com a
    referência — estrutura, grão e conteúdo, linha a linha. Se uma feature sua usar
    informação do futuro, ela aponta a coluna, mostra um exemplo e dá uma dica.
-4. **Um placar mostra o seu avanço.** `make progresso` (ou `progresso()` no notebook).
+4. **Dois comandos dizem onde você está.** `make status` mostra o que já foi feito em
+   cada etapa e qual é a próxima; `make conferir e=N` confere a etapa `N`, item por item.
+   (No notebook, `progresso()` mostra o mesmo avanço em forma de placar.)
 5. **Travou?** Toda tabela tem gabarito: `make gabarito t=<tabela>`.
 
 ---
@@ -166,7 +168,8 @@ Warehouse** (menos de um minuto). No fim:
 ✅ Data Warehouse carregado.
 
   Tudo no ar. Abra o JupyterLab: http://localhost:8899
-  e continue em trilha/01_conhecer_o_dw/README.md
+  Primeira vez? Continue em trilha/01_conhecer_o_dw/README.md
+  Voltando?     make status mostra onde voce parou
 ```
 
 Nas próximas vezes, `make subir` é rápido e **não apaga o seu trabalho**: ele avisa que
@@ -178,28 +181,68 @@ No navegador (no Windows, o navegador do próprio Windows): **http://localhost:8
 
 Abre direto na pasta `notebooks`, com os sete notebooks da trilha. Não pede senha.
 
-### 6. Confira o seu placar
+### 6. Veja onde você está
 
 <!-- rodar: shell -->
 ```bash
-make progresso
+make status
 ```
 
 ```
-O seu placar
+  serviços  2 de 2 prontos
+   ● postgres   ● jupyter
 
-  Etapa 1  Conhecer o DW                      (leitura)
-  Etapa 2  O notebook herdado                 ⏳ falta rodar o notebook
-  Etapa 3  Feature table do cliente           ⏳ a fazer
-  Etapa 4  Tabela de treino do antifraude     ⏳ a fazer
-  Etapa 5  Painel cliente × mês               ⏳ a fazer
-  Etapa 6  Série temporal do peso             ⏳ a fazer
-  Etapa 7  Rótulo por regra: entregas         ⏳ a fazer
+  0 ambiente          ✅ DW carregado (5.000 pedidos)   ✅ JupyterLab responde
+  1 conhecer o DW     ⬜ notebook 01 rodado
+  2 notebook herdado  ⬜ dataset do notebook herdado salvo
+  3 feature table     ⬜ analytics.fs_cliente
+  4 tabela de treino  ⬜ analytics.ds_pedido_fraude
+  5 painel            ⬜ analytics.ds_cliente_mes
+  6 série temporal    ⬜ analytics.ds_peso_dia
+  7 rótulo por regra  ⬜ analytics.ds_entrega
 
-  ░░░░░░  0 de 6 etapas com prova concluídas
+  ➡️  Continue na etapa 1 - Conhecer o DW
+     roteiro:  trilha/01_conhecer_o_dw/README.md
+     notebook: 01_conhecer_o_dw.ipynb   (no JupyterLab: http://localhost:8899)
+  O detalhe de uma etapa, item por item: make conferir e=1   (de 0 a 7)
 ```
 
-Ao longo da trilha ele vai ficando verde.
+Leia assim:
+
+* **serviços** — tem que dizer `2 de 2 prontos`, com as duas bolinhas verdes. Bolinha
+  amarela é serviço ainda iniciando: espere alguns segundos e rode de novo. Vermelha é
+  serviço parado: `make subir`.
+* **as linhas numeradas** são as etapas da trilha. ✅ é o que já está feito e ⬜ o que
+  ainda falta. Agora está quase tudo em ⬜: você ainda não começou.
+* **a linha com ➡️** diz qual é a próxima etapa, qual roteiro ler e qual notebook abrir.
+
+Guarde este comando: é com ele que você começa toda aula.
+
+### 7. Confira a etapa
+
+Toda etapa da trilha termina do mesmo jeito: com `make conferir e=N`, em que `N` é o
+número da etapa. Ele confere, item por item, se a etapa está completa. A preparação do
+ambiente é a etapa 0:
+
+<!-- rodar: shell -->
+```bash
+make conferir e=0
+```
+
+```
+Conferindo a etapa 0 - Ambiente (README.md)
+
+  ✅ os 2 serviços estão prontos (healthy): postgres, jupyter
+  ✅ Data Warehouse carregado: as 11 tabelas do modelo (7 dimensões e 4 fatos), 5.000 pedidos, de 2026-03-05 a 2026-09-01
+  ✅ os schemas do seu trabalho existem: analytics (as suas tabelas) e legado (o notebook herdado)
+  ✅ JupyterLab responde: http://localhost:8899
+  ✅ os 7 notebooks da trilha estão na pasta notebooks/
+
+✅ Etapa 0 conferida. Roteiro seguinte: trilha/01_conhecer_o_dw/README.md
+```
+
+Cinco ✅ e a frase **Etapa 0 conferida**: o ambiente está pronto. Se aparecer um ❌, o
+texto dele diz o que fazer.
 
 ---
 
@@ -222,6 +265,113 @@ Cada etapa tem um **roteiro** (README da pasta `trilha/`) e um **notebook** (pas
 Tempo estimado: de 4 a 6 horas. O ambiente guarda o seu progresso entre uma aula e
 outra.
 
+Toda etapa termina com o mesmo comando, `make conferir e=N` (o `N` é o número da etapa
+na tabela acima), e `make status` mostra a qualquer momento onde você está. Os dois
+estão explicados logo abaixo.
+
+---
+
+## 🧭 Onde eu parei? Fiz certo?
+
+Dois comandos acompanham você pela trilha inteira. Eles olham o **estado** do ambiente
+(as tabelas no banco e os notebooks salvos na pasta), e não o que você digitou. E não
+mexem no seu trabalho: pode rodar quantas vezes quiser.
+
+```bash
+make status          # onde eu parei?  os serviços e o resumo de cada etapa
+make conferir e=4    # fiz certo?      uma etapa (aqui, a 4), item por item
+```
+
+### `make status` — onde eu parei?
+
+É o comando do começo de cada aula. Este é o de quem terminou a etapa 3:
+
+```
+  serviços  2 de 2 prontos
+   ● postgres   ● jupyter
+
+  0 ambiente          ✅ DW carregado (5.000 pedidos)   ✅ JupyterLab responde
+  1 conhecer o DW     ✅ notebook 01 rodado
+  2 notebook herdado  ✅ dataset do notebook herdado salvo
+  3 feature table     ✅ analytics.fs_cliente conferida
+  4 tabela de treino  ⬜ analytics.ds_pedido_fraude
+  5 painel            ⬜ analytics.ds_cliente_mes
+  6 série temporal    ⬜ analytics.ds_peso_dia
+  7 rótulo por regra  ⬜ analytics.ds_entrega
+
+  ➡️  Continue na etapa 4 - Tabela de treino do antifraude
+     roteiro:  trilha/04_tabela_de_treino/README.md
+     notebook: 04_tabela_de_treino.ipynb   (no JupyterLab: http://localhost:8899)
+  O detalhe de uma etapa, item por item: make conferir e=4   (de 0 a 7)
+```
+
+✅ é o que já está feito, ⬜ o que falta, e as linhas depois do ➡️ dizem qual roteiro ler
+e qual notebook abrir. Uma tabela que existe mas ainda não bate com a referência aparece
+com ⚠️ e o número de pendências.
+
+> A etapa 1 é de leitura: o único rastro dela é o notebook 01 **salvo** com as células
+> rodadas. Se você rodou e ela continua em ⬜, salve o notebook (`Ctrl + S`) e rode o
+> `make status` de novo.
+
+### `make conferir e=N` — fiz certo?
+
+É o comando do **fim** de cada etapa (o roteiro lembra você). Ele mostra um item por
+linha:
+
+| Símbolo | Quer dizer | O que fazer |
+|---|---|---|
+| ✅ | Está feito e está certo | Nada |
+| ❌ | Falta fazer, ou ficou diferente do esperado | O texto do ❌ diz o que resolve (o trecho do roteiro, ou um exemplo e uma dica). Corrija e confira de novo |
+| ⚠️ | Um lembrete (o notebook ainda não foi salvo, por exemplo) | Leia; não impede de seguir |
+
+Por exemplo, quem chega à etapa 2 e ainda não rodou o notebook herdado vê:
+
+```
+Conferindo a etapa 2 - O notebook herdado (trilha/02_notebook_herdado/README.md)
+
+  ❌ legado.dataset_fraude ainda não existe (passo 2, Parte A: rode as células do notebook 02 até a que imprime "legado.dataset_fraude salvo")
+
+1 item a corrigir. O texto de cada ❌ diz como resolver. Roteiro desta etapa: trilha/02_notebook_herdado/README.md
+
+make: *** [Makefile:92: conferir] Error 1
+```
+
+O ❌ diz o que falta (o dataset do notebook herdado) e onde está a solução (o passo 2
+do roteiro, Parte A).
+
+> A última linha, `make: *** [...] Error 1`, aparece sempre que há um ❌. Não é um erro
+> novo: é só o `make` avisando que a conferência não passou.
+
+O que cada conferência olha:
+
+| Comando | Roteiro | O que é conferido |
+|---|---|---|
+| `make conferir e=0` | este README | os 2 serviços prontos, o DW carregado, o JupyterLab respondendo, os 7 notebooks na pasta |
+| `make conferir e=1` | [Conhecer o DW](./trilha/01_conhecer_o_dw/README.md) | o DW inteiro e o notebook 01 rodado e salvo (a etapa é de leitura) |
+| `make conferir e=2` | [O notebook herdado](./trilha/02_notebook_herdado/README.md) | o dataset do notebook herdado salvo em `legado.dataset_fraude` |
+| `make conferir e=3` | [Feature table do cliente](./trilha/03_feature_table/README.md) | `analytics.fs_cliente` igual à referência |
+| `make conferir e=4` | [Tabela de treino](./trilha/04_tabela_de_treino/README.md) | `analytics.ds_pedido_fraude` igual à referência |
+| `make conferir e=5` | [Painel cliente × mês](./trilha/05_painel/README.md) | `analytics.ds_cliente_mes` igual à referência |
+| `make conferir e=6` | [Série temporal](./trilha/06_serie_temporal/README.md) | `analytics.ds_peso_dia` igual à referência |
+| `make conferir e=7` | [Rótulo por regra](./trilha/07_rotulo_por_regra/README.md) | `analytics.ds_entrega` igual à referência |
+
+Nas etapas 3 a 7, "igual à referência" são as cinco linhas que você já conhece do
+`make conferir t=<tabela>` (ou do `conferir("<tabela>")` no notebook): a tabela existe,
+as colunas e os tipos, o grão, o número de linhas e o conteúdo, linha a linha. Os dois
+jeitos de conferir continuam valendo: `t=` olha **uma tabela**, `e=` olha **uma etapa**.
+
+### Voltando para a aula seguinte
+
+1. No terminal (no Windows, o do **Ubuntu**), entre na pasta do repositório e suba o
+   ambiente: `make subir`. Ele avisa que o DW já está carregado e não apaga nada.
+2. Rode `make status` e leia as linhas depois do ➡️.
+3. Abra o JupyterLab (http://localhost:8899), o roteiro e o notebook que elas indicam,
+   e continue de onde parou. Na dúvida sobre o que já fez dentro da etapa,
+   `make conferir e=N` mostra item por item.
+4. Ao terminar a etapa, rode o `make conferir e=N` dela.
+5. Ao fim da aula, salve os notebooks (`Ctrl + S`) e rode `make derruba`: ele para os
+   containers e **mantém** o seu trabalho.
+
 ---
 
 ## 🚪 O que subiu
@@ -238,6 +388,35 @@ O banco tem três *schemas* que importam:
 | `public` | o Data Warehouse que você recebeu: 7 dimensões e 4 fatos | ninguém (é a fonte) |
 | `analytics` | as **suas** tabelas | você |
 | `legado` | o dataset do notebook herdado | o notebook da etapa 2 |
+
+---
+
+## 📺 Recursos complementares
+
+Vídeos do canal da Sudoers que explicam a base do que esta disciplina põe em
+prática. São opcionais: assista antes da etapa indicada.
+
+**Antes de começar**
+- [Diferenças entre BI e Data Science](https://www.youtube.com/watch?v=hjhMhx9cqEM&list=PLG3GQy8QFLFg) (3 min) — por que o DW não basta para treinar um modelo  
+- [Metodologia CRISP-DM](https://www.youtube.com/watch?v=lYmb30gK3DU&list=PLG3GQy8QFLFg) (29 min) — onde a preparação dos dados entra num projeto  
+- [Python - Introdução, manipulação e visualização de dados no Pandas](https://www.youtube.com/watch?v=DMOymoucCLc&list=PLD3-a_5KsN3kGMyVbxtoaioFqmJd4mgHP) (25 min) — se o pandas ainda não é natural para você  
+
+**Antes da etapa 2 — o notebook herdado**
+- [Avaliação de Modelos](https://www.youtube.com/watch?v=nLCIvI3KPtw&list=PLG3GQy8QFLFg) (11 min) — como saber se um modelo é bom  
+- [Matriz de Confusão para Classificação](https://www.youtube.com/watch?v=3Ssae0I67YA&list=PLG3GQy8QFLFg) (8 min) — acertos e erros, lado a lado  
+- [Curva ROC](https://www.youtube.com/watch?v=Td-1KXaLD88&list=PLG3GQy8QFLFg) (7 min) — de onde vem o AUC do notebook  
+- [O que é Overfitting?](https://www.youtube.com/watch?v=Pixx1TFsshg&list=PLG3GQy8QFLFg) (3 min) — uma causa comum de número bom demais. A desta etapa é **outra**: descubra qual  
+
+**Antes da etapa 4 — a tabela de treino**
+- [Modelagem Supervisionada - Classificação](https://www.youtube.com/watch?v=iOxAR-nNzsw&list=PLG3GQy8QFLFg) (6 min) — o tipo de problema do antifraude  
+- [Validação Cruzada](https://www.youtube.com/watch?v=_0CxkzVyFBM&list=PLG3GQy8QFLFg) (6 min) — como se valida um modelo  
+
+**Antes da etapa 6 — a série temporal**
+- [Modelagem Supervisionada - Regressão](https://www.youtube.com/watch?v=eKaOJot51bM&list=PLG3GQy8QFLFg) (10 min) — prever um número, e não uma classe  
+
+O curso completo: [Curso do Data Science até o Machine Learning](https://www.youtube.com/playlist?list=PLG3GQy8QFLFg).
+
+Deixe seu like e comentário nos vídeos do YouTube, isso ajuda e incentiva nosso trabalho.
 
 ---
 
@@ -261,8 +440,10 @@ O banco tem três *schemas* que importam:
 
 ```bash
 make ajuda          # lista todos os comandos
-make progresso      # o seu placar
-make conferir       # confere todas as suas tabelas
+make status         # onde eu parei? os serviços e o resumo de cada etapa
+make conferir e=3   # fiz certo? confere uma etapa (aqui, a 3), item por item
+make conferir       # confere todas as suas tabelas de uma vez
+make progresso      # o seu placar (o mesmo do progresso() no notebook)
 make derruba        # para tudo, MANTENDO o seu trabalho (use ao fim da aula)
 make subir          # volta de onde parou
 make diagnostico    # relatório completo para mandar ao instrutor
