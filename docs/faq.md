@@ -95,9 +95,10 @@ notebooks nunca são apagados: eles moram na pasta `notebooks/` do repositório.
 ### Quero recomeçar do zero
 
 ```bash
-make limpar
-make subir
+make limpar && make subir
 ```
+
+O `make limpar` mostra o que vai apagar e pede que você digite `APAGAR`.
 
 As suas tabelas somem; os notebooks continuam como você os salvou. Para
 voltar um notebook ao original:

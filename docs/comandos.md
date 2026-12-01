@@ -20,7 +20,7 @@ raiz** do repositório.
 | `make subir` | `docker compose up -d --build` e `bash carga/carregar.sh` (no container) | sobe tudo e carrega o DW na primeira vez |
 | `make status` | `bash scripts/status.sh` (para a lista crua dos containers: `docker compose ps -a`) | os serviços estão prontos? o que já fiz em cada etapa? qual é a próxima? |
 | `make derruba` | `docker compose down` | para tudo, **mantendo** dados e trabalho |
-| `make limpar` | `docker compose down -v` | para tudo e **apaga o banco** (os notebooks ficam) |
+| `make limpar` | `bash scripts/limpar.sh`: mostra o que vai apagar, pede `APAGAR` e roda `docker compose down -v` | para tudo e **apaga o banco** (os notebooks ficam) |
 | `make logs s=jupyter` | `docker compose logs -f jupyter` | segue os logs de um serviço (`Ctrl + C` sai) |
 | `make consertar` | `docker compose up -d --force-recreate` | recria os containers sem apagar dados |
 | `make diagnostico` | `bash scripts/diagnostico.sh` | relatório para mandar ao instrutor |
@@ -85,4 +85,4 @@ Fora do `make`, na sua máquina (os dois precisam do `python3`):
 | Comando | Para quê |
 |---|---|
 | `python3 tests/conferir_docs.py` | links, comandos `make` citados, gabaritos e notebooks dizem a mesma coisa (não precisa do Docker) |
-| `make limpar && python3 tests/seguir_trilha.py --comparar` | segue a trilha do zero, como está escrita: roda cada comando marcado no README e nos roteiros (incluídos os `make conferir e=N`) e compara com a saída mostrada |
+| `make limpar SIM=1 && python3 tests/seguir_trilha.py --comparar` | segue a trilha do zero, como está escrita: roda cada comando marcado no README e nos roteiros (incluídos os `make conferir e=N`) e compara com a saída mostrada |
