@@ -38,8 +38,10 @@ As 22 colunas e a regra de cada uma estão no contrato,
 4. Na seção **4.5**, leia o SQL e rode. Ela cria a `analytics.ds_pedido_fraude`.
 5. Rode a **4.6** (a conferência) e a **4.7** (a prova de fogo).
 
+<!-- teste: make testar-trilha args="--notebook 04" -->
 ## ✅ A prova
 
+<!-- rodar: shell -->
 ```bash
 make conferir t=ds_pedido_fraude
 ```
@@ -58,6 +60,7 @@ make conferir t=ds_pedido_fraude
 
 O mesmo teste que derrubou o notebook herdado, agora com a sua tabela:
 
+<!-- rodar: shell -->
 ```bash
 make avaliar t=fraude
 ```
@@ -81,6 +84,40 @@ O seu modelo parece **pior** no notebook e é **muito melhor** em produção. Ma
 importante: o número que você vê é o número que a empresa vai ter. É isso que uma boa
 modelagem entrega a um cientista de dados: **um número em que se pode confiar**.
 
+## ✔️ Confira a etapa 4
+
+Feche a etapa com a conferência da trilha. No terminal, na pasta do repositório:
+
+<!-- rodar: shell -->
+```bash
+make conferir e=4
+```
+
+```text
+Conferindo a etapa 4 - Tabela de treino do antifraude (trilha/04_tabela_de_treino/README.md)
+
+  ✅ a tabela existe
+  ✅ as 22 colunas do modelo estão lá, com os tipos certos
+  ✅ grão: 1 linha por (id_pedido), nenhuma repetida
+  ✅ linhas: 5.000 (esperado 5.000)
+  ✅ conteúdo: as 21 colunas batem com a referência, linha a linha
+
+✅ Etapa 4 conferida. Roteiro seguinte: trilha/05_painel/README.md
+```
+
+São as mesmas cinco linhas do `make conferir t=ds_pedido_fraude`: o que esta etapa deixa no
+ambiente é a tabela, então conferir a etapa é conferir a tabela. O que muda é o
+formato, igual em todas as etapas, e a última linha, que diz qual é o roteiro seguinte.
+
+A prova de fogo (`make avaliar t=fraude`) não entra aqui: ela treina um modelo e mostra
+o resultado na tela, sem deixar nada gravado. Ela continua na lista do fim do roteiro.
+
+Saiu algum ❌? Cada um diz o que está diferente e, quando dá, mostra um exemplo e uma
+dica. Corrija no notebook, rode a célula de novo e confira outra vez: o comando não mexe
+no seu trabalho, então pode ser repetido quantas vezes você quiser. (Quando há ❌, a
+última linha é `make: *** [...] Error 1`: é só o `make` avisando que a conferência não
+passou.)
+
 ## 🆘 Se deu errado
 
 | O que apareceu | O que fazer |
@@ -98,6 +135,7 @@ modelagem entrega a um cientista de dados: **um número em que se pode confiar**
 * [ ] Sei a diferença entre rótulo **nulo** e rótulo `false`
 * [ ] Sei por que a divisão é temporal e não sorteada
 * [ ] `make conferir t=ds_pedido_fraude` deu ✅
+* [ ] `make conferir e=4` termina com **✅ Etapa 4 conferida**
 * [ ] Rodei `make avaliar t=fraude` e comparei com o legado
 
 ---

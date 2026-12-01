@@ -18,7 +18,7 @@ raiz** do repositório.
 |---|---|---|
 | `make verificar` | `bash scripts/verificar.sh` | confere Docker, portas e memória antes de subir |
 | `make subir` | `docker compose up -d --build` e `bash carga/carregar.sh` (no container) | sobe tudo e carrega o DW na primeira vez |
-| `make status` | `docker compose ps -a` | os containers estão `healthy`? |
+| `make status` | `bash scripts/status.sh` (para a lista crua dos containers: `docker compose ps -a`) | os serviços estão prontos? o que já fiz em cada etapa? qual é a próxima? |
 | `make derruba` | `docker compose down` | para tudo, **mantendo** dados e trabalho |
 | `make limpar` | `docker compose down -v` | para tudo e **apaga o banco** (os notebooks ficam) |
 | `make logs s=jupyter` | `docker compose logs -f jupyter` | segue os logs de um serviço (`Ctrl + C` sai) |
@@ -39,6 +39,7 @@ raiz** do repositório.
 
 | `make` | Equivalente no notebook | Para quê |
 |---|---|---|
+| `make conferir e=3` | — | fiz certo: confere a **etapa** 3 (de 0 a 7), item por item |
 | `make progresso` | `progresso()` | o seu placar |
 | `make conferir` | — | confere todas as suas tabelas |
 | `make conferir t=fs_cliente` | `conferir("fs_cliente")` | confere uma tabela contra o contrato |
@@ -49,6 +50,12 @@ raiz** do repositório.
 
 As tabelas, na ordem da trilha: `fs_cliente`, `ds_pedido_fraude`,
 `ds_cliente_mes`, `ds_peso_dia`, `ds_entrega`.
+
+> `make status` e `make conferir e=N` rodam `python -m liga.trilha` dentro do
+> container do Jupyter (`docker compose exec jupyter python -m liga.trilha status`
+> e `... conferir 3`). Nas etapas 3 a 7 eles usam a mesma conferência do
+> `make conferir t=<tabela>`: `t=` olha uma tabela, `e=` olha uma etapa. O passo
+> a passo está no [README](../README.md#-onde-eu-parei-fiz-certo).
 
 ## Dentro do notebook
 
@@ -71,3 +78,11 @@ from liga import sql, executar, conferir, avaliar, progresso
 | `make` | Para quê |
 |---|---|
 | `make testar-trilha` | executa os sete notebooks em ordem, num banco limpo, e confere tudo |
+| `make testar-trilha args="--notebook 03"` | executa só o notebook 03, sem apagar nada |
+
+Fora do `make`, na sua máquina (os dois precisam do `python3`):
+
+| Comando | Para quê |
+|---|---|
+| `python3 tests/conferir_docs.py` | links, comandos `make` citados, gabaritos e notebooks dizem a mesma coisa (não precisa do Docker) |
+| `make limpar && python3 tests/seguir_trilha.py --comparar` | segue a trilha do zero, como está escrita: roda cada comando marcado no README e nos roteiros (incluídos os `make conferir e=N`) e compara com a saída mostrada |

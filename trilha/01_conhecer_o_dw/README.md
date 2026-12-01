@@ -39,17 +39,33 @@ O desenho completo, com a explicação de cada coluna, está em
 
 No terminal (no Windows, o do **Ubuntu**), dentro da pasta do repositório:
 
+<!-- rodar: shell -->
 ```bash
 make status
 ```
 
 ```text
-NAME                    SERVICE    STATUS
-modelagem_ds_jupyter    jupyter    Up 2 minutes (healthy)
-modelagem_ds_postgres   postgres   Up 2 minutes (healthy)
+  serviços  2 de 2 prontos
+   ● postgres   ● jupyter
+
+  0 ambiente          ✅ DW carregado (5.000 pedidos)   ✅ JupyterLab responde
+  1 conhecer o DW     ⬜ notebook 01 rodado
+  2 notebook herdado  ⬜ dataset do notebook herdado salvo
+  3 feature table     ⬜ analytics.fs_cliente
+  4 tabela de treino  ⬜ analytics.ds_pedido_fraude
+  5 painel            ⬜ analytics.ds_cliente_mes
+  6 série temporal    ⬜ analytics.ds_peso_dia
+  7 rótulo por regra  ⬜ analytics.ds_entrega
+
+  ➡️  Continue na etapa 1 - Conhecer o DW
+     roteiro:  trilha/01_conhecer_o_dw/README.md
+     notebook: 01_conhecer_o_dw.ipynb   (no JupyterLab: http://localhost:8899)
+  O detalhe de uma etapa, item por item: make conferir e=1   (de 0 a 7)
 ```
 
-Os dois containers têm que estar `(healthy)`. Se não estiverem: `make subir`.
+A primeira linha tem que dizer `2 de 2 prontos`, com as duas bolinhas verdes. Se não
+disser: `make subir`. As linhas numeradas são as etapas da trilha (⬜ é o que ainda não
+foi feito) e a linha com ➡️ diz por onde continuar: agora, por esta etapa.
 
 ### 2. Abra o notebook
 
@@ -84,11 +100,48 @@ olhar:
 * Por que `JOIN dim_pessoas USING (id)` pode duplicar linhas?
 * Por que a fraude da última semana parece menor?
 
+<!-- teste: make testar-trilha args="--notebook 01" -->
+## ✔️ Confira a etapa 1
+
+Toda etapa da trilha termina com o mesmo comando: `make conferir e=N`, em que `N` é o
+número da etapa. Antes, **salve o notebook** no JupyterLab (`Ctrl + S`): a conferência lê
+o arquivo salvo.
+
+No terminal, na pasta do repositório:
+
+<!-- rodar: shell -->
+```bash
+make conferir e=1
+```
+
+```text
+Conferindo a etapa 1 - Conhecer o DW (trilha/01_conhecer_o_dw/README.md)
+
+  ✅ Data Warehouse carregado: as 11 tabelas do modelo (7 dimensões e 4 fatos), 5.000 pedidos, de 2026-03-05 a 2026-09-01
+  ✅ notebook 01_conhecer_o_dw.ipynb rodado: as 10 células de código têm saída
+
+  Esta etapa é de leitura: você não constrói nenhuma tabela, então não há prova automática.
+  O que foi conferido acima é que o DW está inteiro e que o notebook foi rodado. O resto é
+  com você: as perguntas de "✅ Como saber que deu certo", no roteiro.
+
+✅ Etapa 1 conferida. Roteiro seguinte: trilha/02_notebook_herdado/README.md
+```
+
+O que cada linha quer dizer:
+
+* **Data Warehouse carregado** — o DW que você acabou de explorar está inteiro;
+* **notebook rodado** — todas as células de código do notebook 01 têm saída. Se você
+  rodou só uma parte, ou rodou e não salvou, esta linha vem como ⚠️: é um lembrete, não
+  um erro. Rode até o fim, salve com `Ctrl + S` e confira de novo.
+
+Como esta etapa é de leitura, não há tabela para conferir: o que vale são as três
+perguntas logo acima.
+
 ## 🆘 Se deu errado
 
 | O que apareceu | O que fazer |
 |---|---|
-| O navegador não abre `localhost:8899` | `make status`. Se o `modelagem_ds_jupyter` não estiver `(healthy)`, rode `make subir` |
+| O navegador não abre `localhost:8899` | `make status`. Se a bolinha do `jupyter` não estiver verde, rode `make subir` |
 | `ModuleNotFoundError: No module named 'liga'` | O notebook foi aberto fora da pasta `notebooks`. Feche e abra pelo painel da esquerda, dentro de `notebooks/` |
 | `ErroNoBanco` ou `could not connect to server` | O banco caiu ou ainda está subindo. `make status`; se precisar, `make consertar` |
 | `relation "fato_pedidos" does not exist` | O DW não foi carregado. Rode `make carregar` |
@@ -103,6 +156,7 @@ Mais casos no [FAQ](../../docs/faq.md).
 * [ ] Sei o grão das quatro fatos
 * [ ] Entendi por que a `dim_pessoas` tem mais linhas que pessoas
 * [ ] Entendi por que o rótulo dos últimos dias não é confiável
+* [ ] `make conferir e=1` termina com **✅ Etapa 1 conferida**
 
 ---
 

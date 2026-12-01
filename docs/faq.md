@@ -6,7 +6,8 @@ Antes de qualquer coisa, dois comandos resolvem ou explicam a maioria dos
 problemas:
 
 ```bash
-make status         # os 2 containers estão healthy?
+make status         # os 2 serviços estão prontos? em que etapa eu parei?
+make conferir e=3   # o que falta na etapa 3? (troque o 3 pela sua etapa)
 make diagnostico    # relatório completo para mandar ao instrutor
 ```
 
@@ -73,8 +74,8 @@ dependendo da internet. Nas próximas vezes leva segundos.
 
 ### `http://localhost:8899` não abre
 
-1. `make status`: os dois containers estão `(healthy)`? Se o Jupyter estiver
-   `(health: starting)`, espere meio minuto.
+1. `make status`: diz `2 de 2 prontos`? Se a bolinha do `jupyter` estiver
+   amarela (iniciando), espere meio minuto e rode de novo.
 2. Se algum estiver parado: `make subir`.
 3. Trocou a porta no `.env`? Use o endereço que o `make jupyter` mostra.
 
@@ -203,6 +204,60 @@ bater, a tabela está diferente: rode `make conferir t=<tabela>`.
 Rode `make carregar args=--limpar` (apaga tudo e carrega o DW de novo) e
 `make gabarito t=<tabela>` para cada etapa na ordem. Se persistir, mande o
 `make diagnostico` ao instrutor.
+
+---
+
+## Onde eu parei? Fiz certo?
+
+### Voltei depois de uns dias e não lembro onde parei
+
+```bash
+make subir
+make status
+```
+
+O `make status` mostra, etapa por etapa, o que já está feito (✅) e o que
+falta (⬜). As linhas depois do ➡️ dizem qual roteiro ler e qual notebook
+abrir. O passo a passo está no
+[README](../README.md#-onde-eu-parei-fiz-certo).
+
+### O `make conferir` termina com `make: *** [...] Error 1`
+
+Não é um erro novo. Essa linha aparece sempre que a conferência acha um ❌: é
+o `make` avisando que o comando não passou. O que importa são as linhas com
+❌ acima dela: cada uma diz o que está diferente e o que resolve.
+
+### Qual a diferença entre `make conferir e=3` e `make conferir t=fs_cliente`?
+
+`e=` confere uma **etapa** (de 0 a 7); `t=` confere uma **tabela**. Nas
+etapas 3 a 7 a prova da etapa é a tabela, então os dois mostram as mesmas
+cinco linhas. O `e=` existe para todas as etapas (inclusive as que não têm
+tabela: o ambiente, o notebook 01 e o notebook herdado) e termina dizendo
+qual é o roteiro seguinte. `make conferir`, sem nada, confere as cinco
+tabelas de uma vez.
+
+### Rodei o notebook 01 e a etapa 1 continua em ⬜ (ou com ⚠️)
+
+A etapa 1 é de leitura: o único rastro dela é o notebook **salvo** com as
+células rodadas. No JupyterLab, com o notebook aberto, aperte `Ctrl + S` e
+rode o comando de novo. Se você usou **Clear All Outputs** ou voltou o
+notebook ao original, as saídas somem e a marca também: é só um lembrete, e
+não impede de seguir.
+
+### O `make status` mostra uma bolinha amarela ou vermelha
+
+* **Amarela:** o serviço ainda está iniciando. Espere alguns segundos e rode
+  `make status` de novo.
+* **Vermelha:** o serviço está parado. Rode `make subir`. Se ele não subir,
+  `make logs s=NOME` mostra o motivo (o `NOME` é o que aparece ao lado da
+  bolinha: `make logs s=jupyter` ou `make logs s=postgres`).
+* **Cinza (○):** o serviço nunca foi criado. Rode `make subir`.
+
+### O `make status` mostra uma tabela com ⚠️ e pendências
+
+A tabela existe, mas ainda não bate com a referência. `make conferir e=N`
+(ou `make conferir t=<tabela>`) mostra o que está diferente, com um exemplo
+e uma dica.
 
 ---
 

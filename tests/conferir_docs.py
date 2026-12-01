@@ -9,9 +9,12 @@ Ferramenta de quem MANTEM o repositorio. Roda sem banco e sem Docker:
 O que e conferido:
   1. todo link relativo e toda imagem citada nos .md e nos notebooks existe;
   2. todo `make <alvo>` citado existe no Makefile;
-  3. todo `t=<tabela>` citado e uma tabela (ou avaliacao) que existe;
+  3. todo `t=<tabela>` citado e uma tabela (ou avaliacao) que existe, e todo
+     `e=<etapa>` citado e uma etapa da trilha (0 a 7);
   4. cada notebook traz, na celula de construcao, o SQL IGUAL ao gabarito;
-  5. os notebooks estao em dia com as fontes em scripts/notebooks/.
+  5. os notebooks estao em dia com as fontes em scripts/notebooks/;
+  6. os notebooks estao SEM saida: o aluno os recebe limpos, e o
+     `make status` usa as celulas rodadas do notebook 01 para marcar a etapa 1.
 """
 import json
 import os
@@ -70,6 +73,8 @@ alvos_make = set(re.findall(r"^([a-zA-Z0-9_-]+):", ler("Makefile"), re.M))
 sys.path.insert(0, RAIZ)
 TABELAS = set(re.findall(r'^\s+"(\w+)":\s+\(\d', ler("liga/contrato.py"), re.M))
 VALIDOS_T = TABELAS | {"legado", "fraude", "<tabela>"}
+ETAPAS = {str(n) for n in range(0, 1 + len([p for p in os.listdir(os.path.join(RAIZ, "trilha"))
+                                             if re.match(r"\d\d_", p)]))} | {"N"}
 n_make = 0
 for arq, texto in textos():
     for alvo, resto in re.findall(r"\bmake ([a-z][a-z0-9_-]*)([^\n`|]*)", texto):
@@ -81,6 +86,11 @@ for arq, texto in textos():
         for t in re.findall(r"\bt=([\w<>]+)", resto):
             if t not in VALIDOS_T:
                 erros.append("%s: `make %s t=%s`: tabela desconhecida" % (arq, alvo, t))
+        if alvo == "conferir":
+            for e in re.findall(r"\be=(\w+)", resto):
+                if e not in ETAPAS:
+                    erros.append("%s: `make conferir e=%s`: a trilha vai da etapa 0 a %d"
+                                 % (arq, e, len(ETAPAS) - 2))
 
 # 4. o SQL do notebook e o do gabarito -------------------------------------
 n_gab = 0
@@ -114,6 +124,16 @@ for fonte in sorted(arquivos(".txt")):
         if bloco not in cel:
             erros.append("%s: desatualizado em relacao a %s (rode scripts/gerar_notebooks.py)" % (nb, fonte))
             break
+
+# 6. notebooks sem saida ----------------------------------------------------
+for nb in sorted(arquivos(".ipynb")):
+    if not nb.startswith("notebooks" + os.sep):
+        continue
+    rodadas = [c for c in json.loads(ler(nb))["cells"]
+               if c["cell_type"] == "code" and (c.get("execution_count") or c.get("outputs"))]
+    if rodadas:
+        erros.append("%s: tem %d celula(s) com saida. O aluno recebe os notebooks limpos: "
+                     "git checkout %s (ou rode scripts/gerar_notebooks.py)" % (nb, len(rodadas), nb))
 
 print("links: %d   comandos make: %d   gabaritos: %d   notebooks: %d" % (n_links, n_make, n_gab, n_nb))
 if erros:

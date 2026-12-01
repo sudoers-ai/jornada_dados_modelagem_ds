@@ -35,8 +35,10 @@ com entregas **concluídas antes** de o caminhão sair.
 4. Leia a 7.3, rode a **7.4** (constrói a tabela) e a conferência.
 5. Rode a 7.5: com o rótulo honesto, qual transportadora mais atrasa?
 
+<!-- teste: make testar-trilha args="--notebook 07" -->
 ## ✅ A prova
 
+<!-- rodar: shell -->
 ```bash
 make conferir t=ds_entrega
 ```
@@ -53,6 +55,7 @@ make conferir t=ds_entrega
 
 E o placar completo:
 
+<!-- rodar: shell -->
 ```bash
 make progresso
 ```
@@ -61,6 +64,37 @@ make progresso
   ██████  6 de 6 etapas com prova concluídas
   🏁 Trilha completa. Siga para os desafios: desafios/desafios.md
 ```
+
+## ✔️ Confira a etapa 7
+
+Feche a etapa com a conferência da trilha. No terminal, na pasta do repositório:
+
+<!-- rodar: shell -->
+```bash
+make conferir e=7
+```
+
+```text
+Conferindo a etapa 7 - Rótulo por regra: entregas (trilha/07_rotulo_por_regra/README.md)
+
+  ✅ a tabela existe
+  ✅ as 13 colunas do modelo estão lá, com os tipos certos
+  ✅ grão: 1 linha por (id_transporte, id_pedido), nenhuma repetida
+  ✅ linhas: 4.599 (esperado 4.599)
+  ✅ conteúdo: as 11 colunas batem com a referência, linha a linha
+
+✅ Etapa 7 conferida. Roteiro seguinte: desafios/desafios.md
+```
+
+São as mesmas cinco linhas do `make conferir t=ds_entrega`: o que esta etapa deixa no
+ambiente é a tabela, então conferir a etapa é conferir a tabela. O que muda é o
+formato, igual em todas as etapas, e a última linha, que diz qual é o roteiro seguinte.
+
+Saiu algum ❌? Cada um diz o que está diferente e, quando dá, mostra um exemplo e uma
+dica. Corrija no notebook, rode a célula de novo e confira outra vez: o comando não mexe
+no seu trabalho, então pode ser repetido quantas vezes você quiser. (Quando há ❌, a
+última linha é `make: *** [...] Error 1`: é só o `make` avisando que a conferência não
+passou.)
 
 ## 🆘 Se deu errado
 
@@ -77,6 +111,7 @@ make progresso
 * [ ] Sei explicar censura com o exemplo dos caminhões recentes
 * [ ] Sei por que a taxa da transportadora só olha entregas anteriores à saída
 * [ ] `make conferir t=ds_entrega` deu ✅
+* [ ] `make conferir e=7` termina com **✅ Etapa 7 conferida**
 * [ ] `make progresso` mostra 6 de 6
 
 ---

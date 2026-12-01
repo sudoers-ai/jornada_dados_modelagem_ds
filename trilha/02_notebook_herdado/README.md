@@ -76,16 +76,19 @@ Rode as células da Parte C, uma por uma. Cada uma isola um erro:
 | 6 | `qtd_contas` é o total até a foto | **atributo calculado com o futuro** |
 | 7 | fraudes ainda não descobertas | **maturação do rótulo** |
 
+<!-- teste: make testar-trilha args="--notebook 02" -->
 ## ✅ A prova
 
 No terminal:
 
+<!-- rodar: shell -->
 ```bash
 make avaliar t=legado
 ```
 
 A saída é a mesma da Parte B. E o placar marca a etapa:
 
+<!-- rodar: shell -->
 ```bash
 make progresso
 ```
@@ -93,6 +96,45 @@ make progresso
 ```text
   Etapa 2  O notebook herdado                 ✅ investigado
 ```
+
+## ✔️ Confira a etapa 2
+
+No terminal, na pasta do repositório:
+
+<!-- rodar: shell -->
+```bash
+make conferir e=2
+```
+
+```text
+Conferindo a etapa 2 - O notebook herdado (trilha/02_notebook_herdado/README.md)
+
+  ✅ dataset do notebook herdado salvo: legado.dataset_fraude, com 17.253 linhas para 5.000 pedidos
+  ✅ o primeiro erro já aparece aqui: 3.45 linhas por pedido (o grão não é o pedido)
+
+  A queda do AUC em produção (Parte B) e os sete erros (Parte C) você vê rodando:
+  make avaliar t=legado   ou a célula avaliar("legado") do notebook.
+  O ❌ no fim dessa avaliação é o resultado esperado: é a prova de que o notebook mente.
+
+✅ Etapa 2 conferida. Roteiro seguinte: trilha/03_feature_table/README.md
+```
+
+O que cada linha quer dizer:
+
+* **dataset salvo** — a Parte A foi rodada até o fim: o dataset do notebook herdado está
+  no banco, e é ele que o `make avaliar t=legado` avalia;
+* **3.45 linhas por pedido** — o erro nº 1 da Parte C, visto de fora: a tabela tem mais
+  linhas do que pedidos.
+
+A queda do AUC e os outros seis erros não ficam gravados em lugar nenhum: são o que o
+`make avaliar t=legado` e a Parte C mostram na tela. Por isso continuam na lista
+"✅ Antes de seguir", que só você pode marcar.
+
+Saiu algum ❌? Cada um diz o que está diferente e, quando dá, mostra um exemplo e uma
+dica. Corrija no notebook, rode a célula de novo e confira outra vez: o comando não mexe
+no seu trabalho, então pode ser repetido quantas vezes você quiser. (Quando há ❌, a
+última linha é `make: *** [...] Error 1`: é só o `make` avisando que a conferência não
+passou.)
 
 ## 🆘 Se deu errado
 
@@ -108,6 +150,7 @@ make progresso
 * [ ] Rodei `avaliar("legado")` e vi a queda em produção
 * [ ] Sei explicar cada um dos sete erros com uma frase
 * [ ] `make progresso` mostra a etapa 2 como ✅ investigado
+* [ ] `make conferir e=2` termina com **✅ Etapa 2 conferida**
 
 ---
 
