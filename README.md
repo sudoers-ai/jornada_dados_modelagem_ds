@@ -416,6 +416,13 @@ prática. São opcionais: assista antes da etapa indicada.
 
 O curso completo: [Curso do Data Science até o Machine Learning](https://www.youtube.com/playlist?list=PLG3GQy8QFLFg).
 
+**📖 Artigos**
+
+Para ler com calma, no Medium, ou assistir na playlist
+[A História do Bit](https://www.youtube.com/playlist?list=PLN6BLxkzCZuM) (opcional):
+
+- [A Era da Análise](https://medium.com/@aquino.vale/cap%C3%ADtulo-06-a-era-da-an%C3%A1lise-quando-os-dados-se-tornaram-territ%C3%B3rio-30b7c5f8585e): explorar e interpretar os dados · [📺 vídeo](https://www.youtube.com/watch?v=IIWcsmJIFgw&list=PLN6BLxkzCZuM)
+
 Deixe seu like e comentário nos vídeos do YouTube, isso ajuda e incentiva nosso trabalho.
 
 ---
