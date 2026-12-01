@@ -37,7 +37,9 @@ troque a porta no `.env` e rode `make subir` de novo.
 
 ### `docker: 'compose' is not a docker command`
 
-Falta o Docker Compose v2. No Linux: `sudo apt install docker-compose-plugin`.
+Falta o Docker Compose v2. No Ubuntu:
+`sudo apt install docker-compose-v2` (se o Docker veio do site da Docker,
+`sudo apt install docker-compose-plugin`).
 No Windows e no Mac ele já vem com o Docker Desktop: atualize o Docker Desktop.
 
 ### `permission denied while trying to connect to the Docker daemon`
