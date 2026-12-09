@@ -423,6 +423,7 @@ Para ler com calma, no Medium, ou assistir na playlist
 
 - [A Era da Análise](https://medium.com/@aquino.vale/cap%C3%ADtulo-06-a-era-da-an%C3%A1lise-quando-os-dados-se-tornaram-territ%C3%B3rio-30b7c5f8585e): explorar e interpretar os dados · [📺 vídeo](https://www.youtube.com/watch?v=IIWcsmJIFgw&list=PLN6BLxkzCZuM)
 - [Transformando dados em informação](https://medium.com/@aquino.vale/transformando-dados-em-informa%C3%A7%C3%A3o-393c8cb8298d): transformações e campos calculados
+- [Similaridade entre String](https://medium.com/@aquino.vale/similaridade-entre-string-70f8dc2975c6): comparar nomes parecidos com Python
 
 Deixe seu like e comentário nos vídeos do YouTube, isso ajuda e incentiva nosso trabalho.
 
