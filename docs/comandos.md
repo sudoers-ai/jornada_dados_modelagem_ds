@@ -35,6 +35,18 @@ raiz** do repositório.
 | `make psql` | `docker exec -it modelagem_ds_postgres psql -U sudoers -d liga_sudoers_dw` | SQL direto no DW (saia com `\q`) |
 | `make sql f=arquivo.sql` | `docker compose exec jupyter psql -f arquivo.sql` | roda um arquivo `.sql` no DW |
 
+## Chamados do dia a dia
+
+| `make` | Comando equivalente | Para quê |
+|---|---|---|
+| `make cenarios` | `bash scripts/cenario.sh listar` | os chamados: abertos, resolvidos e as dicas vistas |
+| `make cenario c=j1` | `bash scripts/cenario.sh abrir j1` | cria o problema do chamado e mostra o pedido |
+| `make dica c=j1` | `bash scripts/cenario.sh dica j1` | a próxima dica (são 3) |
+| `make conferir c=j1` | `bash scripts/cenario.sh conferir j1` | resolveu? sem estragar o resto? |
+| `make cenario c=0` | `bash scripts/cenario.sh abrir 0` | desfaz os chamados abertos (os seus arquivos ficam) |
+
+Os quatro rodam `python -m liga.cenarios` dentro do container do Jupyter.
+
 ## Provas
 
 | `make` | Equivalente no notebook | Para quê |
@@ -79,6 +91,7 @@ from liga import sql, executar, conferir, avaliar, progresso
 |---|---|
 | `make testar-trilha` | executa os sete notebooks em ordem, num banco limpo, e confere tudo |
 | `make testar-trilha args="--notebook 03"` | executa só o notebook 03, sem apagar nada |
+| `make testar-cenarios` | abre, reprova, pede as dicas e desfaz cada chamado (`s=PASTA` testa também as soluções) |
 
 Fora do `make`, na sua máquina (os dois precisam do `python3`):
 
