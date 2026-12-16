@@ -70,6 +70,13 @@ parou, e `make conferir e=N` confere a etapa `N`, item por item.
 * [ ] Escolhi o meu nível em [desafios/desafios.md](../desafios/desafios.md)
 * [ ] Entregáveis prontos
 
+### 9) Chamados do dia a dia
+
+* [ ] `make cenarios` lista os chamados do Júnior
+* [ ] Abri o primeiro: `make cenario c=j1`
+* [ ] `make conferir c=j1`: **Chamado j1 resolvido**
+* [ ] `make conferir c=j2` e `make conferir c=j3`: resolvidos
+
 ### Ao fim de cada aula
 
 * [ ] Salvei os notebooks no JupyterLab (`Ctrl + S`)

@@ -1,0 +1,37 @@
+# 🚨 Os chamados do dia a dia: como são feitos
+
+> ⬅️ [README principal](../README.md)
+
+Para quem mantém o repositório. O aluno usa só os comandos do README.
+
+## Um chamado é uma pasta
+
+| Arquivo | O que é |
+|---|---|
+| `chamado.md` | o pedido: `# Título`, `**De:** quem pediu`, o que é "resolvido" e o passo a passo |
+| `dica1.md` a `dica3.md` | onde olhar, o que está errado, como resolver |
+| `consulta.sql` | o problema. O `make cenario` copia para `chamados/<c>.sql` e roda |
+| `desfazer.sql` | apaga o que o chamado criou (o `make cenario c=0` usa) |
+| `conferir.sql` | devolve linhas `(ok, texto)`; as linhas `-- objeto: schema.nome` dizem o que tem que existir |
+
+E um arquivo comum a todos, o [`guarda.sql`](./guarda.sql): as tabelas do DW não podem mudar
+(a foto do DW é fixa, então as contagens também são). O motor fica em `liga/cenarios.py`; o
+estado do aluno, em `.cenarios.json` e na pasta `chamados/`, os dois fora do git.
+
+## As regras
+
+* **Nenhum atalho resolve.** O defeito fica numa peça nova (o schema `chamados`), que nem o
+  `make gabarito` nem o `make carregar` consertam.
+* **Só vale com o chamado aberto:** sem o `make cenario`, o `make conferir c=` reprova.
+* **A última linha diz o que falta**, em português: é ela que a Jornada mostra.
+* **O repositório não sabe de moedas.** O relógio, o preço das dicas e as moedas são da Jornada.
+* **Sem solução aqui:** o repositório é público. As soluções ficam num lugar privado.
+
+## Testar
+
+```bash
+make testar-cenarios            # abre, reprova, pede as 3 dicas e desfaz cada chamado
+make testar-cenarios s=PASTA    # e aplica PASTA/j1.sql (...) e confere que passa
+```
+
+O teste guarda e devolve o estado do aluno, e falha se algo fora do schema `chamados` mudar.

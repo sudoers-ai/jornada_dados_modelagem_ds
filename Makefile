@@ -25,7 +25,8 @@ $(shell [ -f .env ] || cp .env.example .env 2>/dev/null)
 export PORTA_POSTGRES PORTA_JUPYTER
 
 .PHONY: ajuda verificar subir carregar status derruba limpar logs consertar diagnostico \
-        jupyter psql sql conferir progresso avaliar gabarito refazer testar-trilha
+        jupyter psql sql conferir progresso avaliar gabarito refazer testar-trilha \
+        cenario dica cenarios testar-cenarios
 
 ajuda:  ## mostra esta ajuda
 	@echo ""
@@ -36,6 +37,7 @@ ajuda:  ## mostra esta ajuda
 	@echo ""
 	@echo "  Etapas do make conferir e=N: 0 ambiente, 1 conhecer o DW, 2 notebook herdado,"
 	@echo "  3 feature table, 4 tabela de treino, 5 painel, 6 serie temporal, 7 rotulo por regra"
+	@echo "  Chamados do dia a dia (depois da trilha): make cenarios"
 	@echo ""
 
 # ---------------------------------------------------------------- ambiente
@@ -88,9 +90,11 @@ sql:         ## roda um arquivo .sql no DW (make sql f=caminho.sql)
 	@$(NO_JUPYTER) psql -v ON_ERROR_STOP=1 -f $(f)
 
 # ---------------------------------------------------------------- provas
-conferir:    ## fiz certo? uma etapa (make conferir e=3) ou uma tabela (make conferir t=fs_cliente)
+conferir:    ## fiz certo? uma etapa (e=3), uma tabela (t=fs_cliente) ou um chamado (c=j1)
 	@if [ -n "$(e)" ]; then \
 	   bash scripts/conferir.sh "$(e)"; \
+	 elif [ -n "$(c)" ]; then \
+	   bash scripts/cenario.sh conferir "$(c)"; \
 	 else \
 	   bash scripts/esperar.sh && $(NO_JUPYTER) python -m liga.conferir $(t); \
 	 fi
@@ -111,5 +115,22 @@ refazer:     ## apaga uma tabela sua para refazer do zero (make refazer t=fs_cli
 	@test -n "$(t)" || (echo "uso: make refazer t=<tabela>" && exit 1)
 	@$(NO_JUPYTER) psql -q -c "DROP TABLE IF EXISTS analytics.$(t) CASCADE" && echo "analytics.$(t) apagada."
 
+# ---------------------------------------------------------------- chamados do dia a dia
+cenario:     ## abre um chamado do dia a dia (make cenario c=j1); c=0 desfaz os abertos
+	@test -n "$(c)" || (echo "uso: make cenario c=j1   (c=0 desfaz os abertos; a lista: make cenarios)" && exit 1)
+	@bash scripts/cenario.sh abrir "$(c)"
+
+dica:        ## a proxima dica de um chamado (make dica c=j1)
+	@test -n "$(c)" || (echo "uso: make dica c=j1" && exit 1)
+	@bash scripts/cenario.sh dica "$(c)"
+
+cenarios:    ## os chamados do dia a dia: abertos, resolvidos e as dicas vistas
+	@bash scripts/cenario.sh listar
+
 testar-trilha: ## (manutencao) executa todos os notebooks, em ordem, e confere
 	@$(NO_JUPYTER) python tests/testar_trilha.py $(args)
+
+testar-cenarios: ## (manutencao) abre, reprova e desfaz cada chamado; s=PASTA testa tambem as solucoes
+	@bash scripts/esperar.sh
+	@rm -rf saida/solucoes; if [ -n "$(s)" ]; then mkdir -p saida && cp -r "$(s)" saida/solucoes; fi
+	@$(NO_JUPYTER) python tests/testar_cenarios.py $(if $(s),--solucoes saida/solucoes); r=$$?; rm -rf saida/solucoes; exit $$r
