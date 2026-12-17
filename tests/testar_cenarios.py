@@ -5,13 +5,15 @@ Testa os chamados do dia a dia (cenarios/), do jeito que o aluno faria.
 Ferramenta de quem MANTEM o repositorio:
 
     make testar-cenarios            abre, reprova, pede as dicas e desfaz cada chamado
-    make testar-cenarios s=PASTA    e tambem aplica PASTA/j1.sql (...) e confere que passa
+    make testar-cenarios s=PASTA    e tambem aplica PASTA/j1.sql (...) e confere que passa;
+                                    antes, aplica cada PASTA/j1.errada*.sql (se houver)
+                                    e confere que a conferencia reprova
 
 As solucoes NAO ficam neste repositorio, que e publico.
 O estado do aluno (.cenarios.json e a pasta chamados/) e guardado antes e
 devolvido no fim. Falha se um chamado nao abre, se a conferencia passa sem
-ter sido resolvido, se a solucao nao passa, se algo fora do schema chamados
-mudou, ou se o desfazer deixa sobra.
+ter sido resolvido, se a solucao nao passa, se uma solucao errada passa, se
+algo fora do schema chamados mudou, ou se o desfazer deixa sobra.
 """
 import contextlib
 import io
@@ -105,6 +107,15 @@ def main():
                 if rodar("dica", c)[0] != 0:
                     falhou(c, "make dica falhou na dica %d" % n)
             if solucoes:
+                pasta = os.path.join(RAIZ, solucoes)
+                for errada in sorted(f for f in os.listdir(pasta)
+                                     if f.startswith(c + ".errada") and f.endswith(".sql")):
+                    aplicar(os.path.join(pasta, errada))
+                    cod, ultima = rodar("conferir", c)
+                    if cod == 0:
+                        falhou(c, "a solução errada %s passou" % errada)
+                    else:
+                        print("  %s✅%s %s reprova %s: %s%s%s" % (V, F, c, errada, C, ultima, F))
                 sol = os.path.join(RAIZ, solucoes, c + ".sql")
                 if not os.path.isfile(sol):
                     falhou(c, "sem solução em %s" % sol)
