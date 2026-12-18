@@ -75,7 +75,7 @@ entre um número de notebook e um número de produção.
 
 * [ ] **Docker** e **Docker Compose v2**
 * [ ] **`make`** — todos os comandos da trilha começam com ele
-* [ ] ~2 GB de RAM livres e ~2 GB de disco
+* [ ] ~3 GB de RAM livres e ~4 GB de disco
 * [ ] Um navegador (o JupyterLab abre nele)
 
 > **Você não precisa instalar Python, Jupyter, pandas nem PostgreSQL.** Tudo roda
@@ -158,7 +158,7 @@ Tudo certo. Próximo passo: make subir
 make subir
 ```
 
-Na primeira vez ele baixa e monta as imagens (alguns minutos) e **carrega o Data
+Na primeira vez ele baixa as imagens da Liga (alguns minutos) e **carrega o Data
 Warehouse** (menos de um minuto). No fim:
 
 ```

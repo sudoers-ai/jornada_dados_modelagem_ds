@@ -4,7 +4,8 @@
 #   postgres   o Data Warehouse (e o transacional que o alimenta)
 #   jupyter    JupyterLab com pandas e scikit-learn: onde voce trabalha
 #
-# Repositorio AUTOCONTIDO: nao depende de nenhum outro repo no ar.
+# As imagens vem da familia 2027.1 da Liga (ghcr.io/sudoers-ai/liga-*),
+# fixadas por FAMILIA em liga.versao. Nada e construido na sua maquina.
 # As portas so ficam visiveis na sua maquina (127.0.0.1).
 # ==========================================================================
 name: jornada_dados_modelagem_ds
@@ -12,7 +13,7 @@ name: jornada_dados_modelagem_ds
 services:
 
   postgres:
-    image: postgres:16
+    image: pgvector/pgvector:pg16
     container_name: modelagem_ds_postgres
     environment:
       TZ: America/Sao_Paulo
@@ -32,23 +33,34 @@ services:
     networks: [ds_net]
 
   jupyter:
-    build: ./ferramentas
-    image: jornada_dados_modelagem_ds/jupyter
+    image: ghcr.io/sudoers-ai/liga-jupyter:${FAMILIA}
     container_name: modelagem_ds_jupyter
     # roda com o SEU usuario: os notebooks que voce salvar continuam seus
     user: "${UID:-1000}:${GID:-1000}"
     environment:
       TZ: America/Sao_Paulo
+      HOME: /tmp
+      MPLCONFIGDIR: /tmp/matplotlib
       PGHOST: postgres
       PGUSER: sudoers
       PGPASSWORD: password
       PGDATABASE: liga_sudoers_dw
       PYTHONPATH: /app
+    working_dir: /app
+    command:
+      - jupyter
+      - lab
+      - --ip=0.0.0.0
+      - --port=8888
+      - --no-browser
+      - --IdentityProvider.token=
+      - --ServerApp.password=
+      - --ServerApp.root_dir=/app
+      - --LabApp.default_url=/lab/tree/notebooks
     ports:
       - "127.0.0.1:${PORTA_JUPYTER:-8899}:8888"
     volumes:
       - ./:/app
-    working_dir: /app
     depends_on:
       postgres:
         condition: service_healthy

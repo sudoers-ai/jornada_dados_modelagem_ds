@@ -24,6 +24,13 @@ $(shell [ -f .env ] || cp .env.example .env 2>/dev/null)
 -include .env
 export PORTA_POSTGRES PORTA_JUPYTER
 
+# Familia de imagens e momento de dados da Liga (ghcr.io/sudoers-ai/liga-*).
+# PROVISORIO: quando as pecas comuns chegarem (comum/liga.mk), este bloco e
+# substituido por "include liga.mk" com os alvos instalar/restaurar-momento/
+# conferir-momento/atualizar/testar-sem-solucao/testar-com-solucao.
+-include liga.versao
+export FAMILIA MOMENTO
+
 .PHONY: ajuda verificar subir carregar status derruba limpar logs consertar diagnostico \
         jupyter psql sql conferir progresso avaliar gabarito refazer testar-trilha \
         cenario dica cenarios testar-cenarios
@@ -46,7 +53,7 @@ verificar:   ## confere Docker, portas e memoria ANTES de subir
 	@bash scripts/verificar.sh
 
 subir:       ## sobe o banco e o JupyterLab, e carrega o DW na primeira vez
-	$(DC) up -d --build
+	$(DC) up -d
 	@echo "aguardando os containers ficarem prontos..."
 	@bash scripts/esperar.sh
 	@$(NO_JUPYTER) bash carga/carregar.sh

@@ -1,6 +1,6 @@
 # Quantos clientes tinham 3 pedidos ou mais em 1º de julho?
 
-**De:** Rafael, do CRM
+**De:** Clara, do CRM
 
 > O painel de clientes fiéis (a view `chamados.clientes_fieis`) diz que, **em 1º de
 > julho**, tínhamos 479 clientes com 3 pedidos ou mais. O relatório do CRM, que é
