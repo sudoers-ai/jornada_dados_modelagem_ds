@@ -69,7 +69,7 @@ make progresso
 ```
 
 ```text
-  ██████████  10 de 10 etapas com prova concluídas
+  ██████  6 de 6 etapas com prova concluídas
   🏁 Trilha completa. Siga para os desafios: desafios/desafios.md
 ```
 
@@ -86,7 +86,7 @@ make progresso
 * [ ] Sei por que a `receita` batia mesmo com o `count(*)` errado
 * [ ] Sei explicar por que código que roda não é prova de que está certo
 * [ ] `make conferir t=ds_receita_uf` deu ✅
-* [ ] `make progresso` mostra 10 de 10
+* [ ] `make progresso` mostra 6 de 6
 
 ---
 

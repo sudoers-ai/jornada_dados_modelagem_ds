@@ -43,8 +43,8 @@ CURTO = {0: "ambiente", 1: "conhecer o DW", 2: "notebook herdado", 3: "feature t
          8: "JSON e arrays", 9: "coorte e funil", 10: "camada de métricas",
          11: "conferência IA"}
 TITULO = {0: "Ambiente"}
-TITULO.update({n: nome for n, nome, _ in PLACAR})
-TABELA = {n: alvo for n, _, alvo in PLACAR if alvo and alvo != "legado"}
+TITULO.update({n: nome for n, nome, *_ in PLACAR})
+TABELA = {n: alvo for n, _, alvo, _ in PLACAR if alvo and alvo != "legado"}
 ULTIMA = max(TITULO)
 
 falhas = avisos = 0
