@@ -4,12 +4,12 @@
 
 > O painel de fraude por semana (a view `chamados.fraude_semanal`) mostra **2,4%** nesta
 > semana. Nas seis semanas anteriores, ficou entre 7% e 9%. Estou pensando em tirar gente
-> da equipe de análise, mas antes quero saber: a fraude caiu mesmo?
-> O painel sai da `chamados.rotulo_fraude`, um pedido por linha, que o time de modelos
+> da equipe de análise, mas antes quero saber: a fraude caiu mesmo? A análise fecha todo
+> caso em até uma semana. O painel sai da `chamados.rotulo_fraude`, um pedido por linha, que o time de modelos
 > também usa para treinar o próximo modelo. Se o número estiver errado, quero a base e o
 > painel certos: mostrando o que a gente já sabe, sem fingir que sabe o resto.
 
-**Está resolvido quando:** na base, todo pedido cuja resposta ainda pode mudar fica sem rótulo (nulo), todos os outros continuam como estão e nenhum pedido sai; e o painel conta, em `pedidos_com_rotulo` e na taxa, só os pedidos com rótulo, deixando sem taxa a semana que ainda não tem nenhum.
+**Está resolvido quando:** na base, todo pedido ainda dentro do prazo de confirmação fica sem rótulo, seja qual for o rótulo de hoje, todos os outros continuam como estão e nenhum pedido sai; e o painel conta, em `pedidos_com_rotulo` e na taxa, só os pedidos com rótulo, deixando sem taxa a semana que ainda não tem nenhum.
 
 ## O que você recebeu
 

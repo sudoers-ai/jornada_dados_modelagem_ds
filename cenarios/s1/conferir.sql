@@ -76,8 +76,8 @@ FROM n, LATERAL (VALUES
              ELSE format('a base tem %s linhas para %s pedidos (eram %s, um por linha, com a data da venda): nenhum pedido sai da base',
                          linhas, presentes, esperados) END),
     (2, cedo = 0,
-        CASE WHEN cedo = 0 THEN 'nenhum pedido que ainda pode virar fraude tem rótulo'
-             ELSE format('%s pedido(s) ainda podem mudar de resposta e já têm rótulo (ex.: %s)', cedo, ex_cedo) END),
+        CASE WHEN cedo = 0 THEN 'nenhum pedido dentro do prazo de confirmação tem rótulo'
+             ELSE format('%s pedido(s) dentro do prazo de confirmação já têm rótulo (ex.: %s)', cedo, ex_cedo) END),
     (3, antigos = 0 AND trocados = 0,
         CASE WHEN antigos = 0 AND trocados = 0 THEN 'os outros pedidos continuam com o rótulo do DW'
              WHEN trocados > 0 THEN format('%s pedido(s) com um rótulo diferente do DW: o que já se sabe não muda', trocados)

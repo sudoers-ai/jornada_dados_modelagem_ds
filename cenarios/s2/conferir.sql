@@ -6,7 +6,9 @@
 --   3. a noite de 21/08 de novo (o agendador repetiu)
 --   4. a noite de 01/09, depois de 11 noites sem rodar
 -- Em cada passo, a tabela tem que ser igual ao calculo completo (o da carga original),
--- e nenhuma linha de um dia anterior ao ultimo ja carregado pode ser regravada.
+-- e nenhuma linha de um dia anterior ao ultimo ja carregado pode ser regravada. Na noite
+-- de 21/08, a carga tambem nao pode ler do DW mais que metade do que leu a carga do zero
+-- (linhas lidas, pelo pg_stat_xact_user_tables): se le, ainda recalcula o historico.
 BEGIN;
 
 -- o calculo completo, do jeito original, ate 01/09
@@ -61,6 +63,13 @@ EXCEPTION WHEN OTHERS THEN
     RETURN SQLERRM;
 END $f$;
 
+-- quantas linhas do DW (schema public) esta transacao ja leu
+CREATE FUNCTION pg_temp.lidas() RETURNS bigint LANGUAGE sql AS $f$
+    SELECT coalesce(sum(seq_tup_read + coalesce(idx_tup_fetch, 0)), 0)::bigint
+    FROM pg_stat_xact_user_tables
+    WHERE schemaname = 'public'
+$f$;
+
 -- quantas linhas nao batem com o calculo completo ate o dia, e um exemplo
 CREATE FUNCTION pg_temp.diferencas(ate date, OUT n bigint, OUT exemplo text) LANGUAGE sql AS $f$
     SELECT count(*),
@@ -89,20 +98,25 @@ CREATE FUNCTION pg_temp.diferencas(ate date, OUT n bigint, OUT exemplo text) LAN
 $f$;
 
 -- uma noite do agendador: guarda a versao de cada linha antiga, roda e compara
-CREATE FUNCTION pg_temp.noite(dia date, rotulo text, sucesso text, OUT ok boolean, OUT texto text)
+CREATE FUNCTION pg_temp.noite(dia date, rotulo text, sucesso text, cheia bigint,
+                              OUT ok boolean, OUT texto text)
 LANGUAGE plpgsql AS $f$
 DECLARE
     erro text;
     ultimo date;
     d record;
     regravadas bigint;
+    antes bigint;
+    lidas bigint;
 BEGIN
     SELECT max(data) INTO ultimo FROM chamados.cliente_dia;
     CREATE TEMP TABLE IF NOT EXISTS _foto (linha tid, versao text, id_pessoa bigint, data date);
     TRUNCATE _foto;
     INSERT INTO _foto
         SELECT ctid, xmin::text, id_pessoa, data FROM chamados.cliente_dia WHERE data < ultimo;
+    antes := pg_temp.lidas();
     erro := pg_temp.carga(dia);
+    lidas := pg_temp.lidas() - antes;
     IF erro IS NOT NULL THEN
         ok := false;
         texto := format('%s: a carga deu erro: %s', rotulo, erro);
@@ -122,6 +136,11 @@ BEGIN
         texto := format('%s: o resultado bate, mas a carga regravou %s linha(s) de dias que já estavam '
                         'carregados (até %s). Cada noite só pode calcular o que é novo',
                         rotulo, regravadas, to_char(ultimo - 1, 'DD/MM'));
+    ELSIF cheia IS NOT NULL AND lidas > cheia / 2 THEN
+        ok := false;
+        texto := format('%s: a noite leu quase tanto quanto a carga inteira: ela ainda recalcula o '
+                        'histórico (%s linhas lidas do DW, contra %s na carga do zero)',
+                        rotulo, lidas, cheia);
     ELSE
         ok := true;
         texto := sucesso;
@@ -134,10 +153,14 @@ DECLARE
     d record;
     n record;
     r record;
+    antes bigint;
+    cheia bigint;
 BEGIN
     -- 1. do zero
     DELETE FROM chamados.cliente_dia;
+    antes := pg_temp.lidas();
     erro := pg_temp.carga(DATE '2026-08-20');
+    cheia := pg_temp.lidas() - antes;
     IF erro IS NOT NULL THEN
         ok := false;
         texto := format('carga do zero (tabela vazia, até 20/08): deu erro: %s', erro);
@@ -156,14 +179,14 @@ BEGIN
     -- 2 a 4. as noites
     FOR n IN SELECT * FROM (VALUES
             (1, DATE '2026-08-21', 'na noite de 21/08',
-                'a noite de 21/08: só o dia novo foi gravado, igual ao cálculo completo'),
+                'a noite de 21/08: só o dia novo foi calculado e gravado, igual ao cálculo completo', true),
             (2, DATE '2026-08-21', 'quando a noite de 21/08 rodou de novo',
-                'a noite de 21/08 de novo (o agendador repetiu): nada duplicou, nada foi regravado'),
+                'a noite de 21/08 de novo (o agendador repetiu): nada duplicou, nada foi regravado', false),
             (3, DATE '2026-09-01', 'na noite de 01/09, depois de 11 noites sem rodar',
-                'a noite de 01/09, depois de 11 noites sem rodar: entraram todos os dias que faltavam')
-        ) v(i, dia, rotulo, sucesso) ORDER BY v.i
+                'a noite de 01/09, depois de 11 noites sem rodar: entraram todos os dias que faltavam', false)
+        ) v(i, dia, rotulo, sucesso, mede) ORDER BY v.i
     LOOP
-        SELECT * INTO r FROM pg_temp.noite(n.dia, n.rotulo, n.sucesso);
+        SELECT * INTO r FROM pg_temp.noite(n.dia, n.rotulo, n.sucesso, CASE WHEN n.mede THEN cheia END);
         ok := r.ok;
         texto := r.texto;
         RETURN NEXT;

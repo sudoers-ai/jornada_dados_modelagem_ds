@@ -12,7 +12,7 @@
 > e, quando alguém precisa recarregar tudo, esvazia a tabela e chama a carga. Os números
 > não podem mudar: os modelos dependem deles.
 
-**Está resolvido quando:** cada noite grava só os dias que faltam, sem regravar os que já estavam na tabela; rodar de novo não duplica nada; depois de noites sem rodar, entram todos os dias que faltavam; com a tabela vazia, a carga traz tudo; e, em todos os casos, a tabela fica igual à da carga completa.
+**Está resolvido quando:** cada noite calcula e grava só os dias que faltam, sem percorrer de novo o histórico e sem regravar os dias que já estavam na tabela; rodar de novo não duplica nada; depois de noites sem rodar, entram todos os dias que faltavam; com a tabela vazia, a carga traz tudo; e, em todos os casos, a tabela fica igual à da carga completa.
 
 ## O que você recebeu
 
@@ -26,11 +26,14 @@ Este é um chamado 🔴 Sênior: o pedido diz o que precisa acontecer, e o como 
 1. Leia a carga em `chamados/s2.sql` e rode a noite de hoje no banco (`make psql`):
    `CALL chamados.carga_noturna('2026-09-01');`
 2. Decida como a carga descobre o que falta e como calcula os dias novos com o histórico certo.
-3. Reescreva a carga em `chamados/s2.sql`. Mantenha o nome, o parâmetro e a tabela.
+3. Reescreva a carga em `chamados/s2.sql`. Mantenha o nome, o parâmetro e a tabela, e
+   monte os dias pela `public.dim_tempo`, como a carga original.
 4. Recrie: `make sql f=chamados/s2.sql`
 5. Teste você mesmo: esvazie a tabela, carregue até um dia, rode as noites seguintes e
-   compare com a carga original.
+   compare com a carga original, que continua em `cenarios/s2/consulta.sql` (rode-a com
+   `make sql f=cenarios/s2/consulta.sql` quando quiser a tabela e a carga de volta).
 6. Confira: `make conferir c=s2`. A conferência roda a sua carga como o agendador faria,
-   numa transação que é desfeita no fim: a sua tabela não muda.
+   numa transação que é desfeita no fim: a sua tabela não muda. Ela também conta quantas
+   linhas do DW a noite lê, e compara com a carga do zero.
 
 Não mexa nas tabelas do DW.
