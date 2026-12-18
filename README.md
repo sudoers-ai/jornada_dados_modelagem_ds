@@ -1,5 +1,8 @@
 # 🧪 Liga Sudoers — Modelagem de Dados para Cientistas de Dados
 
+> 🗺️ **Na Jornada, este curso é «O número que mente».** Você prepara a tabela certa para que a análise responda com a verdade, e não com um número bonito e errado.
+> Veja onde ele fica no [Mapa da Jornada](https://sudoers-ai.github.io/#/mapa/jornada_dados_modelagem_ds) e [como a Jornada funciona](https://sudoers-ai.github.io/#/como).
+
 ![Desafio Engenheiro de Dados](Desafio%20-%20Jornada%20Engenharia%20de%20Dados.png "Desafio Engenheiro de Dados")
 
 > Parte da **Jornada de Dados**. Na disciplina de modelagem para engenheiros
