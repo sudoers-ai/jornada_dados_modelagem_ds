@@ -18,6 +18,14 @@ E um arquivo comum a todos, o [`guarda.sql`](./guarda.sql): as tabelas do DW nã
 (a foto do DW é fixa, então as contagens também são). O motor fica em `liga/cenarios.py`; o
 estado do aluno, em `.cenarios.json` e na pasta `chamados/`, os dois fora do git.
 
+## Os níveis
+
+* **🟢 Júnior:** o pedido diz o que está errado e onde olhar. A conferência aponta o problema.
+* **🟡 Pleno:** o pedido traz só o sintoma, e a causa fica escondida (às vezes mais de uma, na
+  mesma consulta). A conferência não diz qual coluna nem qual linha da consulta: ela conta
+  o que ainda não bate e dá **um exemplo** para o aluno investigar. As dicas fazem o resto:
+  a 1ª orienta, a 2ª aponta o lugar e a 3ª quase entrega.
+
 ## As regras
 
 * **Nenhum atalho resolve.** O defeito fica numa peça nova (o schema `chamados`), que nem o
@@ -33,5 +41,9 @@ estado do aluno, em `.cenarios.json` e na pasta `chamados/`, os dois fora do git
 make testar-cenarios            # abre, reprova, pede as 3 dicas e desfaz cada chamado
 make testar-cenarios s=PASTA    # e aplica PASTA/j1.sql (...) e confere que passa
 ```
+
+Se a pasta também tiver soluções erradas ou parciais, com o nome `<c>.errada*.sql`
+(`p1.errada1.sql`, `p1.errada2.sql`...), o teste aplica cada uma antes da certa e confere
+que a conferência **reprova**: é a prova de que meia solução não fecha o chamado.
 
 O teste guarda e devolve o estado do aluno, e falha se algo fora do schema `chamados` mudar.

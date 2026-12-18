@@ -379,7 +379,7 @@ jeitos de conferir continuam valendo: `t=` olha **uma tabela**, `e=` olha **uma 
 Depois da trilha, vem o trabalho de verdade: alguém da empresa abre um chamado, e o
 problema aparece **no seu ambiente**. São 9 chamados em três níveis: 🟢 Júnior
 (`j1` a `j3`), 🟡 Pleno (`p1` a `p3`) e 🔴 Sênior (`s1` a `s3`). Por enquanto,
-estão prontos os do Júnior.
+estão prontos os do Júnior e os do Pleno.
 
 | Comando | O que faz |
 |---|---|
@@ -389,11 +389,15 @@ estão prontos os do Júnior.
 | `make conferir c=j1` | resolveu? sem estragar o resto? |
 | `make cenario c=0` | desfaz os chamados abertos (os seus arquivos ficam) |
 
-Cada chamado do Júnior entrega uma view no schema `chamados` e o arquivo que a cria,
-`chamados/j1.sql` (no JupyterLab, a pasta `chamados` fica na raiz). Você corrige o
+Cada chamado do Júnior e do Pleno entrega uma view no schema `chamados` e o arquivo que
+a cria, `chamados/j1.sql` (no JupyterLab, a pasta `chamados` fica na raiz). Você corrige o
 arquivo, recria a view com `make sql f=chamados/j1.sql` e confere. O problema está
 sempre na consulta: mexer nas tabelas do DW não resolve, e o `make conferir` percebe.
 O `make gabarito` também não fecha chamado.
+
+No 🟢 Júnior, o pedido diz onde olhar (cerca de 1 hora por chamado). No 🟡 Pleno, o pedido
+traz só o sintoma: a causa fica escondida, e o trabalho começa pela investigação (cerca de
+2 horas por chamado). Comece pelo Júnior.
 
 > Quem é da Liga Sudoers (Os escolhidos) abre os chamados pela **Jornada**, na tela
 > **Meu trabalho**. Lá o chamado tem relógio, cada dica mostra o preço antes de abrir e
