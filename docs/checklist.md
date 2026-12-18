@@ -72,13 +72,16 @@ parou, e `make conferir e=N` confere a etapa `N`, item por item.
 
 ### 9) Chamados do dia a dia
 
-* [ ] `make cenarios` lista os chamados do Júnior e do Pleno
+* [ ] `make cenarios` lista os chamados do Júnior, do Pleno e do Sênior
 * [ ] Abri o primeiro: `make cenario c=j1`
 * [ ] `make conferir c=j1`: **Chamado j1 resolvido**
 * [ ] `make conferir c=j2` e `make conferir c=j3`: resolvidos
 * [ ] Pleno: abri o primeiro, `make cenario c=p1`
 * [ ] `make conferir c=p1`: **Chamado p1 resolvido**
 * [ ] `make conferir c=p2` e `make conferir c=p3`: resolvidos
+* [ ] Sênior: abri o primeiro, `make cenario c=s1`
+* [ ] `make conferir c=s1`: **Chamado s1 resolvido**
+* [ ] `make conferir c=s2` e `make conferir c=s3`: resolvidos
 
 ### Ao fim de cada aula
 

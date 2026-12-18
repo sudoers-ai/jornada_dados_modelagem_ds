@@ -378,8 +378,7 @@ jeitos de conferir continuam valendo: `t=` olha **uma tabela**, `e=` olha **uma 
 
 Depois da trilha, vem o trabalho de verdade: alguém da empresa abre um chamado, e o
 problema aparece **no seu ambiente**. São 9 chamados em três níveis: 🟢 Júnior
-(`j1` a `j3`), 🟡 Pleno (`p1` a `p3`) e 🔴 Sênior (`s1` a `s3`). Por enquanto,
-estão prontos os do Júnior e os do Pleno.
+(`j1` a `j3`), 🟡 Pleno (`p1` a `p3`) e 🔴 Sênior (`s1` a `s3`).
 
 | Comando | O que faz |
 |---|---|
@@ -397,7 +396,10 @@ O `make gabarito` também não fecha chamado.
 
 No 🟢 Júnior, o pedido diz onde olhar (cerca de 1 hora por chamado). No 🟡 Pleno, o pedido
 traz só o sintoma: a causa fica escondida, e o trabalho começa pela investigação (cerca de
-2 horas por chamado). Comece pelo Júnior.
+2 horas por chamado). No 🔴 Sênior (cerca de 3 horas por chamado), o pedido diz o que
+precisa acontecer, e o como é decisão sua: além das views, você reescreve uma carga (`s2`)
+e escreve testes de dados (`s3`). A conferência roda o seu trabalho em vários casos, numa
+transação que ela desfaz no fim: as suas tabelas não mudam. Comece pelo Júnior.
 
 > Quem é da Liga Sudoers (Os escolhidos) abre os chamados pela **Jornada**, na tela
 > **Meu trabalho**. Lá o chamado tem relógio, cada dica mostra o preço antes de abrir e

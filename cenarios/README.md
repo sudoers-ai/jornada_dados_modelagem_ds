@@ -25,6 +25,9 @@ estado do aluno, em `.cenarios.json` e na pasta `chamados/`, os dois fora do git
   mesma consulta). A conferência não diz qual coluna nem qual linha da consulta: ela conta
   o que ainda não bate e dá **um exemplo** para o aluno investigar. As dicas fazem o resto:
   a 1ª orienta, a 2ª aponta o lugar e a 3ª quase entrega.
+* **🔴 Sênior:** o pedido diz o que precisa acontecer, e o como é decisão do aluno: a
+  investigação vem junto com uma decisão de projeto. A conferência roda o trabalho dele em
+  vários casos (veja abaixo). As dicas seguem o mesmo molde.
 
 ## As regras
 
@@ -34,6 +37,17 @@ estado do aluno, em `.cenarios.json` e na pasta `chamados/`, os dois fora do git
 * **A última linha diz o que falta**, em português: é ela que a Jornada mostra.
 * **O repositório não sabe de moedas.** O relógio, o preço das dicas e as moedas são da Jornada.
 * **Sem solução aqui:** o repositório é público. As soluções ficam num lugar privado.
+
+## O Sênior: a conferência roda o trabalho do aluno
+
+No 🔴 Sênior, a entrega nem sempre é uma view: no `s2` é uma carga (um `PROCEDURE`), e no
+`s3` são testes de dados (uma view com uma linha por teste). Para saber se funcionam, a
+conferência precisa **rodar** o trabalho do aluno em vários casos: esvaziar a tabela,
+chamar a carga em noites seguidas, estragar a tabela (e até a origem, no DW) e rodar os
+testes. Por isso, o `conferir.sql` desses chamados começa com `BEGIN` e **nunca** confirma:
+a última linha é o `SELECT` do resultado, e, quando o motor fecha a conexão, o PostgreSQL
+desfaz tudo. Os erros do aluno são pegos dentro de funções em `pg_temp` e viram uma linha
+❌, com o erro, em vez de derrubar a conferência.
 
 ## Testar
 
