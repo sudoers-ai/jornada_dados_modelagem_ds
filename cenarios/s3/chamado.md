@@ -1,6 +1,6 @@
 # A tabela ficou errada por 3 dias, e ninguém viu
 
-**De:** Fernanda, do Planejamento de Frete
+**De:** Paulo, da Logística
 
 > De 13 a 15/08, a `chamados.peso_dia` (o peso que saiu em cada dia, por transportadora,
 > que a carga refaz toda noite) mostrou a Barato Fretes com centenas de toneladas por dia.
