@@ -16,7 +16,7 @@ name: jornada_dados_modelagem_ds
 services:
 
   liga-dados:
-    image: ghcr.io/sudoers-ai/liga-dados:${MOMENTO}
+    image: ghcr.io/sudoers-ai/liga-dados:${MOMENTO:-v1-padrao-2026-09}
     container_name: modelagem_ds_dados
     # popula o volume 'momento' com o conteudo da imagem e encerra
     command: ["true"]
@@ -44,7 +44,7 @@ services:
     networks: [ds_net]
 
   jupyter:
-    image: ghcr.io/sudoers-ai/liga-jupyter:${FAMILIA}
+    image: ghcr.io/sudoers-ai/liga-jupyter:${FAMILIA:-2027.1}
     container_name: modelagem_ds_jupyter
     # roda com o SEU usuario: os notebooks que voce salvar continuam seus
     user: "${UID:-1000}:${GID:-1000}"
@@ -57,7 +57,7 @@ services:
       PGPASSWORD: password
       PGDATABASE: liga_sudoers_dw
       PYTHONPATH: /app
-      MOMENTO: ${MOMENTO}
+      MOMENTO: ${MOMENTO:-v1-padrao-2026-09}
     working_dir: /app
     command:
       - jupyter
