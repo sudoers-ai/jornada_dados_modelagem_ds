@@ -1,16 +1,27 @@
 # ==========================================================================
 # Liga Sudoers - Modelagem de Dados para Cientistas de Dados
 #
-#   postgres   o Data Warehouse (e o transacional que o alimenta)
-#   jupyter    JupyterLab com pandas e scikit-learn: onde voce trabalha
+#   liga-dados  imagem SO de dados: entrega o MOMENTO congelado da Liga num
+#               volume e encerra (a foto dos dados, igual para toda a turma)
+#   postgres    o Data Warehouse (e o transacional que o alimenta)
+#   jupyter     JupyterLab com pandas e scikit-learn: onde voce trabalha
 #
-# As imagens vem da familia 2027.1 da Liga (ghcr.io/sudoers-ai/liga-*),
-# fixadas por FAMILIA em liga.versao. Nada e construido na sua maquina.
-# As portas so ficam visiveis na sua maquina (127.0.0.1).
+# As imagens vem da familia 2027.1 da Liga (ghcr.io/sudoers-ai/liga-*) e o
+# momento de dados (liga-dados), fixados por FAMILIA e MOMENTO em liga.versao.
+# Nada e construido na sua maquina. As portas so ficam visiveis na sua
+# maquina (127.0.0.1).
 # ==========================================================================
 name: jornada_dados_modelagem_ds
 
 services:
+
+  liga-dados:
+    image: ghcr.io/sudoers-ai/liga-dados:${MOMENTO}
+    container_name: modelagem_ds_dados
+    # popula o volume 'momento' com o conteudo da imagem e encerra
+    command: ["true"]
+    volumes:
+      - momento:/momento
 
   postgres:
     image: pgvector/pgvector:pg16
@@ -46,6 +57,7 @@ services:
       PGPASSWORD: password
       PGDATABASE: liga_sudoers_dw
       PYTHONPATH: /app
+      MOMENTO: ${MOMENTO}
     working_dir: /app
     command:
       - jupyter
@@ -61,9 +73,12 @@ services:
       - "127.0.0.1:${PORTA_JUPYTER:-8899}:8888"
     volumes:
       - ./:/app
+      - momento:/momento:ro
     depends_on:
       postgres:
         condition: service_healthy
+      liga-dados:
+        condition: service_completed_successfully
     healthcheck:
       test: ["CMD-SHELL", "curl -fsS http://localhost:8888/api >/dev/null"]
       interval: 5s
@@ -77,3 +92,4 @@ networks:
 
 volumes:
   pgdata:
+  momento:

@@ -69,7 +69,8 @@ for arq, texto in textos():
             erros.append("%s: link quebrado -> %s" % (arq, alvo))
 
 # 2 e 3. comandos make e tabelas ------------------------------------------
-alvos_make = set(re.findall(r"^([a-zA-Z0-9_-]+):", ler("Makefile"), re.M))
+_mk = ler("Makefile") + ("\n" + ler("liga.mk") if os.path.exists(os.path.join(RAIZ, "liga.mk")) else "")
+alvos_make = set(re.findall(r"^([a-zA-Z0-9_-]+):", _mk, re.M))
 sys.path.insert(0, RAIZ)
 TABELAS = set(re.findall(r'^\s+"(\w+)":\s+\(\d', ler("liga/contrato.py"), re.M))
 VALIDOS_T = TABELAS | {"legado", "fraude", "<tabela>"}

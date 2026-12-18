@@ -151,15 +151,26 @@ Conferindo o ambiente
 Tudo certo. Próximo passo: make subir
 ```
 
-### 4. Suba o ambiente
+### 4. Instale as ferramentas e suba o ambiente
+
+Você vai precisar do Docker aberto. Só isso.
+
+<!-- rodar: shell -->
+```bash
+make instalar
+```
+
+`make instalar` baixa as ferramentas prontas da Jornada (as imagens da família e
+a foto dos dados da Liga). Só na primeira vez; depois fica guardado no seu
+computador.
 
 <!-- rodar: shell -->
 ```bash
 make subir
 ```
 
-Na primeira vez ele baixa as imagens da Liga (alguns minutos) e **carrega o Data
-Warehouse** (menos de um minuto). No fim:
+`make subir` liga tudo e **carrega o Data Warehouse** com os dados da Liga (menos
+de um minuto). Na primeira vez, se faltar alguma imagem, ele ainda a baixa. No fim:
 
 ```
 ...
@@ -177,6 +188,11 @@ Warehouse** (menos de um minuto). No fim:
 
 Nas próximas vezes, `make subir` é rápido e **não apaga o seu trabalho**: ele avisa que
 o DW já está carregado.
+
+> **Dica:** se um dia aparecer "há versão nova", é porque a Jornada melhorou as
+> ferramentas. Enquanto você estiver no meio de um desafio, nada muda. Quando
+> quiser atualizar, feche os desafios abertos e rode `make atualizar` (ele troca
+> as imagens e recarrega os dados da Liga).
 
 ### 5. Abra o JupyterLab
 
