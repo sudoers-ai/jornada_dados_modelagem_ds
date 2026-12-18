@@ -1,0 +1,85 @@
+=== md
+# Etapa 11 — Conferindo uma consulta feita por IA
+
+> **Trilha:** … · 8 · 9 · 10 · **11** — roteiro completo em `trilha/11_conferencia_ia/README.md`
+
+Um analista pediu a uma IA uma consulta de **receita por UF** e colou o resultado num
+relatório. O SQL **roda** e os números **parecem certos** — mas um deles está errado. Seu
+trabalho aqui não é escrever do zero: é **conferir**, achar o defeito e **gravar a versão
+corrigida**, que a conferência compara com o resultado certo.
+
+| | |
+|---|---|
+| **Tabela** | `analytics.ds_receita_uf` |
+| **Grão** | 1 linha por **UF** de onde a compra foi feita |
+=== code
+from liga import sql, executar, conferir, avaliar, progresso
+=== md
+## 11.1 A consulta que a IA sugeriu
+
+Esta é a consulta como veio da IA. Leia com calma antes de rodar:
+=== code
+executar("""
+DROP TABLE IF EXISTS analytics.ds_receita_uf;
+
+CREATE TABLE analytics.ds_receita_uf AS
+SELECT l.uf                                      AS uf,
+       count(*)::integer                         AS qtd_pedidos,
+       sum(fp.valor_total)                       AS receita,
+       round(sum(fp.valor_total) / count(*), 2)  AS ticket_medio
+FROM fato_pedidos fp
+JOIN dim_localidade l ON l.sk_localidade = fp.sk_localidade
+GROUP BY l.uf;
+
+ALTER TABLE analytics.ds_receita_uf ADD PRIMARY KEY (uf);
+""")
+=== code
+sql("SELECT * FROM analytics.ds_receita_uf ORDER BY receita DESC")
+=== md
+## 11.2 A conferência reprova
+
+Passe a tabela pela conferência. Ela compara com o resultado certo e aponta a coluna:
+=== code
+conferir("ds_receita_uf")
+=== md
+Dois ❌: `qtd_pedidos` e `ticket_medio`. A `receita` bate. O que `qtd_pedidos` e
+`ticket_medio` têm em comum? Os dois usam `count(*)`.
+
+## 11.3 O defeito: o grão
+
+`fato_pedidos` tem **uma linha por item**, não por pedido. `count(*)` conta **linhas de
+item** — então um pedido com 3 itens é contado 3 vezes. A receita escapa porque
+`valor_total` é o valor **do item**, e a soma dos itens é mesmo o total; mas o número de
+"pedidos" fica inflado, e o ticket médio (receita ÷ pedidos) despenca. Veja o tamanho do
+erro:
+=== code
+sql("""
+SELECT count(*) AS linhas_de_item,
+       count(DISTINCT id_pedido) AS pedidos_de_verdade
+FROM fato_pedidos
+""")
+=== md
+É o mesmo erro de grão da etapa 2, agora escondido numa consulta que "parece certa". A
+correção é trocar `count(*)` por `count(DISTINCT id_pedido)`.
+
+## 11.4 A versão corrigida
+
+Grave a versão corrigida. (É o que `make gabarito t=ds_receita_uf` aplicaria.)
+=== code
+@gabarito 09_ds_receita_uf.sql
+=== code
+conferir("ds_receita_uf")
+=== md
+Agora passa. Note que `SP`, `MG` e `RJ` concentram quase tudo — são as UFs atendidas —
+e as demais têm pouquíssimos pedidos: por isso o erro de grão passaria fácil num relatório
+apressado.
+
+A lição desta etapa é a mais importante da trilha: código que **roda** e resultado que
+**parece certo** não são prova de nada. A prova é conferir o grão e comparar com uma
+referência.
+=== code
+progresso()
+=== md
+✅ **Etapa 11 concluída.** 🏁 Fim da trilha guiada.
+
+➡️ Continue nos **desafios**: `desafios/desafios.md`.

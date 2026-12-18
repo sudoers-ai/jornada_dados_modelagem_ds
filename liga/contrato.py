@@ -19,6 +19,10 @@ TABELAS = {
     "ds_cliente_mes":   (5, "trilha/05_painel",          "modelagem/gabarito/03_ds_cliente_mes.sql", []),
     "ds_peso_dia":      (6, "trilha/06_serie_temporal",  "modelagem/gabarito/04_ds_peso_dia.sql", []),
     "ds_entrega":       (7, "trilha/07_rotulo_por_regra", "modelagem/gabarito/05_ds_entrega.sql", []),
+    "fs_pedido_cesta":  (8, "trilha/08_json_e_arrays", "modelagem/gabarito/06_fs_pedido_cesta.sql", []),
+    "ds_coorte":        (9, "trilha/09_coorte_e_funil", "modelagem/gabarito/07_ds_coorte.sql", []),
+    "ds_metricas_mes":  (10, "trilha/10_camada_de_metricas", "modelagem/gabarito/08_ds_metricas_mes.sql", []),
+    "ds_receita_uf":    (11, "trilha/11_conferencia_ia", "modelagem/gabarito/09_ds_receita_uf.sql", []),
 }
 
 
@@ -71,7 +75,7 @@ def ler():
                 if m and "pk" in m.group(2):
                     tabela["chave"] = [c.strip() for c in m.group(1).split(",")]
                 continue
-            m = re.match(r"^(\w+)\s+([\w]+(?:\([\d,\s]+\))?)\s*(?:\[(.*)\])?$", linha)
+            m = re.match(r"^(\w+)\s+([\w]+(?:\[\])?(?:\([\d,\s]+\))?)\s*(?:\[(.*)\])?$", linha)
             if m:
                 nota = ""
                 for a in _partes(m.group(3) or ""):
@@ -84,7 +88,9 @@ def ler():
 
 
 def familia(tipo):
-    t = tipo.lower().split("(")[0]
+    t = tipo.lower().split("(")[0].strip()
+    if t.endswith("[]") or t == "array":
+        return "array"
     if t in ("varchar", "char", "text", "character", "character varying"):
         return "texto"
     if t in ("int", "integer", "smallint", "bigint"):

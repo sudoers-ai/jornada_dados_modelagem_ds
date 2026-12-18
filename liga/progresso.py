@@ -12,6 +12,10 @@ ETAPAS = [
     (5, "Painel cliente × mês", "ds_cliente_mes"),
     (6, "Série temporal do peso", "ds_peso_dia"),
     (7, "Rótulo por regra: entregas", "ds_entrega"),
+    (8, "JSON e arrays: a cesta", "fs_pedido_cesta"),
+    (9, "Coorte e funil", "ds_coorte"),
+    (10, "Camada de métricas", "ds_metricas_mes"),
+    (11, "Conferência de consulta por IA", "ds_receita_uf"),
 ]
 
 

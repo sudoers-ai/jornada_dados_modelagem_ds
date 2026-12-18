@@ -1,6 +1,6 @@
 # 6️⃣ A série temporal do peso transportado
 
-> ⬅️ Anterior: [5. O painel cliente × mês](../05_painel/README.md) · [README principal](../../README.md) · Etapa 6 de 8
+> ⬅️ Anterior: [5. O painel cliente × mês](../05_painel/README.md) · [README principal](../../README.md) · Etapa 6 de 12
 
 | | |
 |---|---|

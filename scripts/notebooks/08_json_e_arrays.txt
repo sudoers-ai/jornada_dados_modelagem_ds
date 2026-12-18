@@ -1,0 +1,100 @@
+=== md
+# Etapa 8 — JSON e arrays: a cesta de cada pedido
+
+> **Trilha:** … · 7 · **8** · 9 · 10 · 11 — roteiro completo em `trilha/08_json_e_arrays/README.md`
+
+Até aqui, cada feature foi **um número**. Mas um pedido tem uma **cesta**: vários produtos,
+de várias categorias. Guardar isso em colunas soltas não cabe — o pedido A tem 2 itens, o
+B tem 7. É para isso que servem **arrays** e **JSON**.
+
+| | |
+|---|---|
+| **Tabela** | `analytics.fs_pedido_cesta` |
+| **Grão** | 1 linha por **pedido** |
+| **O que é novo** | colunas que guardam uma **lista** (array) e um **documento** (JSON) |
+=== code
+from liga import sql, executar, conferir, avaliar, progresso
+=== md
+## 8.1 O problema: 1 linha por item
+
+`fato_pedidos` tem uma linha por **item**. O pedido 2, por exemplo, aparece em várias
+linhas:
+=== code
+sql("""
+SELECT fp.id_pedido, fp.id_produto, pr.descricao, pr.cat_desc, fp.qtde, fp.valor_total
+FROM fato_pedidos fp
+JOIN dim_produtos pr ON pr.sk_produto = fp.sk_produto
+WHERE fp.id_pedido = 2
+ORDER BY fp.id_produto
+""")
+=== md
+Queremos **uma linha por pedido**, sem perder a lista de produtos. Dois jeitos de guardar
+a lista numa célula só:
+
+* **array** — uma lista de valores do mesmo tipo: `{24, 128}`. É nativo do PostgreSQL.
+* **JSON** (`jsonb`) — um documento com estrutura: `[{"id_produto": 24, "qtde": 1, ...}]`.
+
+## 8.2 Montando o array
+
+`array_agg(... ORDER BY ...)` junta os valores de um grupo numa lista. A ordem importa:
+é ela que torna a lista **determinística** (sempre a mesma), e é assim que a conferência
+compara.
+=== code
+sql("""
+SELECT fp.id_pedido,
+       array_agg(fp.id_produto ORDER BY fp.id_produto) AS produtos_ids,
+       array_agg(DISTINCT pr.cat_desc ORDER BY pr.cat_desc) AS categorias
+FROM fato_pedidos fp
+JOIN dim_produtos pr ON pr.sk_produto = fp.sk_produto
+WHERE fp.id_pedido IN (1, 2, 3)
+GROUP BY fp.id_pedido
+""")
+=== md
+## 8.3 Montando o JSON
+
+`jsonb_build_object('chave', valor, ...)` cria um objeto; `jsonb_agg(... ORDER BY ...)`
+junta vários objetos num array JSON. Assim a cesta inteira — produto, descrição,
+quantidade e valor — cabe numa coluna só.
+
+## 8.4 Construindo a tabela
+
+Leia o SQL (os dois `array_agg` e o `jsonb_agg`) e rode:
+=== code
+@gabarito 06_fs_pedido_cesta.sql
+=== code
+conferir("fs_pedido_cesta")
+=== md
+## 8.5 Lendo de volta
+
+Guardar é metade; a outra é **consultar** dentro do array e do JSON.
+
+**Array** — quantos pedidos têm a categoria "Eletronicos"? `= ANY` procura um valor dentro
+do array:
+=== code
+sql("""
+SELECT count(*) AS pedidos_com_eletronicos
+FROM analytics.fs_pedido_cesta
+WHERE 'Eletronicos' = ANY(categorias)
+""")
+=== md
+**JSON** — abrir a cesta de volta em linhas, com `jsonb_array_elements`, e ler cada campo
+com `->>` (texto) ou `->` (JSON):
+=== code
+sql("""
+SELECT item->>'descricao' AS produto,
+       (item->>'valor_total')::numeric AS valor_total
+FROM analytics.fs_pedido_cesta,
+     jsonb_array_elements(itens) AS item
+WHERE id_pedido = 2
+ORDER BY valor_total DESC
+""")
+=== md
+Repare: o array é ótimo para **procurar** (`= ANY`) e contar; o JSON é ótimo para guardar
+uma **estrutura** e abri-la quando precisar. Os dois evitam o que seria o erro aqui:
+espalhar a cesta em dezenas de colunas vazias.
+=== code
+progresso()
+=== md
+✅ **Etapa 8 concluída.**
+
+➡️ Continue em **`09_coorte_e_funil.ipynb`**.

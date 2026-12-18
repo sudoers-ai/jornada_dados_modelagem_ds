@@ -1,6 +1,6 @@
 # 5️⃣ O painel cliente × mês
 
-> ⬅️ Anterior: [4. A tabela de treino do antifraude](../04_tabela_de_treino/README.md) · [README principal](../../README.md) · Etapa 5 de 8
+> ⬅️ Anterior: [4. A tabela de treino do antifraude](../04_tabela_de_treino/README.md) · [README principal](../../README.md) · Etapa 5 de 12
 
 | | |
 |---|---|

@@ -1,6 +1,6 @@
 # 7️⃣ O rótulo definido por regra: a entrega atrasou?
 
-> ⬅️ Anterior: [6. A série temporal do peso transportado](../06_serie_temporal/README.md) · [README principal](../../README.md) · Etapa 7 de 8
+> ⬅️ Anterior: [6. A série temporal do peso transportado](../06_serie_temporal/README.md) · [README principal](../../README.md) · Etapa 7 de 12
 
 | | |
 |---|---|
@@ -61,8 +61,7 @@ make progresso
 ```
 
 ```text
-  ██████  6 de 6 etapas com prova concluídas
-  🏁 Trilha completa. Siga para os desafios: desafios/desafios.md
+  ██████░░░░  6 de 10 etapas com prova concluídas
 ```
 
 ## ✔️ Confira a etapa 7
@@ -83,12 +82,15 @@ Conferindo a etapa 7 - Rótulo por regra: entregas (trilha/07_rotulo_por_regra/R
   ✅ linhas: 4.599 (esperado 4.599)
   ✅ conteúdo: as 11 colunas batem com a referência, linha a linha
 
-✅ Etapa 7 conferida. Roteiro seguinte: desafios/desafios.md
+✅ Etapa 7 conferida. Roteiro seguinte: trilha/08_json_e_arrays/README.md
 ```
 
 São as mesmas cinco linhas do `make conferir t=ds_entrega`: o que esta etapa deixa no
 ambiente é a tabela, então conferir a etapa é conferir a tabela. O que muda é o
 formato, igual em todas as etapas, e a última linha, que diz qual é o roteiro seguinte.
+
+A partir daqui vêm quatro etapas sobre consultas e métricas: JSON e arrays, coorte e
+funil, a camada de métricas e a conferência de uma consulta feita por IA.
 
 Saiu algum ❌? Cada um diz o que está diferente e, quando dá, mostra um exemplo e uma
 dica. Corrija no notebook, rode a célula de novo e confira outra vez: o comando não mexe
@@ -112,10 +114,7 @@ passou.)
 * [ ] Sei por que a taxa da transportadora só olha entregas anteriores à saída
 * [ ] `make conferir t=ds_entrega` deu ✅
 * [ ] `make conferir e=7` termina com **✅ Etapa 7 conferida**
-* [ ] `make progresso` mostra 6 de 6
 
 ---
 
-🏁 **Fim da trilha guiada.**
-
-# ➡️ Continue em [desafios/desafios.md](../../desafios/desafios.md)
+➡️ Continue em [8. JSON e arrays](../08_json_e_arrays/README.md)

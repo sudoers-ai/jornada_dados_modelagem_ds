@@ -14,7 +14,7 @@ Os dois olham o ESTADO do ambiente (as tabelas no banco, os notebooks na
 pasta), e nao o que voce digitou. Nenhum deles mexe no seu trabalho: o
 schema `analytics` e os notebooks so sao lidos.
 
-Este modulo nao inventa regra nova. As etapas 3 a 7 usam a mesma conferencia
+Este modulo nao inventa regra nova. As etapas 3 a 11 usam a mesma conferencia
 do `make conferir t=<tabela>` (liga/conferir.py), e a lista de etapas e a do
 placar (liga/progresso.py).
 """
@@ -39,7 +39,9 @@ JUPYTER = "http://localhost:%s" % PORTA_JUPYTER
 
 # nome curto de cada etapa, para a coluna do `make status`
 CURTO = {0: "ambiente", 1: "conhecer o DW", 2: "notebook herdado", 3: "feature table",
-         4: "tabela de treino", 5: "painel", 6: "série temporal", 7: "rótulo por regra"}
+         4: "tabela de treino", 5: "painel", 6: "série temporal", 7: "rótulo por regra",
+         8: "JSON e arrays", 9: "coorte e funil", 10: "camada de métricas",
+         11: "conferência IA"}
 TITULO = {0: "Ambiente"}
 TITULO.update({n: nome for n, nome, _ in PLACAR})
 TABELA = {n: alvo for n, _, alvo in PLACAR if alvo and alvo != "legado"}

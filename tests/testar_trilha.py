@@ -54,7 +54,7 @@ def main():
         prefixo = sys.argv[sys.argv.index("--notebook") + 1:][:1]
         achados = sorted(glob.glob(os.path.join(RAIZ, "notebooks", "%s*.ipynb" % (prefixo[0] if prefixo else "?"))))
         if len(achados) != 1:
-            print("uso: make testar-trilha args=\"--notebook 03\"   (o número do notebook, de 01 a 07)")
+            print("uso: make testar-trilha args=\"--notebook 03\"   (o número do notebook, de 01 a 11)")
             return 2
         return 0 if rodar(achados[0], salvar) else 1
 

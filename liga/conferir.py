@@ -45,6 +45,15 @@ DICAS = {
     ("ds_peso_dia", "media_7_dias_anteriores"): "ROWS BETWEEN 7 PRECEDING AND 1 PRECEDING: sem o próprio dia",
     ("ds_entrega", "atrasou"): "nulo para saídas dos últimos 10 dias antes da foto (censura)",
     ("ds_entrega", "taxa_atraso_transportadora"): "só entregas CONCLUÍDAS ANTES desta saída",
+    ("fs_pedido_cesta", "produtos_ids"): "array_agg(id_produto ORDER BY ...): a ordem importa na comparação",
+    ("fs_pedido_cesta", "categorias"): "array_agg(DISTINCT cat_desc ORDER BY ...): distintas e em ordem",
+    ("fs_pedido_cesta", "itens"): "jsonb_agg de objetos, na mesma ordem dos produtos",
+    ("ds_coorte", "qtd_ativos"): "clientes DISTINTOS da coorte que compraram naquele mês",
+    ("ds_coorte", "taxa_retencao"): "qtd_ativos / qtd_clientes; use a GRADE para não perder os meses sem compra",
+    ("ds_metricas_mes", "qtd_pedidos"): "conte PEDIDOS (count(DISTINCT id_pedido)), não linhas de item",
+    ("ds_metricas_mes", "qtd_novos_clientes"): "quem teve a 1ª compra válida neste mês",
+    ("ds_receita_uf", "qtd_pedidos"): "o defeito da IA: use count(DISTINCT id_pedido), não count(*)",
+    ("ds_receita_uf", "ticket_medio"): "cai junto com qtd_pedidos: receita / count(DISTINCT id_pedido)",
 }
 
 

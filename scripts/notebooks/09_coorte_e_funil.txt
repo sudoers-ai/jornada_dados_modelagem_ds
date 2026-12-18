@@ -1,0 +1,95 @@
+=== md
+# Etapa 9 — Coorte e funil
+
+> **Trilha:** … · 8 · **9** · 10 · 11 — roteiro completo em `trilha/09_coorte_e_funil/README.md`
+
+Duas perguntas que todo negócio faz:
+
+* **Funil:** de 100 pedidos criados, quantos chegam a pago, enviado, entregue?
+* **Coorte:** dos clientes que compraram pela 1ª vez em abril, quantos voltaram em maio,
+  junho, julho…?
+
+As duas agrupam os dados por uma **origem** (a etapa do pedido, o mês de entrada) e medem
+o que sobra depois. Nesta etapa você vê o funil e **constrói a coorte**.
+
+| | |
+|---|---|
+| **Tabela** | `analytics.ds_coorte` |
+| **Grão** | 1 linha por **coorte por mês de atividade** (`mes_offset`) |
+=== code
+from liga import sql, executar, conferir, avaliar, progresso
+=== md
+## 9.1 O funil do pedido
+
+`fato_ciclo_pedido` guarda a data de cada marco: criado, pago, separado, enviado,
+entregue. O funil conta quantos pedidos **alcançaram** cada marco:
+=== code
+sql("""
+SELECT count(*)                                   AS criados,
+       count(dt_pago)                             AS pagos,
+       count(dt_separado)                         AS separados,
+       count(dt_enviado)                          AS enviados,
+       count(dt_entregue)                         AS entregues
+FROM fato_ciclo_pedido
+""")
+=== md
+Cada coluna é um degrau do funil. A taxa de conversão de um degrau para o próximo é o que
+o negócio acompanha. O funil olha o pedido **ao longo das etapas**; a coorte olha o
+cliente **ao longo dos meses**.
+
+## 9.2 A coorte de cada cliente
+
+A **coorte** de um cliente é o mês da sua **primeira compra válida** (sem cancelados nem
+devolvidos). Como na etapa 5, usamos só **meses completos** (abril a agosto):
+=== code
+sql("""
+WITH validos AS (
+    SELECT p.id AS id_pessoa, date_trunc('month', c.dt_criado)::date AS mes
+    FROM fato_ciclo_pedido c
+    JOIN dim_pessoas p ON p.sk_pessoa = c.sk_pessoa
+    WHERE c.status_atual NOT IN ('cancelado', 'devolvido')
+      AND c.dt_criado >= DATE '2026-04-01' AND c.dt_criado < DATE '2026-09-01'
+)
+SELECT coorte_mes, count(*) AS clientes
+FROM (SELECT id_pessoa, min(mes) AS coorte_mes FROM validos GROUP BY id_pessoa) t
+GROUP BY coorte_mes ORDER BY coorte_mes
+""")
+=== md
+Quase todo mundo entrou em abril (é quando o DW começa). Quem entrou depois é cliente
+novo. O número de clientes de cada coorte **não muda**: ele é o ponto de partida.
+
+## 9.3 A grade da retenção
+
+A retenção é um **triângulo**: a coorte de abril tem os meses 0 a 4; a de agosto, só o 0.
+Como na etapa 5, montamos a **grade** (coorte × mês a partir dela) e trazemos quantos
+compraram em cada mês — `0` onde ninguém voltou. Sem a grade, um mês sem recompra
+simplesmente sumiria, e a retenção pareceria maior do que é.
+
+## 9.4 Construindo a tabela
+=== code
+@gabarito 07_ds_coorte.sql
+=== code
+conferir("ds_coorte")
+=== md
+## 9.5 A curva de retenção
+
+A tabela vira a clássica **matriz de coorte**: uma linha por coorte, uma coluna por
+`mes_offset`, a taxa de retenção na célula.
+=== code
+m = sql("SELECT * FROM analytics.ds_coorte")
+(m.pivot(index="coorte_mes", columns="mes_offset", values="taxa_retencao")
+  .fillna(""))
+=== md
+A diagonal (`mes_offset = 0`) é sempre `1.000`: no mês de entrada, todo mundo da coorte
+está ativo (é a definição). Da segunda coluna em diante, a taxa cai: é o cliente que
+comprou uma vez e não voltou no mês seguinte — exatamente o que um modelo de retenção
+precisa enxergar.
+
+(Neste universo simulado as compras são sorteadas, então a curva é mais estável do que no
+mundo real. O que importa aqui é a **estrutura**: coorte na linha, tempo na coluna.)
+=== code
+progresso()
+=== md
+✅ **Etapa 9 concluída.**
+
+➡️ Continue em **`10_camada_de_metricas.ipynb`**.
