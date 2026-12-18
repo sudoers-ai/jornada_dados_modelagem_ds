@@ -30,3 +30,10 @@ Este é um chamado 🟡 Pleno: o pedido traz o sintoma, e a causa é sua para de
 5. Confira: `make conferir c=p1`
 
 Não mexa nas tabelas do DW: o problema está na consulta.
+
+<!-- videos:inicio -->
+## 🎬 Vídeos que ajudam neste chamado
+
+- [Aula 08 - O que é Overfitting?](https://www.youtube.com/watch?v=Pixx1TFsshg)
+- [Aula 16 - Validação Cruzada](https://www.youtube.com/watch?v=5AKkCUHwn64)
+<!-- videos:fim -->

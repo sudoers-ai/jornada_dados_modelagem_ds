@@ -1,0 +1,103 @@
+# videos.yml - videos e cortes do curso de Modelagem de Dados para Data Science, por etapa e por chamado,
+# mais os cortes de apoio e as aulas para aprofundar. So ids: os titulos vem
+# SEMPRE do catalogo (verbatim). Nunca inventar id nem titulo.
+# Gere/confira com: python3 gerar_videos.py [--conferir]
+canal: "@TalkSudoers"
+catalogo: ferramentas/familia/videos/canal_2026-12-18.tsv
+curso_readme: README.md
+etapas_glob: trilha/*/README.md
+chamados_path: cenarios/{c}/chamado.md
+
+# Videos por etapa. A chave e o nome da pasta da etapa. O corte rapido (quando o
+# canal tem um que case) vem primeiro, depois as aulas. As aulas que ja estavam
+# ligadas a mao foram mantidas. Etapa sem nada que case fica sem secao.
+etapas:
+  01_conhecer_o_dw:
+    - Pa35qsl8qfw
+    - DZi_7rLBguk
+    - 7iB8tvWbVpw
+    - hjhMhx9cqEM
+    - lYmb30gK3DU
+    - 5o1Dxz91rKY
+  02_notebook_herdado:
+    - IXY5UTl9W5s
+    - DMOymoucCLc
+    - nLCIvI3KPtw
+    - 3Ssae0I67YA
+    - Td-1KXaLD88
+    - Pixx1TFsshg
+  03_feature_table:
+    - jC7NVm31doc
+    - vG9AvjKCO5w
+  04_tabela_de_treino:
+    - 5gNOQGZpNLY
+    - iOxAR-nNzsw
+    - _0CxkzVyFBM
+  05_painel:
+    - pW93kToeiUE
+  06_serie_temporal:
+    - eKaOJot51bM
+  07_rotulo_por_regra:
+    - _OwnSEzR_6M
+  08_json_e_arrays:
+    - xqwtyWzLCPk
+    - 39YQ-Wkyuo4
+    - 0W9cr8ClNmU
+  11_conferencia_ia:
+    - fPJu9pHw4P8
+    - FdxxQfWHMeQ
+
+# Um corte por chamado do Junior quando o canal tem um que case; p e s so com casamento claro.
+chamados:
+  j2:
+    - OqJ2-qvVWQk
+  p1:
+    - Pixx1TFsshg
+    - 5AKkCUHwn64
+  p2:
+    - vG9AvjKCO5w
+    - _OwnSEzR_6M
+  s3:
+    - FdxxQfWHMeQ
+
+# Cortes de apoio, agrupados por tema.
+apoio_titulo: "## 🎬 Cortes de apoio"
+apoio_intro: "Cortes rápidos sobre modelagem, métricas de classificação e o papel da ciência de dados."
+apoio:
+  Modelagem dimensional e dados:
+    - Pa35qsl8qfw
+    - xqwtyWzLCPk
+    - jC7NVm31doc
+  O que é Data Science e o papel na equipe:
+    - bCnhEoy9ZgM
+    - H_NRCXpXFMM
+    - Vi6kzSpgGiU
+    - Vo7yEkeOvC8
+    - dlQA-kJUR5c
+    - YoMq30qhiK8
+  Métricas de classificação:
+    - R8uMKFJXIh8
+    - VbYEnyKhR5g
+    - lNCa-eJJVy0
+    - 0dFPqOGJH5M
+    - tTtq4vYoOTU
+    - R64VmSkL-jg
+    - BJUpDDMw948
+    - qAgx8YLSyNQ
+    - phW8kudmbnI
+    - X1v16FyS6ZM
+  Correlação:
+    - --VqBkeOmCg
+
+# Aulas mais longas, para quem quer ir alem da trilha (as que nao estao em nenhuma etapa).
+aprofundar_intro: "Aulas do [Curso do Data Science até o Machine Learning](https://www.youtube.com/playlist?list=PLG3GQy8QFLFg), do Curso Data Modeling e da playlist A História do Bit que não ficaram em nenhuma etapa da trilha."
+aprofundar:
+  Modelagem de dados (Curso Data Modeling):
+    - Kc-mmy8eMcA
+    - _fgJFmmQVaU
+    - DHinno_tFmc
+    - QoO1Q0JsrBs
+    - ZLtfLNKB3l4
+    - BgMohyMNDxo
+  A História do Bit:
+    - IIWcsmJIFgw

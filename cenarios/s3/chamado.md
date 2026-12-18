@@ -34,3 +34,9 @@ Este é um chamado 🔴 Sênior: o pedido diz o que precisa acontecer, e o como 
    roda os seus testes em cada um e desfaz tudo no fim.
 
 Os testes rodam toda noite, e a tabela cresce um dia por noite. Não mexa nas tabelas do DW.
+
+<!-- videos:inicio -->
+## 🎬 Vídeos que ajudam neste chamado
+
+- [Aula 01 - Qualidade em Dados](https://www.youtube.com/watch?v=FdxxQfWHMeQ)
+<!-- videos:fim -->

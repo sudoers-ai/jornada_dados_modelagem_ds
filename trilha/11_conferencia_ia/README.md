@@ -27,6 +27,13 @@ dos itens é mesmo o total), mas o nº de pedidos fica inflado e o ticket médio
 | `qtd_pedidos` | `count(*)` ❌ (conta itens) | `count(DISTINCT id_pedido)` |
 | `ticket_medio` | cai junto, pois divide por `count(*)` ❌ | `receita / count(DISTINCT id_pedido)` |
 
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
+
+- [Texto para SQL usando Inteligência Artificial (LLM)](https://www.youtube.com/watch?v=fPJu9pHw4P8)
+- [Aula 01 - Qualidade em Dados](https://www.youtube.com/watch?v=FdxxQfWHMeQ)
+<!-- videos:fim -->
+
 ## ▶️ Passo a passo
 
 1. Abra **`11_conferencia_ia.ipynb`** no JupyterLab.

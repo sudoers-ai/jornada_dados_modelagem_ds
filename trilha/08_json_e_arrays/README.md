@@ -26,6 +26,14 @@ A regra de ouro é a **ordem**: `array_agg` e `jsonb_agg` só são determinísti
 `ORDER BY` dentro. Sem ele, a mesma consulta pode devolver a lista em ordens diferentes, e
 a conferência (que compara valor a valor) acusa diferença.
 
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
+
+- [Dado não estruturado também tem valor](https://www.youtube.com/shorts/xqwtyWzLCPk) — corte rápido
+- [NoSQL na Prática | Aula 14 – MongoDB x JSON em banco relacional e casos de uso](https://www.youtube.com/watch?v=39YQ-Wkyuo4)
+- [NoSQL na Prática | Aula 15 – MongoDB: JSON, BSON e tipos de dados em bancos de documentos](https://www.youtube.com/watch?v=0W9cr8ClNmU)
+<!-- videos:fim -->
+
 ## ▶️ Passo a passo
 
 1. Abra **`08_json_e_arrays.ipynb`** no JupyterLab.

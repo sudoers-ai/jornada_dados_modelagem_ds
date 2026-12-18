@@ -46,6 +46,13 @@ As colunas e a regra de cada uma estão em
 | `dias_desde_ultimo_pedido` | nulo se nunca comprou |
 | `qtd_dispositivos` | aparelhos diferentes usados **antes** deste dia |
 
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
+
+- [Feature Store está mudando o jogo no Machine Learning](https://www.youtube.com/shorts/jC7NVm31doc) — corte rápido
+- [Aula 13 - Feature Engineering](https://www.youtube.com/watch?v=vG9AvjKCO5w)
+<!-- videos:fim -->
+
 ## ▶️ Passo a passo
 
 1. Abra **`03_feature_table.ipynb`** no JupyterLab.

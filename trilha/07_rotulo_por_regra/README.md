@@ -26,6 +26,12 @@ Parece simples, e tem duas armadilhas:
 E uma feature com o cuidado de sempre: a taxa de atraso da transportadora calculada só
 com entregas **concluídas antes** de o caminhão sair.
 
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
+
+- [Aula 05 - Modelos baseados em regras](https://www.youtube.com/watch?v=_OwnSEzR_6M)
+<!-- videos:fim -->
+
 ## ▶️ Passo a passo
 
 1. Abra **`07_rotulo_por_regra.ipynb`** no JupyterLab.

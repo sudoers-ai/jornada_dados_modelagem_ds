@@ -29,3 +29,10 @@ Este é um chamado 🟡 Pleno: o pedido traz o sintoma, e a causa é sua para de
 5. Confira: `make conferir c=p2`
 
 Não mexa nas tabelas do DW: o problema está na consulta.
+
+<!-- videos:inicio -->
+## 🎬 Vídeos que ajudam neste chamado
+
+- [Aula 13 - Feature Engineering](https://www.youtube.com/watch?v=vG9AvjKCO5w)
+- [Aula 05 - Modelos baseados em regras](https://www.youtube.com/watch?v=_OwnSEzR_6M)
+<!-- videos:fim -->

@@ -19,6 +19,17 @@ aparece aqui: **o algoritmo estava certo; a tabela estava errada.** Nenhum dos s
 erros que você vai achar se conserta trocando de modelo. Todos se consertam
 **modelando a tabela de novo** — que é o que você faz nas etapas 3 e 4.
 
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
+
+- [Python (1.09) - IDE Jupyter](https://www.youtube.com/watch?v=IXY5UTl9W5s)
+- [Python (1.26) - Introdução, manipulação e visualização de dados no Pandas](https://www.youtube.com/watch?v=DMOymoucCLc)
+- [Aula 04 - Avaliação de Modelos](https://www.youtube.com/watch?v=nLCIvI3KPtw)
+- [Aula 03 - Matrix de Confusão para Classificaçãoconfusao](https://www.youtube.com/watch?v=3Ssae0I67YA)
+- [Aula 05 - Curva ROC](https://www.youtube.com/watch?v=Td-1KXaLD88)
+- [Aula 08 - O que é Overfitting?](https://www.youtube.com/watch?v=Pixx1TFsshg)
+<!-- videos:fim -->
+
 ## ▶️ Passo a passo
 
 ### 1. Abra o notebook
