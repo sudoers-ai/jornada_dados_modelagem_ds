@@ -1,6 +1,6 @@
 # Tem cliente comprando rápido demais?
 
-**De:** Diego, da Prevenção a Fraudes
+**De:** Marta, da Prevenção a Fraude
 
 > Quem compra com cartão clonado costuma comprar várias vezes seguidas, antes que o dono
 > perceba. Criamos uma regra: se o cliente fez **2 pedidos ou mais nas 24 horas antes** da

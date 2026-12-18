@@ -35,7 +35,7 @@ estado do aluno, em `.cenarios.json` e na pasta `chamados/`, os dois fora do git
   `make gabarito` nem o `make carregar` consertam.
 * **Só vale com o chamado aberto:** sem o `make cenario`, o `make conferir c=` reprova.
 * **A última linha diz o que falta**, em português: é ela que a Jornada mostra.
-* **O repositório não sabe de moedas.** O relógio, o preço das dicas e as moedas são da Jornada.
+* **O repositório não sabe do placar.** O relógio, o preço das dicas e o placar são da Jornada.
 * **Sem solução aqui:** o repositório é público. As soluções ficam num lugar privado.
 
 ## O Sênior: a conferência roda o trabalho do aluno

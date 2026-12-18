@@ -1,6 +1,6 @@
 # A fraude caiu esta semana, podemos relaxar?
 
-**De:** Helena, diretora de Risco
+**De:** Teresa, diretora de Operações
 
 > O painel de fraude por semana (a view `chamados.fraude_semanal`) mostra **2,4%** nesta
 > semana. Nas seis semanas anteriores, ficou entre 7% e 9%. Estou pensando em tirar gente

@@ -1,6 +1,6 @@
 # O modelo era ótimo no teste e erra em produção
 
-**De:** Beatriz, do time de Risco
+**De:** Marta, do time de Risco
 
 > A versão 2 do modelo de fraude foi treinada com a view `chamados.treino_fraude`. No
 > teste, um sonho: **AUC de 0,99**, e revisando 10% dos pedidos a equipe pegaria **91%**
