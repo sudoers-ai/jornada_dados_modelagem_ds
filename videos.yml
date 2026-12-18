@@ -95,7 +95,7 @@ apoio:
     - --VqBkeOmCg
 
 # Aulas mais longas, para quem quer ir alem da trilha (as que nao estao em nenhuma etapa).
-aprofundar_intro: "Aulas do [Curso do Data Science até o Machine Learning](https://www.youtube.com/playlist?list=PLG3GQy8QFLFg), do Curso Data Modeling e da playlist A História do Bit que não ficaram em nenhuma etapa da trilha."
+aprofundar_intro: "Aulas do [Curso do Data Science até o Machine Learning](https://www.youtube.com/playlist?list=PLG3GQy8QFLFg), do Curso Data Modeling e da playlist [A História do Bit](https://www.youtube.com/playlist?list=PLN6BLxkzCZuM) que não ficaram em nenhuma etapa da trilha."
 aprofundar:
   Modelagem de dados (Curso Data Modeling):
     - Kc-mmy8eMcA
@@ -108,9 +108,16 @@ aprofundar:
     - IIWcsmJIFgw
 
 # Artigos do Medium (só ids: o código no fim da URL, do catálogo do Medium). Crônicas da história dos dados.
+artigos_etapas:
+  01_conhecer_o_dw:
+    - 359a7df80d80
+    - 9fc79c5e6d60
 artigos_aprofundar:
   A História do Bit:
     - 30b7c5f8585e
     - 7ab29ea18c50
   Modelagem de dados (Curso Data Modeling):
     - 393c8cb8298d
+    - 302c6ac9903f
+  Nomes parecidos, com Python:
+    - 70f8dc2975c6

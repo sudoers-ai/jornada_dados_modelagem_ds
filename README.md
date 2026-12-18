@@ -507,7 +507,7 @@ Cortes rápidos sobre modelagem, métricas de classificação e o papel da ciên
 <!-- videos:inicio aprofundar -->
 ## Para aprofundar
 
-Aulas do [Curso do Data Science até o Machine Learning](https://www.youtube.com/playlist?list=PLG3GQy8QFLFg), do Curso Data Modeling e da playlist A História do Bit que não ficaram em nenhuma etapa da trilha.
+Aulas do [Curso do Data Science até o Machine Learning](https://www.youtube.com/playlist?list=PLG3GQy8QFLFg), do Curso Data Modeling e da playlist [A História do Bit](https://www.youtube.com/playlist?list=PLN6BLxkzCZuM) que não ficaram em nenhuma etapa da trilha.
 
 **Modelagem de dados (Curso Data Modeling)**
 
@@ -518,21 +518,18 @@ Aulas do [Curso do Data Science até o Machine Learning](https://www.youtube.com
 - [Data Modeling 04 - Dashboards Operacionais](https://www.youtube.com/watch?v=ZLtfLNKB3l4)
 - [Data Modeling 09 - Brincando com as ferramentas de BI](https://www.youtube.com/watch?v=BgMohyMNDxo)
 - [Transformando dados em informação](https://medium.com/@aquino.vale/transformando-dados-em-informa%C3%A7%C3%A3o-393c8cb8298d) — artigo
+- [NoSQL na Era da Informação](https://medium.com/@aquino.vale/nosql-na-era-da-informa%C3%A7%C3%A3o-302c6ac9903f) — artigo
 
 **A História do Bit**
 
 - [Capítulo 06 — A Era da Análise: Quando os Dados se Tornaram Território](https://www.youtube.com/watch?v=IIWcsmJIFgw)
 - [Capítulo 06 — A Era da Análise: Quando os Dados se Tornaram Território](https://medium.com/@aquino.vale/cap%C3%ADtulo-06-a-era-da-an%C3%A1lise-quando-os-dados-se-tornaram-territ%C3%B3rio-30b7c5f8585e) — artigo
 - [Capítulo 4 — A Forma do Conhecimento: Da Tábua de Argila ao Data Vault](https://medium.com/@aquino.vale/cap%C3%ADtulo-4-a-forma-do-conhecimento-da-t%C3%A1bua-de-argila-ao-data-vault-7ab29ea18c50) — artigo
+
+**Nomes parecidos, com Python**
+
+- [Similaridade entre String](https://medium.com/@aquino.vale/similaridade-entre-string-70f8dc2975c6) — artigo
 <!-- videos:fim aprofundar -->
-
-**📖 Artigos**
-
-Para ler com calma, no Medium. Os vídeos da playlist
-[A História do Bit](https://www.youtube.com/playlist?list=PLN6BLxkzCZuM) (opcional) e os outros
-artigos desta disciplina estão em *Para aprofundar*; este é o que ficou de fora:
-
-- [Similaridade entre String](https://medium.com/@aquino.vale/similaridade-entre-string-70f8dc2975c6): comparar nomes parecidos com Python
 
 Deixe seu like e comentário nos vídeos do YouTube, isso ajuda e incentiva nosso trabalho.
 
