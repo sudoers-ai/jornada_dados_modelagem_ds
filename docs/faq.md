@@ -232,7 +232,7 @@ o `make` avisando que o comando não passou. O que importa são as linhas com
 
 ### Qual a diferença entre `make conferir e=3` e `make conferir t=fs_cliente`?
 
-`e=` confere uma **etapa** (de 0 a 7); `t=` confere uma **tabela**. Nas
+`e=` confere uma **etapa** (de 0 a 11); `t=` confere uma **tabela**. Nas
 etapas 3 a 7 a prova da etapa é a tabela, então os dois mostram as mesmas
 cinco linhas. O `e=` existe para todas as etapas (inclusive as que não têm
 tabela: o ambiente, o notebook 01 e o notebook herdado) e termina dizendo
