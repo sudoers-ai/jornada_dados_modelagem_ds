@@ -64,9 +64,24 @@ correção é trocar `count(*)` por `count(DISTINCT id_pedido)`.
 
 ## 11.4 A versão corrigida
 
-Grave a versão corrigida. (É o que `make gabarito t=ds_receita_uf` aplicaria.)
+Agora **corrija** a consulta. A célula abaixo é a da IA, de novo: troque os dois
+`count(*)` por `count(DISTINCT id_pedido)` e rode. (Travou? `make gabarito t=ds_receita_uf`.)
 === code
-@gabarito 09_ds_receita_uf.sql
+# corrija o count(*) e rode
+executar("""
+DROP TABLE IF EXISTS analytics.ds_receita_uf;
+
+CREATE TABLE analytics.ds_receita_uf AS
+SELECT l.uf                                      AS uf,
+       count(*)::integer                         AS qtd_pedidos,
+       sum(fp.valor_total)                       AS receita,
+       round(sum(fp.valor_total) / count(*), 2)  AS ticket_medio
+FROM fato_pedidos fp
+JOIN dim_localidade l ON l.sk_localidade = fp.sk_localidade
+GROUP BY l.uf;
+
+ALTER TABLE analytics.ds_receita_uf ADD PRIMARY KEY (uf);
+""")
 === code
 conferir("ds_receita_uf")
 === md

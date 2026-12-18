@@ -33,7 +33,6 @@ dos itens é mesmo o total), mas o nº de pedidos fica inflado e o ticket médio
 2. Leia e rode a **11.1**: a consulta da IA, do jeito que veio.
 3. Rode a **11.2**: a conferência **reprova** `qtd_pedidos` e `ticket_medio`.
 4. Rode a 11.3 e veja o tamanho do erro: linhas de item × pedidos de verdade.
-5. Rode a **11.4** (a versão corrigida) e a conferência: agora passa.
 
 <!-- teste: make testar-trilha args="--notebook 11" -->
 ## ✅ A prova
