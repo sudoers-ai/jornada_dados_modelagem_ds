@@ -255,23 +255,28 @@ texto dele diz o que fazer.
 Cada etapa tem um **roteiro** (README da pasta `trilha/`) e um **notebook** (pasta
 `notebooks/`). Leia o roteiro, depois abra o notebook. Siga na ordem.
 
-| # | Etapa | Notebook | Você constrói | A prova |
-|---|---|---|---|---|
-| 1 | [Conhecer o DW](./trilha/01_conhecer_o_dw/README.md) | `01_conhecer_o_dw` | — | entender o grão de cada fato |
-| 2 | [O notebook herdado](./trilha/02_notebook_herdado/README.md) | `02_notebook_herdado` | — | `make avaliar t=legado` |
-| 3 | [Feature table do cliente](./trilha/03_feature_table/README.md) | `03_feature_table` | `fs_cliente` | `make conferir t=fs_cliente` |
-| 4 | [Tabela de treino](./trilha/04_tabela_de_treino/README.md) | `04_tabela_de_treino` | `ds_pedido_fraude` | `make conferir` e `make avaliar t=fraude` |
-| 5 | [Painel cliente × mês](./trilha/05_painel/README.md) | `05_painel` | `ds_cliente_mes` | `make conferir t=ds_cliente_mes` |
-| 6 | [Série temporal](./trilha/06_serie_temporal/README.md) | `06_serie_temporal` | `ds_peso_dia` | `make conferir t=ds_peso_dia` |
-| 7 | [Rótulo por regra](./trilha/07_rotulo_por_regra/README.md) | `07_rotulo_por_regra` | `ds_entrega` | `make conferir t=ds_entrega` |
-| 8 | [JSON e arrays](./trilha/08_json_e_arrays/README.md) | `08_json_e_arrays` | `fs_pedido_cesta` | `make conferir t=fs_pedido_cesta` |
-| 9 | [Coorte e funil](./trilha/09_coorte_e_funil/README.md) | `09_coorte_e_funil` | `ds_coorte` | `make conferir t=ds_coorte` |
-| 10 | [Camada de métricas](./trilha/10_camada_de_metricas/README.md) | `10_camada_de_metricas` | `ds_metricas_mes` | `make conferir t=ds_metricas_mes` |
-| 11 | [Conferência de consulta por IA](./trilha/11_conferencia_ia/README.md) | `11_conferencia_ia` | `ds_receita_uf` | `make conferir t=ds_receita_uf` |
-| 12 | [Desafios](./desafios/desafios.md) | — | o que você quiser | os seus entregáveis |
+| # | Etapa | Na disciplina | Notebook | Você constrói | A prova |
+|---|---|---|---|---|---|
+| 1 | [Conhecer o DW](./trilha/01_conhecer_o_dw/README.md) | base | `01_conhecer_o_dw` | — | entender o grão de cada fato |
+| 2 | [O notebook herdado](./trilha/02_notebook_herdado/README.md) | base | `02_notebook_herdado` | — | `make avaliar t=legado` |
+| 3 | [Feature table do cliente](./trilha/03_feature_table/README.md) | **conta** | `03_feature_table` | `fs_cliente` | `make conferir t=fs_cliente` |
+| 4 | [Tabela de treino](./trilha/04_tabela_de_treino/README.md) | **conta** | `04_tabela_de_treino` | `ds_pedido_fraude` | `make conferir` e `make avaliar t=fraude` |
+| 5 | [Painel cliente × mês](./trilha/05_painel/README.md) | extra | `05_painel` | `ds_cliente_mes` | `make conferir t=ds_cliente_mes` |
+| 6 | [Série temporal](./trilha/06_serie_temporal/README.md) | extra | `06_serie_temporal` | `ds_peso_dia` | `make conferir t=ds_peso_dia` |
+| 7 | [Rótulo por regra](./trilha/07_rotulo_por_regra/README.md) | extra | `07_rotulo_por_regra` | `ds_entrega` | `make conferir t=ds_entrega` |
+| 8 | [JSON e arrays](./trilha/08_json_e_arrays/README.md) | **conta** | `08_json_e_arrays` | `fs_pedido_cesta` | `make conferir t=fs_pedido_cesta` |
+| 9 | [Coorte e funil](./trilha/09_coorte_e_funil/README.md) | **conta** | `09_coorte_e_funil` | `ds_coorte` | `make conferir t=ds_coorte` |
+| 10 | [Camada de métricas](./trilha/10_camada_de_metricas/README.md) | **conta** | `10_camada_de_metricas` | `ds_metricas_mes` | `make conferir t=ds_metricas_mes` |
+| 11 | [Conferência de consulta por IA](./trilha/11_conferencia_ia/README.md) | **conta** | `11_conferencia_ia` | `ds_receita_uf` | `make conferir t=ds_receita_uf` |
+| 12 | [Desafios](./desafios/desafios.md) | — | — | o que você quiser | os seus entregáveis |
 
 Tempo estimado: de 6 a 9 horas. O ambiente guarda o seu progresso entre uma aula e
 outra.
+
+> **Na disciplina:** as etapas marcadas **conta** (a 3, a 4 e da 8 à 11) são as que
+> valem para a disciplina. As marcadas **extra** (5, 6 e 7) continuam na trilha, mas são
+> **opcionais**: aprofundam o assunto e você pode fazê-las depois. As de **base** (1 e 2)
+> são leitura e investigação, feitas por todos antes de construir.
 
 Toda etapa termina com o mesmo comando, `make conferir e=N` (o `N` é o número da etapa
 na tabela acima), e `make status` mostra a qualquer momento onde você está. Os dois

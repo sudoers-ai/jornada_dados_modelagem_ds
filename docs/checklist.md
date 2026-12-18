@@ -9,6 +9,10 @@ evidência está em [validacao_evidencia.md](./validacao_evidencia.md).
 Dois comandos ajudam a preencher esta lista: `make status` mostra onde você
 parou, e `make conferir e=N` confere a etapa `N`, item por item.
 
+> **Na disciplina:** contam as etapas 3, 4 e da 8 à 11; as etapas 5, 6 e 7 são
+> **extra** — continuam na trilha, mas são opcionais e servem para aprofundar o
+> assunto. A tabela da trilha no [README](../README.md) marca cada etapa.
+
 ### 0) Preparação do ambiente
 
 * [ ] **Windows:** segui o guia [Preparando o Windows](./windows.md) e estou no terminal do Ubuntu (WSL)
@@ -36,29 +40,29 @@ parou, e `make conferir e=N` confere a etapa `N`, item por item.
 * [ ] `make progresso` mostra a etapa 2 como **investigado**
 * [ ] `make conferir e=2`: **Etapa 2 conferida**
 
-### 3) Feature table do cliente
+### 3) Feature table do cliente — conta para a disciplina
 
 * [ ] `make conferir t=fs_cliente` deu ✅ (90.500 linhas)
 * [ ] Fiz o "experimente errar" e vi a conferência apontar a coluna
 * [ ] `make conferir e=3`: **Etapa 3 conferida**
 
-### 4) Tabela de treino
+### 4) Tabela de treino — conta para a disciplina
 
 * [ ] `make conferir t=ds_pedido_fraude` deu ✅ (5.000 linhas)
 * [ ] `make avaliar t=fraude` mostrou notebook e produção iguais (0,942)
 * [ ] `make conferir e=4`: **Etapa 4 conferida**
 
-### 5) Painel cliente × mês
+### 5) Painel cliente × mês — extra (opcional)
 
 * [ ] `make conferir t=ds_cliente_mes` deu ✅ (2.500 linhas)
 * [ ] `make conferir e=5`: **Etapa 5 conferida**
 
-### 6) Série temporal
+### 6) Série temporal — extra (opcional)
 
 * [ ] `make conferir t=ds_peso_dia` deu ✅ (895 linhas)
 * [ ] `make conferir e=6`: **Etapa 6 conferida**
 
-### 7) Rótulo por regra
+### 7) Rótulo por regra — extra (opcional)
 
 * [ ] `make conferir t=ds_entrega` deu ✅ (4.599 linhas)
 * [ ] `make progresso` mostra **6 de 6**
