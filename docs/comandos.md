@@ -17,7 +17,7 @@ raiz** do repositório.
 | `make` | Comando equivalente | Para quê |
 |---|---|---|
 | `make verificar` | `bash scripts/verificar.sh` | confere Docker, portas e memória antes de subir |
-| `make subir` | `docker compose up -d --build` e `bash carga/carregar.sh` (no container) | sobe tudo e carrega o DW na primeira vez |
+| `make subir` | `docker compose up -d` e `bash carga/carregar.sh` (no container) | sobe tudo e carrega o DW na primeira vez |
 | `make status` | `bash scripts/status.sh` (para a lista crua dos containers: `docker compose ps -a`) | os serviços estão prontos? o que já fiz em cada etapa? qual é a próxima? |
 | `make derruba` | `docker compose down` | para tudo, **mantendo** dados e trabalho |
 | `make limpar` | `bash scripts/limpar.sh`: mostra o que vai apagar, pede `APAGAR` e roda `docker compose down -v` | para tudo e **apaga o banco** (os notebooks ficam) |

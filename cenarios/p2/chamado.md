@@ -1,6 +1,6 @@
 # Tem cliente comprando rápido demais?
 
-**De:** Diego, da Prevenção a Fraudes
+**De:** Marta, da Prevenção a Fraude
 
 > Quem compra com cartão clonado costuma comprar várias vezes seguidas, antes que o dono
 > perceba. Criamos uma regra: se o cliente fez **2 pedidos ou mais nas 24 horas antes** da
@@ -29,3 +29,12 @@ Este é um chamado 🟡 Pleno: o pedido traz o sintoma, e a causa é sua para de
 5. Confira: `make conferir c=p2`
 
 Não mexa nas tabelas do DW: o problema está na consulta.
+
+<!-- videos:inicio -->
+## 💡 Dica de apoio (grátis)
+
+Esta dica é grátis: o material explica o conceito por trás do chamado, não a resposta.
+
+- [Aula 13 - Feature Engineering](https://www.youtube.com/watch?v=vG9AvjKCO5w)
+- [Aula 05 - Modelos baseados em regras](https://www.youtube.com/watch?v=_OwnSEzR_6M)
+<!-- videos:fim -->

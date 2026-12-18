@@ -1,6 +1,6 @@
 # Quantos clientes tinham 3 pedidos ou mais em 1º de julho?
 
-**De:** Rafael, do CRM
+**De:** Clara, do CRM
 
 > O painel de clientes fiéis (a view `chamados.clientes_fieis`) diz que, **em 1º de
 > julho**, tínhamos 479 clientes com 3 pedidos ou mais. O relatório do CRM, que é
@@ -23,3 +23,11 @@
 4. Confira: `make conferir c=j2`
 
 Não mexa nas tabelas do DW: o problema está na consulta.
+
+<!-- videos:inicio -->
+## 💡 Dica de apoio (grátis)
+
+Esta dica é grátis: o material explica o conceito por trás do chamado, não a resposta.
+
+- [Curso de SQL Básico 21 - Usando GROUP BY e HAVING](https://www.youtube.com/watch?v=OqJ2-qvVWQk)
+<!-- videos:fim -->

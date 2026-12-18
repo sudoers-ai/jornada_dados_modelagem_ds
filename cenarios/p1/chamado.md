@@ -1,6 +1,6 @@
 # O modelo era ótimo no teste e erra em produção
 
-**De:** Beatriz, do time de Risco
+**De:** Marta, da Prevenção a Fraude
 
 > A versão 2 do modelo de fraude foi treinada com a view `chamados.treino_fraude`. No
 > teste, um sonho: **AUC de 0,99**, e revisando 10% dos pedidos a equipe pegaria **91%**
@@ -30,3 +30,12 @@ Este é um chamado 🟡 Pleno: o pedido traz o sintoma, e a causa é sua para de
 5. Confira: `make conferir c=p1`
 
 Não mexa nas tabelas do DW: o problema está na consulta.
+
+<!-- videos:inicio -->
+## 💡 Dica de apoio (grátis)
+
+Esta dica é grátis: o material explica o conceito por trás do chamado, não a resposta.
+
+- [Aula 08 - O que é Overfitting?](https://www.youtube.com/watch?v=Pixx1TFsshg)
+- [Aula 16 - Validação Cruzada](https://www.youtube.com/watch?v=5AKkCUHwn64)
+<!-- videos:fim -->

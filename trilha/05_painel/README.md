@@ -28,6 +28,13 @@ tabela.
 | março e setembro estão pela metade | só **meses completos** (abril a agosto) |
 | o último mês não tem "seguinte" | rótulo **nulo** em agosto |
 
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
+
+- [Relatórios ou Dashboards  A Verdade Sobre Dados!](https://www.youtube.com/shorts/Ps6pYTzwkXc) — corte rápido
+- [Data Modeling 10 - Fazendo Dashboards Analíticos](https://www.youtube.com/watch?v=pW93kToeiUE)
+<!-- videos:fim -->
+
 ## ▶️ Passo a passo
 
 1. Abra **`05_painel.ipynb`** no JupyterLab.

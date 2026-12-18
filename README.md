@@ -75,7 +75,7 @@ entre um número de notebook e um número de produção.
 
 * [ ] **Docker** e **Docker Compose v2**
 * [ ] **`make`** — todos os comandos da trilha começam com ele
-* [ ] ~2 GB de RAM livres e ~2 GB de disco
+* [ ] ~3 GB de RAM livres e ~4 GB de disco
 * [ ] Um navegador (o JupyterLab abre nele)
 
 > **Você não precisa instalar Python, Jupyter, pandas nem PostgreSQL.** Tudo roda
@@ -151,15 +151,26 @@ Conferindo o ambiente
 Tudo certo. Próximo passo: make subir
 ```
 
-### 4. Suba o ambiente
+### 4. Instale as ferramentas e suba o ambiente
+
+Você vai precisar do Docker aberto. Só isso.
+
+<!-- rodar: shell -->
+```bash
+make instalar
+```
+
+`make instalar` baixa as ferramentas prontas da Jornada (as imagens da família e
+a foto dos dados da Liga). Só na primeira vez; depois fica guardado no seu
+computador.
 
 <!-- rodar: shell -->
 ```bash
 make subir
 ```
 
-Na primeira vez ele baixa e monta as imagens (alguns minutos) e **carrega o Data
-Warehouse** (menos de um minuto). No fim:
+`make subir` liga tudo e **carrega o Data Warehouse** com os dados da Liga (menos
+de um minuto). Na primeira vez, se faltar alguma imagem, ele ainda a baixa. No fim:
 
 ```
 ...
@@ -177,6 +188,11 @@ Warehouse** (menos de um minuto). No fim:
 
 Nas próximas vezes, `make subir` é rápido e **não apaga o seu trabalho**: ele avisa que
 o DW já está carregado.
+
+> **Dica:** se um dia aparecer "há versão nova", é porque a Jornada melhorou as
+> ferramentas. Enquanto você estiver no meio de um desafio, nada muda. Quando
+> quiser atualizar, feche os desafios abertos e rode `make atualizar` (ele troca
+> as imagens e recarrega os dados da Liga).
 
 ### 5. Abra o JupyterLab
 
@@ -427,7 +443,7 @@ transação que ela desfaz no fim: as suas tabelas não mudam. Comece pelo Júni
 
 > Quem é da Liga Sudoers (Os escolhidos) abre os chamados pela **Jornada**, na tela
 > **Meu trabalho**. Lá o chamado tem relógio, cada dica mostra o preço antes de abrir e
-> cada chamado resolvido vale 🪙 moedas da Liga.
+> cada chamado resolvido vale tokens de conhecimento da Liga.
 
 Para quem mantém o repositório: [como os chamados são feitos](./cenarios/README.md).
 
@@ -450,39 +466,74 @@ O banco tem três *schemas* que importam:
 
 ---
 
-## 📺 Recursos complementares
+<!-- videos:inicio apoio -->
+## 🎬 Cortes de apoio
 
-Vídeos do canal da Sudoers que explicam a base do que esta disciplina põe em
-prática. São opcionais: assista antes da etapa indicada.
+Cortes rápidos sobre modelagem, métricas de classificação e o papel da ciência de dados.
 
-**Antes de começar**
-- [Diferenças entre BI e Data Science](https://www.youtube.com/watch?v=hjhMhx9cqEM&list=PLG3GQy8QFLFg) (3 min) — por que o DW não basta para treinar um modelo  
-- [Metodologia CRISP-DM](https://www.youtube.com/watch?v=lYmb30gK3DU&list=PLG3GQy8QFLFg) (29 min) — onde a preparação dos dados entra num projeto  
-- [Python - Introdução, manipulação e visualização de dados no Pandas](https://www.youtube.com/watch?v=DMOymoucCLc&list=PLD3-a_5KsN3kGMyVbxtoaioFqmJd4mgHP) (25 min) — se o pandas ainda não é natural para você  
+**Modelagem dimensional e dados**
 
-**Antes da etapa 2 — o notebook herdado**
-- [Avaliação de Modelos](https://www.youtube.com/watch?v=nLCIvI3KPtw&list=PLG3GQy8QFLFg) (11 min) — como saber se um modelo é bom  
-- [Matriz de Confusão para Classificação](https://www.youtube.com/watch?v=3Ssae0I67YA&list=PLG3GQy8QFLFg) (8 min) — acertos e erros, lado a lado  
-- [Curva ROC](https://www.youtube.com/watch?v=Td-1KXaLD88&list=PLG3GQy8QFLFg) (7 min) — de onde vem o AUC do notebook  
-- [O que é Overfitting?](https://www.youtube.com/watch?v=Pixx1TFsshg&list=PLG3GQy8QFLFg) (3 min) — uma causa comum de número bom demais. A desta etapa é **outra**: descubra qual  
+- [Modelagem Dimensional  Contexto e Evolução dos Dados](https://www.youtube.com/shorts/Pa35qsl8qfw)
+- [Dado não estruturado também tem valor](https://www.youtube.com/shorts/xqwtyWzLCPk)
+- [Feature Store está mudando o jogo no Machine Learning](https://www.youtube.com/shorts/jC7NVm31doc)
 
-**Antes da etapa 4 — a tabela de treino**
-- [Modelagem Supervisionada - Classificação](https://www.youtube.com/watch?v=iOxAR-nNzsw&list=PLG3GQy8QFLFg) (6 min) — o tipo de problema do antifraude  
-- [Validação Cruzada](https://www.youtube.com/watch?v=_0CxkzVyFBM&list=PLG3GQy8QFLFg) (6 min) — como se valida um modelo  
+**O que é Data Science e o papel na equipe**
 
-**Antes da etapa 6 — a série temporal**
-- [Modelagem Supervisionada - Regressão](https://www.youtube.com/watch?v=eKaOJot51bM&list=PLG3GQy8QFLFg) (10 min) — prever um número, e não uma classe  
+- [O que é Data Science, afinal?](https://www.youtube.com/shorts/bCnhEoy9ZgM)
+- [Ciência de dados é apenas para estatísticos?](https://www.youtube.com/shorts/H_NRCXpXFMM)
+- [Não confunda Data Science com Data Engineering](https://www.youtube.com/shorts/Vi6kzSpgGiU)
+- [Machine Learning vs Inteligência Artificial: Qual é a diferença?](https://www.youtube.com/shorts/Vo7yEkeOvC8)
+- [Introdução ao Data Science, um pouco da jornada. #datascience #bigdata](https://www.youtube.com/shorts/dlQA-kJUR5c)
+- [O que REALMENTE fazem os Engenheiros de Dados](https://www.youtube.com/shorts/YoMq30qhiK8)
 
-O curso completo: [Curso do Data Science até o Machine Learning](https://www.youtube.com/playlist?list=PLG3GQy8QFLFg).
+**Métricas de classificação**
 
-**📖 Artigos**
+- [A fórmula do Recall: VP ÷ (VP + FN)](https://www.youtube.com/shorts/R8uMKFJXIh8)
+- [Recall: a métrica que não deixa caso escapar](https://www.youtube.com/shorts/VbYEnyKhR5g)
+- [A fórmula da Precisão: VP ÷ (VP + FP)](https://www.youtube.com/shorts/lNCa-eJJVy0)
+- [Precisão: das previsões positivas, quantas acertam?](https://www.youtube.com/shorts/0dFPqOGJH5M)
+- [Falso Positivo: quando o modelo acusa um inocente](https://www.youtube.com/shorts/tTtq4vYoOTU)
+- [Falso Positivo x Falso Negativo: entenda a diferença](https://www.youtube.com/shorts/R64VmSkL-jg)
+- [Matriz de Confusão: o que a Precisão e o Recall NÃO te contam](https://www.youtube.com/shorts/BJUpDDMw948)
+- [Sensibilidade: quantos doentes seu modelo encontra?](https://www.youtube.com/shorts/qAgx8YLSyNQ)
+- [Especificidade: os negativos que o modelo acerta](https://www.youtube.com/shorts/phW8kudmbnI)
+- [LIME: modelos interpretáveis localmente](https://www.youtube.com/shorts/X1v16FyS6ZM)
 
-Para ler com calma, no Medium, ou assistir na playlist
-[A História do Bit](https://www.youtube.com/playlist?list=PLN6BLxkzCZuM) (opcional):
+**Correlação**
 
-- [A Era da Análise](https://medium.com/@aquino.vale/cap%C3%ADtulo-06-a-era-da-an%C3%A1lise-quando-os-dados-se-tornaram-territ%C3%B3rio-30b7c5f8585e): explorar e interpretar os dados · [📺 vídeo](https://www.youtube.com/watch?v=IIWcsmJIFgw&list=PLN6BLxkzCZuM)
-- [Transformando dados em informação](https://medium.com/@aquino.vale/transformando-dados-em-informa%C3%A7%C3%A3o-393c8cb8298d): transformações e campos calculados
-- [Similaridade entre String](https://medium.com/@aquino.vale/similaridade-entre-string-70f8dc2975c6): comparar nomes parecidos com Python
+- [Correlação: quanto mais próximo de 1, mais forte](https://www.youtube.com/shorts/--VqBkeOmCg)
+<!-- videos:fim apoio -->
+
+<!-- videos:inicio aprofundar -->
+## Para aprofundar
+
+Aulas do [Curso do Data Science até o Machine Learning](https://www.youtube.com/playlist?list=PLG3GQy8QFLFg), do Curso Data Modeling e da playlist [A História do Bit](https://www.youtube.com/playlist?list=PLN6BLxkzCZuM) que não ficaram em nenhuma etapa da trilha.
+
+**Modelagem de dados (Curso Data Modeling)**
+
+- [Data Modeling 01 - Introdução ao ambiente](https://www.youtube.com/watch?v=Kc-mmy8eMcA)
+- [Data Modeling 02 - DER e ambiente transacional](https://www.youtube.com/watch?v=_fgJFmmQVaU)
+- [Data Modeling 07 - O Poder do ETL e do SQL para manipular os dados.](https://www.youtube.com/watch?v=DHinno_tFmc)
+- [Data Modeling 08 - Movendo Dados com ETL](https://www.youtube.com/watch?v=QoO1Q0JsrBs)
+- [Data Modeling 04 - Dashboards Operacionais](https://www.youtube.com/watch?v=ZLtfLNKB3l4)
+- [Data Modeling 09 - Brincando com as ferramentas de BI](https://www.youtube.com/watch?v=BgMohyMNDxo)
+- [Transformando dados em informação](https://medium.com/@aquino.vale/transformando-dados-em-informa%C3%A7%C3%A3o-393c8cb8298d) — artigo
+- [NoSQL na Era da Informação](https://medium.com/@aquino.vale/nosql-na-era-da-informa%C3%A7%C3%A3o-302c6ac9903f) — artigo
+
+**A História do Bit**
+
+- [Capítulo 06 — A Era da Análise: Quando os Dados se Tornaram Território](https://www.youtube.com/watch?v=IIWcsmJIFgw)
+- [Capítulo 06 — A Era da Análise: Quando os Dados se Tornaram Território](https://medium.com/@aquino.vale/cap%C3%ADtulo-06-a-era-da-an%C3%A1lise-quando-os-dados-se-tornaram-territ%C3%B3rio-30b7c5f8585e) — artigo
+- [Capítulo 4 — A Forma do Conhecimento: Da Tábua de Argila ao Data Vault](https://medium.com/@aquino.vale/cap%C3%ADtulo-4-a-forma-do-conhecimento-da-t%C3%A1bua-de-argila-ao-data-vault-7ab29ea18c50) — artigo
+
+**Nomes parecidos, com Python**
+
+- [Similaridade entre String](https://medium.com/@aquino.vale/similaridade-entre-string-70f8dc2975c6) — artigo
+
+🇬🇧 Desafio Bilíngue: leia este artigo em inglês e converse sobre ele com o Cogno, em inglês, para ganhar a insígnia Bilíngue.
+
+- [Why a Data Mart?](https://medium.com/@aquino.vale/why-a-data-mart-9fc79c5e6d60)
+<!-- videos:fim aprofundar -->
 
 Deixe seu like e comentário nos vídeos do YouTube, isso ajuda e incentiva nosso trabalho.
 

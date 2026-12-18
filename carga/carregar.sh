@@ -31,11 +31,22 @@ echo "Carregando o Data Warehouse da Liga Sudoers (leva menos de 1 minuto)..."
 $OLTP -c "DROP SCHEMA public CASCADE; CREATE SCHEMA public;"
 $DW   -c "DROP SCHEMA IF EXISTS analytics CASCADE; DROP SCHEMA IF EXISTS referencia CASCADE;
           DROP SCHEMA IF EXISTS legado CASCADE; DROP SCHEMA IF EXISTS stg CASCADE;
-          DROP SCHEMA IF EXISTS oltp CASCADE; DROP SCHEMA public CASCADE; CREATE SCHEMA public;"
+          DROP SCHEMA IF EXISTS oltp CASCADE; DROP SCHEMA IF EXISTS liga CASCADE; DROP SCHEMA public CASCADE; CREATE SCHEMA public;"
 
-echo -e "  1/4 transacional: modelo e cadastro"
+echo -e "  1/4 transacional: modelo e cadastro (do momento ${MOMENTO})"
 $OLTP -f carga/ddl/01_oltp_schema.sql
-$OLTP -f carga/ddl/02_oltp_dados_base.sql > /dev/null
+MOM="/momento/${MOMENTO}"
+test -d "$MOM" || { echo "momento nao encontrado em $MOM"; exit 1; }
+$OLTP <<SQL > /dev/null
+\copy public.categorias (id, descricao) FROM '$MOM/categorias.csv' WITH (FORMAT csv)
+SELECT setval('public.categorias_id_seq', (SELECT max(id) FROM public.categorias));
+\copy public.produtos (id, id_categoria, descricao, valor_unit) FROM '$MOM/produtos.csv' WITH (FORMAT csv)
+SELECT setval('public.produtos_id_seq', (SELECT max(id) FROM public.produtos));
+CREATE TEMP TABLE _pes (id bigint, nome text, sexo text, dt_nasc date, cpf text, email text, telefone text, uf text, cidade text, dispositivo_padrao text, device_id text, created_at timestamp);
+\copy _pes FROM '$MOM/universo/pessoas.csv' WITH (FORMAT csv)
+INSERT INTO public.pessoas (id, nome, sexo, dt_nasc, created_at, updated_at)
+  SELECT id, nome, sexo, dt_nasc, created_at, created_at FROM _pes ORDER BY id;
+SQL
 $OLTP -f carga/ddl/03_oltp_evolucao.sql
 
 echo -e "  2/4 transacional: 180 dias de pedidos"
@@ -52,6 +63,9 @@ for f in carga/etl/*.sql; do
 done
 $DW -c "DROP SCHEMA IF EXISTS oltp CASCADE;"
 $DW -c "CREATE SCHEMA analytics; CREATE SCHEMA legado; CREATE SCHEMA referencia;"
+
+# registra o momento carregado (para make conferir-momento / liga-momento-instalado)
+$DW -c "CREATE SCHEMA IF NOT EXISTS liga; CREATE TABLE IF NOT EXISTS liga.momento (nome text PRIMARY KEY); INSERT INTO liga.momento (nome) VALUES ('${MOMENTO:-?}') ON CONFLICT DO NOTHING;" > /dev/null
 
 echo
 $DW -c "SELECT (SELECT count(*) FROM fato_pedidos)      AS itens_vendidos,

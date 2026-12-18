@@ -29,6 +29,12 @@ A solução é a mesma das etapas 3 e 5: **primeiro a grade** (`dim_tempo` ×
 `dim_transportadora`), depois `LEFT JOIN` dos dados, com **zero** onde não houve
 caminhão.
 
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
+
+- [Aula 01 - Modelagem Supervisionada - Regressão](https://www.youtube.com/watch?v=eKaOJot51bM)
+<!-- videos:fim -->
+
 ## ▶️ Passo a passo
 
 1. Abra **`06_serie_temporal.ipynb`** no JupyterLab.

@@ -1,6 +1,6 @@
 # A tabela ficou errada por 3 dias, e ninguém viu
 
-**De:** Fernanda, do Planejamento de Frete
+**De:** Paulo, da Logística
 
 > De 13 a 15/08, a `chamados.peso_dia` (o peso que saiu em cada dia, por transportadora,
 > que a carga refaz toda noite) mostrou a Barato Fretes com centenas de toneladas por dia.
@@ -34,3 +34,11 @@ Este é um chamado 🔴 Sênior: o pedido diz o que precisa acontecer, e o como 
    roda os seus testes em cada um e desfaz tudo no fim.
 
 Os testes rodam toda noite, e a tabela cresce um dia por noite. Não mexa nas tabelas do DW.
+
+<!-- videos:inicio -->
+## 💡 Dica de apoio (grátis)
+
+Esta dica é grátis: o material explica o conceito por trás do chamado, não a resposta.
+
+- [Aula 01 - Qualidade em Dados](https://www.youtube.com/watch?v=FdxxQfWHMeQ)
+<!-- videos:fim -->

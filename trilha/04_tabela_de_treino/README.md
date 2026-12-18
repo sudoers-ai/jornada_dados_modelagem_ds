@@ -27,6 +27,14 @@ As 22 colunas e a regra de cada uma estão no contrato,
 [`modelagem/dbml/analytics.dbml`](../../modelagem/dbml/analytics.dbml), na tabela
 `ds_pedido_fraude`.
 
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
+
+- [O que é Modelagem Supervisionada?](https://www.youtube.com/shorts/5gNOQGZpNLY) — corte rápido
+- [Aula 02 - Modelagem Supervisionada - Classificação](https://www.youtube.com/watch?v=iOxAR-nNzsw)
+- [Aula 13 - Validação Cruzada](https://www.youtube.com/watch?v=_0CxkzVyFBM)
+<!-- videos:fim -->
+
 ## ▶️ Passo a passo
 
 1. Confira que a etapa 3 está pronta: `make conferir t=fs_cliente` tem que dar ✅. A

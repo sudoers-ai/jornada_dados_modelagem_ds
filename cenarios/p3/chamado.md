@@ -1,6 +1,6 @@
 # A previsão de peso está quase no dobro do que sai
 
-**De:** Fernanda, do Planejamento de Frete
+**De:** Paulo, da Logística
 
 > Reservamos caminhão pela previsão da view `chamados.previsao_peso`: para cada dia e
 > transportadora, a média do peso das **4 últimas vezes em que foi o mesmo dia da semana**.
@@ -22,7 +22,7 @@ Este é um chamado 🟡 Pleno: o pedido traz o sintoma, e a causa é sua para de
 
 1. Veja o tamanho do problema no banco (`make psql` ou numa célula de notebook):
    `SELECT transportadora, round(avg(peso_kg)) AS saiu, round(avg(previsao_kg)) AS previsto FROM chamados.previsao_peso GROUP BY 1;`
-2. Faça a conta da Fernanda na mão para um dia e compare com a `previsao_kg`. Depois
+2. Faça a conta do Paulo na mão para um dia e compare com a `previsao_kg`. Depois
    descubra de onde vêm os números que a consulta usou.
 3. Corrija a consulta em `chamados/p3.sql` e salve.
 4. Recrie a view: `make sql f=chamados/p3.sql`

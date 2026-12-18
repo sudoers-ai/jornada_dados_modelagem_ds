@@ -1,0 +1,6 @@
+# Versao da familia de imagens e do momento de dados da Liga Sudoers.
+# O docker compose e o Makefile leem estas duas variaveis.
+#   FAMILIA  o ciclo das imagens (ghcr.io/sudoers-ai/liga-*:FAMILIA)
+#   MOMENTO  a foto dos dados da Liga (ghcr.io/sudoers-ai/liga-dados:MOMENTO)
+FAMILIA=2027.1
+MOMENTO=v1-padrao-2026-09
