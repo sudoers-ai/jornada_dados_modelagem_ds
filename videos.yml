@@ -4,6 +4,7 @@
 # Gere/confira com: python3 gerar_videos.py [--conferir]
 canal: "@TalkSudoers"
 catalogo: ferramentas/familia/videos/canal_2026-12-18.tsv
+catalogo_medium: ferramentas/familia/videos/medium_2026-12-18.tsv
 curso_readme: README.md
 etapas_glob: trilha/*/README.md
 chamados_path: cenarios/{c}/chamado.md
@@ -20,6 +21,7 @@ etapas:
     - lYmb30gK3DU
     - 5o1Dxz91rKY
   02_notebook_herdado:
+    - BJUpDDMw948
     - IXY5UTl9W5s
     - DMOymoucCLc
     - nLCIvI3KPtw
@@ -34,6 +36,7 @@ etapas:
     - iOxAR-nNzsw
     - _0CxkzVyFBM
   05_painel:
+    - Ps6pYTzwkXc
     - pW93kToeiUE
   06_serie_temporal:
     - eKaOJot51bM
@@ -49,6 +52,8 @@ etapas:
 
 # Um corte por chamado do Junior quando o canal tem um que case; p e s so com casamento claro.
 chamados:
+  j1:
+    - Pa35qsl8qfw
   j2:
     - OqJ2-qvVWQk
   p1:
@@ -101,3 +106,11 @@ aprofundar:
     - BgMohyMNDxo
   A História do Bit:
     - IIWcsmJIFgw
+
+# Artigos do Medium (só ids: o código no fim da URL, do catálogo do Medium). Crônicas da história dos dados.
+artigos_aprofundar:
+  A História do Bit:
+    - 30b7c5f8585e
+    - 7ab29ea18c50
+  Modelagem de dados (Curso Data Modeling):
+    - 393c8cb8298d

@@ -31,6 +31,7 @@ tabela.
 <!-- videos:inicio -->
 ## 🎬 Vídeos desta etapa
 
+- [Relatórios ou Dashboards  A Verdade Sobre Dados!](https://www.youtube.com/shorts/Ps6pYTzwkXc) — corte rápido
 - [Data Modeling 10 - Fazendo Dashboards Analíticos](https://www.youtube.com/watch?v=pW93kToeiUE)
 <!-- videos:fim -->
 

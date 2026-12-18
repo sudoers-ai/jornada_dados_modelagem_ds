@@ -32,7 +32,9 @@ Este é um chamado 🟡 Pleno: o pedido traz o sintoma, e a causa é sua para de
 Não mexa nas tabelas do DW: o problema está na consulta.
 
 <!-- videos:inicio -->
-## 🎬 Vídeos que ajudam neste chamado
+## 💡 Dica de apoio (grátis)
+
+Esta dica é grátis: o material explica o conceito por trás do chamado, não a resposta.
 
 - [Aula 08 - O que é Overfitting?](https://www.youtube.com/watch?v=Pixx1TFsshg)
 - [Aula 16 - Validação Cruzada](https://www.youtube.com/watch?v=5AKkCUHwn64)

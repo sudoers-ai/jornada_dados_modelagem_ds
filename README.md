@@ -517,19 +517,21 @@ Aulas do [Curso do Data Science até o Machine Learning](https://www.youtube.com
 - [Data Modeling 08 - Movendo Dados com ETL](https://www.youtube.com/watch?v=QoO1Q0JsrBs)
 - [Data Modeling 04 - Dashboards Operacionais](https://www.youtube.com/watch?v=ZLtfLNKB3l4)
 - [Data Modeling 09 - Brincando com as ferramentas de BI](https://www.youtube.com/watch?v=BgMohyMNDxo)
+- [Transformando dados em informação](https://medium.com/@aquino.vale/transformando-dados-em-informa%C3%A7%C3%A3o-393c8cb8298d) — artigo
 
 **A História do Bit**
 
 - [Capítulo 06 — A Era da Análise: Quando os Dados se Tornaram Território](https://www.youtube.com/watch?v=IIWcsmJIFgw)
+- [Capítulo 06 — A Era da Análise: Quando os Dados se Tornaram Território](https://medium.com/@aquino.vale/cap%C3%ADtulo-06-a-era-da-an%C3%A1lise-quando-os-dados-se-tornaram-territ%C3%B3rio-30b7c5f8585e) — artigo
+- [Capítulo 4 — A Forma do Conhecimento: Da Tábua de Argila ao Data Vault](https://medium.com/@aquino.vale/cap%C3%ADtulo-4-a-forma-do-conhecimento-da-t%C3%A1bua-de-argila-ao-data-vault-7ab29ea18c50) — artigo
 <!-- videos:fim aprofundar -->
 
 **📖 Artigos**
 
 Para ler com calma, no Medium. Os vídeos da playlist
-[A História do Bit](https://www.youtube.com/playlist?list=PLN6BLxkzCZuM) (opcional) estão em *Para aprofundar*:
+[A História do Bit](https://www.youtube.com/playlist?list=PLN6BLxkzCZuM) (opcional) e os outros
+artigos desta disciplina estão em *Para aprofundar*; este é o que ficou de fora:
 
-- [A Era da Análise](https://medium.com/@aquino.vale/cap%C3%ADtulo-06-a-era-da-an%C3%A1lise-quando-os-dados-se-tornaram-territ%C3%B3rio-30b7c5f8585e): explorar e interpretar os dados
-- [Transformando dados em informação](https://medium.com/@aquino.vale/transformando-dados-em-informa%C3%A7%C3%A3o-393c8cb8298d): transformações e campos calculados
 - [Similaridade entre String](https://medium.com/@aquino.vale/similaridade-entre-string-70f8dc2975c6): comparar nomes parecidos com Python
 
 Deixe seu like e comentário nos vídeos do YouTube, isso ajuda e incentiva nosso trabalho.

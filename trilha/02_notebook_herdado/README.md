@@ -22,6 +22,7 @@ erros que você vai achar se conserta trocando de modelo. Todos se consertam
 <!-- videos:inicio -->
 ## 🎬 Vídeos desta etapa
 
+- [Matriz de Confusão: o que a Precisão e o Recall NÃO te contam](https://www.youtube.com/shorts/BJUpDDMw948) — corte rápido
 - [Python (1.09) - IDE Jupyter](https://www.youtube.com/watch?v=IXY5UTl9W5s)
 - [Python (1.26) - Introdução, manipulação e visualização de dados no Pandas](https://www.youtube.com/watch?v=DMOymoucCLc)
 - [Aula 04 - Avaliação de Modelos](https://www.youtube.com/watch?v=nLCIvI3KPtw)

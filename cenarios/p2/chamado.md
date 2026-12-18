@@ -31,7 +31,9 @@ Este é um chamado 🟡 Pleno: o pedido traz o sintoma, e a causa é sua para de
 Não mexa nas tabelas do DW: o problema está na consulta.
 
 <!-- videos:inicio -->
-## 🎬 Vídeos que ajudam neste chamado
+## 💡 Dica de apoio (grátis)
+
+Esta dica é grátis: o material explica o conceito por trás do chamado, não a resposta.
 
 - [Aula 13 - Feature Engineering](https://www.youtube.com/watch?v=vG9AvjKCO5w)
 - [Aula 05 - Modelos baseados em regras](https://www.youtube.com/watch?v=_OwnSEzR_6M)
