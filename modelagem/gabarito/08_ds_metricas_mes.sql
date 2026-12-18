@@ -29,9 +29,19 @@ mensal AS (
     GROUP BY mes
 ),
 novos AS (
-    -- clientes cuja PRIMEIRA compra valida cai no mes
+    -- clientes cuja PRIMEIRA compra valida cai no mes. A primeira compra olha
+    -- TODOS os meses, inclusive marco (parcial): quem estreou em marco nao e
+    -- "novo" no primeiro mes completo. So os meses completos viram linha (o
+    -- LEFT JOIN la embaixo e sobre 'mensal', que ja exclui marco).
     SELECT mes_inicio AS mes, count(*) AS qtd_novos
-    FROM (SELECT id_pessoa, min(mes) AS mes_inicio FROM validos GROUP BY id_pessoa) p
+    FROM (
+        SELECT p.id AS id_pessoa,
+               min(date_trunc('month', c.dt_criado)::date) AS mes_inicio
+        FROM public.fato_ciclo_pedido c
+        JOIN public.dim_pessoas p ON p.sk_pessoa = c.sk_pessoa
+        WHERE c.status_atual NOT IN ('cancelado', 'devolvido')
+        GROUP BY p.id
+    ) p
     GROUP BY mes_inicio
 )
 SELECT m.mes,

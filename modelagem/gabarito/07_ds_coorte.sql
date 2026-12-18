@@ -14,18 +14,19 @@ meses AS (
       AND (m + interval '1 month' - interval '1 day')::date <= fim
 ),
 validos AS (
-    -- compras que valem (sem cancelados e devolvidos), so nos meses completos
+    -- compras que valem (sem cancelados e devolvidos), de TODOS os meses,
+    -- inclusive marco (parcial): a primeira compra tem que olhar o periodo inteiro
     SELECT p.id AS id_pessoa, date_trunc('month', c.dt_criado)::date AS mes
     FROM public.fato_ciclo_pedido c
     JOIN public.dim_pessoas p ON p.sk_pessoa = c.sk_pessoa
     WHERE c.status_atual NOT IN ('cancelado', 'devolvido')
-      AND date_trunc('month', c.dt_criado)::date IN (SELECT mes FROM meses)
 ),
 coorte AS (
-    -- a COORTE de cada cliente: o mes da sua PRIMEIRA compra valida
-    SELECT id_pessoa, min(mes) AS coorte_mes
-    FROM validos
-    GROUP BY id_pessoa
+    -- a COORTE de cada cliente: o mes da sua PRIMEIRA compra valida, calculada
+    -- sobre todos os meses; depois ficamos so com as coortes dos meses completos
+    SELECT id_pessoa, coorte_mes
+    FROM (SELECT id_pessoa, min(mes) AS coorte_mes FROM validos GROUP BY id_pessoa) t
+    WHERE coorte_mes IN (SELECT mes FROM meses)
 ),
 tamanho AS (
     SELECT coorte_mes, count(*) AS qtd_clientes
