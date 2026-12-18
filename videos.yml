@@ -111,7 +111,6 @@ aprofundar:
 artigos_etapas:
   01_conhecer_o_dw:
     - 359a7df80d80
-    - 9fc79c5e6d60
 artigos_aprofundar:
   A História do Bit:
     - 30b7c5f8585e
@@ -121,3 +120,7 @@ artigos_aprofundar:
     - 302c6ac9903f
   Nomes parecidos, com Python:
     - 70f8dc2975c6
+
+# Desafio Bilingue: artigos em ingles (so ids), no fim de "Para aprofundar".
+desafio_bilingue:
+  - 9fc79c5e6d60
