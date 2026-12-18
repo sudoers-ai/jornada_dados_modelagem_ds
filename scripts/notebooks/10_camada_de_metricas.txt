@@ -1,0 +1,78 @@
+=== md
+# Etapa 10 — A camada de métricas
+
+> **Trilha:** … · 8 · 9 · **10** · 11 — roteiro completo em `trilha/10_camada_de_metricas/README.md`
+
+Quando três pessoas calculam "receita do mês" de três jeitos, aparecem três números — e a
+reunião vira uma discussão sobre SQL, não sobre o negócio. A **camada de métricas** resolve
+isso: cada métrica tem **uma definição**, num lugar só, e todo mundo lê a mesma tabela.
+
+| | |
+|---|---|
+| **Tabela** | `analytics.ds_metricas_mes` |
+| **Grão** | 1 linha por **mês completo** |
+=== code
+from liga import sql, executar, conferir, avaliar, progresso
+=== md
+## 10.1 As decisões por trás de cada número
+
+Uma métrica não é só um `sum`. "Receita" esconde decisões:
+
+* pedido **cancelado ou devolvido** conta? (aqui: **não**)
+* o mês **incompleto** (março, setembro) entra? (aqui: **não** — só meses completos)
+* "cliente ativo" é quem **comprou** no mês, não quem só está cadastrado.
+
+Essas decisões, escritas uma vez no SQL da tabela, viram **a** definição. Veja a receita e
+o nº de pedidos, já com os cancelados de fora:
+=== code
+sql("""
+SELECT date_trunc('month', c.dt_criado)::date AS mes,
+       count(*) FILTER (WHERE c.status_atual IN ('cancelado','devolvido')) AS descartados,
+       count(*) FILTER (WHERE c.status_atual NOT IN ('cancelado','devolvido')) AS validos
+FROM fato_ciclo_pedido c
+WHERE c.dt_criado >= DATE '2026-04-01' AND c.dt_criado < DATE '2026-09-01'
+GROUP BY 1 ORDER BY 1
+""")
+=== md
+## 10.2 Métricas derivadas e acumuladas
+
+Algumas métricas nascem de outras: **ticket médio** = receita ÷ pedidos. Outras olham a
+série inteira: **receita acumulada** é a receita somada mês a mês, com uma janela
+`sum(...) OVER (ORDER BY mes)`. Todas ficam na mesma linha do mês.
+
+## 10.3 Construindo a tabela
+=== code
+@gabarito 08_ds_metricas_mes.sql
+=== code
+conferir("ds_metricas_mes")
+=== md
+## 10.4 A camada em uso
+
+A graça da camada de métricas é a pergunta de negócio virar uma linha de SQL legível,
+sem reabrir a discussão de como cada número é calculado:
+=== code
+sql("""
+SELECT mes, receita, qtd_pedidos, ticket_medio, qtd_novos_clientes, receita_acumulada
+FROM analytics.ds_metricas_mes
+ORDER BY mes
+""")
+=== md
+Crescimento da receita mês a mês — um `LAG` sobre a tabela de métricas, não sobre os
+pedidos crus:
+=== code
+sql("""
+SELECT mes, receita,
+       round(100.0 * (receita - lag(receita) OVER (ORDER BY mes))
+                   / lag(receita) OVER (ORDER BY mes), 1) AS crescimento_pct
+FROM analytics.ds_metricas_mes
+ORDER BY mes
+""")
+=== md
+Quem lê esta tabela não precisa saber que cancelados foram excluídos ou que março ficou de
+fora: a decisão já está embutida. É esse o ponto da camada de métricas.
+=== code
+progresso()
+=== md
+✅ **Etapa 10 concluída.**
+
+➡️ Continue em **`11_conferencia_ia.ipynb`**.

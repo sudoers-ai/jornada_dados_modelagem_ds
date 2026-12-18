@@ -1,6 +1,6 @@
 # 2️⃣ O notebook herdado
 
-> ⬅️ Anterior: [1. Conhecer o Data Warehouse](../01_conhecer_o_dw/README.md) · [README principal](../../README.md) · Etapa 2 de 8
+> ⬅️ Anterior: [1. Conhecer o Data Warehouse](../01_conhecer_o_dw/README.md) · [README principal](../../README.md) · Etapa 2 de 12
 
 | | |
 |---|---|

@@ -105,14 +105,15 @@ Uma transportadora atrasa muito mais que as outras — e é justamente a mais ba
 quilo (confira o `custo_por_kg` na `dim_transportadora`). Agora o dado está pronto para
 um modelo prever o atraso **antes** de o caminhão sair.
 
-## Fim da trilha
+## Fecha o bloco do tempo
 === code
 progresso()
 === md
-🏁 **Você terminou a trilha guiada.**
+🏁 **Você terminou o bloco de tabelas para ciência de dados** (etapas 3 a 7).
 
-Em sete etapas, cinco tabelas, e uma ideia só, vista de cinco ângulos: **uma tabela para
-ciência de dados é uma promessa sobre o tempo.** Cada linha diz o que se sabia naquele
-momento — nem mais, nem menos.
+Cinco tabelas, uma ideia só, vista de cinco ângulos: **uma tabela para ciência de dados é
+uma promessa sobre o tempo.** Cada linha diz o que se sabia naquele momento — nem mais,
+nem menos.
 
-➡️ Siga para os **desafios**, em `desafios/desafios.md`.
+➡️ Agora vêm quatro etapas sobre **consultas e métricas**. Continue em
+`08_json_e_arrays.ipynb`.

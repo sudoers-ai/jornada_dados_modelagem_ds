@@ -36,7 +36,8 @@ ajuda:  ## mostra esta ajuda
 	  | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[1m%-16s\033[0m %s\n", $$1, $$2}'
 	@echo ""
 	@echo "  Etapas do make conferir e=N: 0 ambiente, 1 conhecer o DW, 2 notebook herdado,"
-	@echo "  3 feature table, 4 tabela de treino, 5 painel, 6 serie temporal, 7 rotulo por regra"
+	@echo "  3 feature table, 4 tabela de treino, 5 painel, 6 serie temporal, 7 rotulo por regra,"
+	@echo "  8 JSON e arrays, 9 coorte e funil, 10 camada de metricas, 11 conferencia por IA"
 	@echo "  Chamados do dia a dia (depois da trilha): make cenarios"
 	@echo ""
 

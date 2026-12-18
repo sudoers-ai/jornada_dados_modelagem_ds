@@ -4,14 +4,20 @@ from liga import contrato
 from liga.banco import C, F, N, V, A, valor
 from liga.conferir import conferiu
 
+# categoria: "conta" (vale para a trilha completa), "extra" (opcional, aprofunda)
+# ou "base" (leitura e investigação, feitas por todos antes de construir)
 ETAPAS = [
-    (1, "Conhecer o DW", None),
-    (2, "O notebook herdado", "legado"),
-    (3, "Feature table do cliente", "fs_cliente"),
-    (4, "Tabela de treino do antifraude", "ds_pedido_fraude"),
-    (5, "Painel cliente × mês", "ds_cliente_mes"),
-    (6, "Série temporal do peso", "ds_peso_dia"),
-    (7, "Rótulo por regra: entregas", "ds_entrega"),
+    (1, "Conhecer o DW", None, "base"),
+    (2, "O notebook herdado", "legado", "base"),
+    (3, "Feature table do cliente", "fs_cliente", "conta"),
+    (4, "Tabela de treino do antifraude", "ds_pedido_fraude", "conta"),
+    (5, "Painel cliente × mês", "ds_cliente_mes", "extra"),
+    (6, "Série temporal do peso", "ds_peso_dia", "extra"),
+    (7, "Rótulo por regra: entregas", "ds_entrega", "extra"),
+    (8, "JSON e arrays: a cesta", "fs_pedido_cesta", "conta"),
+    (9, "Coorte e funil", "ds_coorte", "conta"),
+    (10, "Camada de métricas", "ds_metricas_mes", "conta"),
+    (11, "Conferência de consulta por IA", "ds_receita_uf", "conta"),
 ]
 
 
@@ -20,7 +26,7 @@ def progresso():
     print()
     print("%sO seu placar%s" % (N, F))
     print()
-    for n, nome, alvo in ETAPAS:
+    for n, nome, alvo, cat in ETAPAS:
         if alvo is None:
             estado, ok = "%s(leitura)%s" % (C, F), None
         elif alvo == "legado":
@@ -35,10 +41,11 @@ def progresso():
                 estado = "%s⚠️  analytics.%s com pendências: make conferir t=%s%s" % (A, alvo, alvo, F)
             else:
                 estado = "%s⏳ a fazer%s" % (C, F)
-        if ok:
+        if ok and cat == "conta":
             feitas += 1
-        print("  Etapa %d  %-34s %s" % (n, nome, estado))
-    total = len([e for e in ETAPAS if e[2]])
+        rotulo = nome + (" (extra)" if cat == "extra" else "")
+        print("  Etapa %d  %-34s %s" % (n, rotulo, estado))
+    total = len([e for e in ETAPAS if e[3] == "conta"])
     barra = "█" * feitas + "░" * (total - feitas)
     print()
     print("  %s  %d de %d etapas com prova concluídas" % (barra, feitas, total))

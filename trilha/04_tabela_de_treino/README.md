@@ -1,6 +1,6 @@
 # 4️⃣ A tabela de treino do antifraude
 
-> ⬅️ Anterior: [3. A feature table do cliente](../03_feature_table/README.md) · [README principal](../../README.md) · Etapa 4 de 8
+> ⬅️ Anterior: [3. A feature table do cliente](../03_feature_table/README.md) · [README principal](../../README.md) · Etapa 4 de 12
 
 | | |
 |---|---|

@@ -1,6 +1,6 @@
 # 1️⃣ Conhecer o Data Warehouse
 
-> ⬅️ [README principal](../../README.md) · Etapa 1 de 8
+> ⬅️ [README principal](../../README.md) · Etapa 1 de 12
 
 | | |
 |---|---|

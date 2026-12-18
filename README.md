@@ -35,7 +35,7 @@ que fazem um modelo funcionar no notebook e falhar em produção.
 | **Grade completa** | "E os dias, meses e clientes **sem** evento?" |
 | **Censura** | "Quem ainda não teve tempo de acontecer pode ser julgado?" |
 
-Ao final você terá construído **cinco tabelas** da camada analítica, cada uma conferida
+Ao final você terá construído **nove tabelas** da camada analítica, cada uma conferida
 linha a linha contra o modelo de referência, e visto com os próprios olhos a diferença
 entre um número de notebook e um número de produção.
 
@@ -55,7 +55,7 @@ entre um número de notebook e um número de produção.
 
 1. **Cada etapa é um notebook guiado.** Ele explica o motivo, mostra o erro comum
    acontecendo e depois constrói a tabela certa. Você roda célula por célula.
-2. **O modelo já está desenhado.** O contrato das cinco tabelas está em
+2. **O modelo já está desenhado.** O contrato das nove tabelas está em
    [`modelagem/dbml/analytics.dbml`](./modelagem/dbml/analytics.dbml): o grão, as
    colunas e a regra de cada uma.
 3. **Toda etapa termina com uma prova.** A conferência compara a sua tabela com a
@@ -200,11 +200,15 @@ make status
   5 painel            ⬜ analytics.ds_cliente_mes
   6 série temporal    ⬜ analytics.ds_peso_dia
   7 rótulo por regra  ⬜ analytics.ds_entrega
+  8 JSON e arrays     ⬜ analytics.fs_pedido_cesta
+  9 coorte e funil    ⬜ analytics.ds_coorte
+  10 camada de métricas  ⬜ analytics.ds_metricas_mes
+  11 conferência IA   ⬜ analytics.ds_receita_uf
 
   ➡️  Continue na etapa 1 - Conhecer o DW
      roteiro:  trilha/01_conhecer_o_dw/README.md
      notebook: 01_conhecer_o_dw.ipynb   (no JupyterLab: http://localhost:8899)
-  O detalhe de uma etapa, item por item: make conferir e=1   (de 0 a 7)
+  O detalhe de uma etapa, item por item: make conferir e=1   (de 0 a 11)
 ```
 
 Leia assim:
@@ -236,7 +240,7 @@ Conferindo a etapa 0 - Ambiente (README.md)
   ✅ Data Warehouse carregado: as 11 tabelas do modelo (7 dimensões e 4 fatos), 5.000 pedidos, de 2026-03-05 a 2026-09-01
   ✅ os schemas do seu trabalho existem: analytics (as suas tabelas) e legado (o notebook herdado)
   ✅ JupyterLab responde: http://localhost:8899
-  ✅ os 7 notebooks da trilha estão na pasta notebooks/
+  ✅ os 11 notebooks da trilha estão na pasta notebooks/
 
 ✅ Etapa 0 conferida. Roteiro seguinte: trilha/01_conhecer_o_dw/README.md
 ```
@@ -251,19 +255,28 @@ texto dele diz o que fazer.
 Cada etapa tem um **roteiro** (README da pasta `trilha/`) e um **notebook** (pasta
 `notebooks/`). Leia o roteiro, depois abra o notebook. Siga na ordem.
 
-| # | Etapa | Notebook | Você constrói | A prova |
-|---|---|---|---|---|
-| 1 | [Conhecer o DW](./trilha/01_conhecer_o_dw/README.md) | `01_conhecer_o_dw` | — | entender o grão de cada fato |
-| 2 | [O notebook herdado](./trilha/02_notebook_herdado/README.md) | `02_notebook_herdado` | — | `make avaliar t=legado` |
-| 3 | [Feature table do cliente](./trilha/03_feature_table/README.md) | `03_feature_table` | `fs_cliente` | `make conferir t=fs_cliente` |
-| 4 | [Tabela de treino](./trilha/04_tabela_de_treino/README.md) | `04_tabela_de_treino` | `ds_pedido_fraude` | `make conferir` e `make avaliar t=fraude` |
-| 5 | [Painel cliente × mês](./trilha/05_painel/README.md) | `05_painel` | `ds_cliente_mes` | `make conferir t=ds_cliente_mes` |
-| 6 | [Série temporal](./trilha/06_serie_temporal/README.md) | `06_serie_temporal` | `ds_peso_dia` | `make conferir t=ds_peso_dia` |
-| 7 | [Rótulo por regra](./trilha/07_rotulo_por_regra/README.md) | `07_rotulo_por_regra` | `ds_entrega` | `make conferir t=ds_entrega` |
-| 8 | [Desafios](./desafios/desafios.md) | — | o que você quiser | os seus entregáveis |
+| # | Etapa | Na disciplina | Notebook | Você constrói | A prova |
+|---|---|---|---|---|---|
+| 1 | [Conhecer o DW](./trilha/01_conhecer_o_dw/README.md) | base | `01_conhecer_o_dw` | — | entender o grão de cada fato |
+| 2 | [O notebook herdado](./trilha/02_notebook_herdado/README.md) | base | `02_notebook_herdado` | — | `make avaliar t=legado` |
+| 3 | [Feature table do cliente](./trilha/03_feature_table/README.md) | **conta** | `03_feature_table` | `fs_cliente` | `make conferir t=fs_cliente` |
+| 4 | [Tabela de treino](./trilha/04_tabela_de_treino/README.md) | **conta** | `04_tabela_de_treino` | `ds_pedido_fraude` | `make conferir` e `make avaliar t=fraude` |
+| 5 | [Painel cliente × mês](./trilha/05_painel/README.md) | extra | `05_painel` | `ds_cliente_mes` | `make conferir t=ds_cliente_mes` |
+| 6 | [Série temporal](./trilha/06_serie_temporal/README.md) | extra | `06_serie_temporal` | `ds_peso_dia` | `make conferir t=ds_peso_dia` |
+| 7 | [Rótulo por regra](./trilha/07_rotulo_por_regra/README.md) | extra | `07_rotulo_por_regra` | `ds_entrega` | `make conferir t=ds_entrega` |
+| 8 | [JSON e arrays](./trilha/08_json_e_arrays/README.md) | **conta** | `08_json_e_arrays` | `fs_pedido_cesta` | `make conferir t=fs_pedido_cesta` |
+| 9 | [Coorte e funil](./trilha/09_coorte_e_funil/README.md) | **conta** | `09_coorte_e_funil` | `ds_coorte` | `make conferir t=ds_coorte` |
+| 10 | [Camada de métricas](./trilha/10_camada_de_metricas/README.md) | **conta** | `10_camada_de_metricas` | `ds_metricas_mes` | `make conferir t=ds_metricas_mes` |
+| 11 | [Conferência de consulta por IA](./trilha/11_conferencia_ia/README.md) | **conta** | `11_conferencia_ia` | `ds_receita_uf` | `make conferir t=ds_receita_uf` |
+| 12 | [Desafios](./desafios/desafios.md) | — | — | o que você quiser | os seus entregáveis |
 
-Tempo estimado: de 4 a 6 horas. O ambiente guarda o seu progresso entre uma aula e
+Tempo estimado: de 6 a 9 horas. O ambiente guarda o seu progresso entre uma aula e
 outra.
+
+> **Na disciplina:** as etapas marcadas **conta** (a 3, a 4 e da 8 à 11) são as que
+> valem para a disciplina. As marcadas **extra** (5, 6 e 7) continuam na trilha, mas são
+> **opcionais**: aprofundam o assunto e você pode fazê-las depois. As de **base** (1 e 2)
+> são leitura e investigação, feitas por todos antes de construir.
 
 Toda etapa termina com o mesmo comando, `make conferir e=N` (o `N` é o número da etapa
 na tabela acima), e `make status` mostra a qualquer momento onde você está. Os dois
@@ -298,11 +311,15 @@ make conferir e=4    # fiz certo?      uma etapa (aqui, a 4), item por item
   5 painel            ⬜ analytics.ds_cliente_mes
   6 série temporal    ⬜ analytics.ds_peso_dia
   7 rótulo por regra  ⬜ analytics.ds_entrega
+  8 JSON e arrays     ⬜ analytics.fs_pedido_cesta
+  9 coorte e funil    ⬜ analytics.ds_coorte
+  10 camada de métricas  ⬜ analytics.ds_metricas_mes
+  11 conferência IA   ⬜ analytics.ds_receita_uf
 
   ➡️  Continue na etapa 4 - Tabela de treino do antifraude
      roteiro:  trilha/04_tabela_de_treino/README.md
      notebook: 04_tabela_de_treino.ipynb   (no JupyterLab: http://localhost:8899)
-  O detalhe de uma etapa, item por item: make conferir e=4   (de 0 a 7)
+  O detalhe de uma etapa, item por item: make conferir e=4   (de 0 a 11)
 ```
 
 ✅ é o que já está feito, ⬜ o que falta, e as linhas depois do ➡️ dizem qual roteiro ler
@@ -346,7 +363,7 @@ O que cada conferência olha:
 
 | Comando | Roteiro | O que é conferido |
 |---|---|---|
-| `make conferir e=0` | este README | os 2 serviços prontos, o DW carregado, o JupyterLab respondendo, os 7 notebooks na pasta |
+| `make conferir e=0` | este README | os 2 serviços prontos, o DW carregado, o JupyterLab respondendo, os 11 notebooks na pasta |
 | `make conferir e=1` | [Conhecer o DW](./trilha/01_conhecer_o_dw/README.md) | o DW inteiro e o notebook 01 rodado e salvo (a etapa é de leitura) |
 | `make conferir e=2` | [O notebook herdado](./trilha/02_notebook_herdado/README.md) | o dataset do notebook herdado salvo em `legado.dataset_fraude` |
 | `make conferir e=3` | [Feature table do cliente](./trilha/03_feature_table/README.md) | `analytics.fs_cliente` igual à referência |
@@ -354,8 +371,12 @@ O que cada conferência olha:
 | `make conferir e=5` | [Painel cliente × mês](./trilha/05_painel/README.md) | `analytics.ds_cliente_mes` igual à referência |
 | `make conferir e=6` | [Série temporal](./trilha/06_serie_temporal/README.md) | `analytics.ds_peso_dia` igual à referência |
 | `make conferir e=7` | [Rótulo por regra](./trilha/07_rotulo_por_regra/README.md) | `analytics.ds_entrega` igual à referência |
+| `make conferir e=8` | [JSON e arrays](./trilha/08_json_e_arrays/README.md) | `analytics.fs_pedido_cesta` igual à referência |
+| `make conferir e=9` | [Coorte e funil](./trilha/09_coorte_e_funil/README.md) | `analytics.ds_coorte` igual à referência |
+| `make conferir e=10` | [Camada de métricas](./trilha/10_camada_de_metricas/README.md) | `analytics.ds_metricas_mes` igual à referência |
+| `make conferir e=11` | [Conferência por IA](./trilha/11_conferencia_ia/README.md) | `analytics.ds_receita_uf` igual à referência |
 
-Nas etapas 3 a 7, "igual à referência" são as cinco linhas que você já conhece do
+Nas etapas 3 a 11, "igual à referência" são as cinco linhas que você já conhece do
 `make conferir t=<tabela>` (ou do `conferir("<tabela>")` no notebook): a tabela existe,
 as colunas e os tipos, o grão, o número de linhas e o conteúdo, linha a linha. Os dois
 jeitos de conferir continuam valendo: `t=` olha **uma tabela**, `e=` olha **uma etapa**.

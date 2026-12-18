@@ -121,3 +121,64 @@ Table ds_entrega {
     (id_transporte, id_pedido) [pk]
   }
 }
+
+// --------------------------------------------------------------------------
+// Etapa 8 - JSON E ARRAYS: a cesta de cada pedido
+// GRAO: 1 linha por pedido.
+// fato_pedidos tem 1 linha por ITEM; aqui o pedido inteiro vira uma linha so,
+// com a lista de produtos (ARRAY) e a cesta detalhada (JSON).
+// --------------------------------------------------------------------------
+Table fs_pedido_cesta {
+  id_pedido integer [pk]
+  qtd_linhas integer [note: 'quantas linhas de item o pedido tem']
+  qtd_itens integer [note: 'soma das quantidades']
+  valor_total numeric [note: 'soma do valor dos itens']
+  produtos_ids integer[] [note: 'ARRAY: os id_produto do pedido, em ordem']
+  categorias text[] [note: 'ARRAY: as categorias distintas, em ordem']
+  itens jsonb [note: 'JSON: um objeto por item (id_produto, descricao, qtde, valor_total)']
+}
+
+// --------------------------------------------------------------------------
+// Etapa 9 - COORTE E FUNIL: a retencao mes a mes
+// GRAO: 1 linha por coorte por mes de atividade (mes_offset).
+// A coorte de um cliente e o mes da sua PRIMEIRA compra valida. So meses
+// completos, como na etapa 5.
+// --------------------------------------------------------------------------
+Table ds_coorte {
+  coorte_mes date [not null, note: 'mes da primeira compra valida do cliente']
+  mes_offset integer [not null, note: 'meses desde a coorte: 0, 1, 2...']
+  qtd_clientes integer [note: 'tamanho da coorte (repete em todas as linhas dela)']
+  qtd_ativos integer [note: 'clientes da coorte que compraram neste mes']
+  taxa_retencao numeric [note: 'qtd_ativos / qtd_clientes; 1.000 no offset 0']
+
+  indexes {
+    (coorte_mes, mes_offset) [pk]
+  }
+}
+
+// --------------------------------------------------------------------------
+// Etapa 10 - CAMADA DE METRICAS: um lugar so para os numeros do negocio
+// GRAO: 1 linha por mes completo.
+// Cada metrica tem UMA definicao, aqui, e todo mundo usa a mesma.
+// --------------------------------------------------------------------------
+Table ds_metricas_mes {
+  mes date [pk, note: 'primeiro dia do mes; so meses completos']
+  receita numeric [note: 'soma do valor dos pedidos validos no mes']
+  qtd_pedidos integer [note: 'pedidos validos (sem cancelados e devolvidos)']
+  qtd_clientes_ativos integer [note: 'clientes distintos que compraram no mes']
+  ticket_medio numeric [note: 'receita / qtd_pedidos']
+  qtd_novos_clientes integer [note: 'clientes cuja 1a compra valida caiu neste mes']
+  receita_acumulada numeric [note: 'receita somada mes a mes (janela acumulada)']
+}
+
+// --------------------------------------------------------------------------
+// Etapa 11 - CONFERENCIA DE UMA CONSULTA FEITA POR IA
+// GRAO: 1 linha por UF de onde a compra foi feita.
+// A IA sugeriu uma consulta com um defeito de GRAO; voce a conserta.
+// --------------------------------------------------------------------------
+Table ds_receita_uf {
+  uf char(2) [pk, note: 'UF de onde a compra foi feita']
+  qtd_pedidos integer [note: 'pedidos distintos da UF (nao as linhas de item!)']
+  receita numeric [note: 'soma do valor dos itens']
+  ticket_medio numeric [note: 'receita / qtd_pedidos']
+}

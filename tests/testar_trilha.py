@@ -54,7 +54,7 @@ def main():
         prefixo = sys.argv[sys.argv.index("--notebook") + 1:][:1]
         achados = sorted(glob.glob(os.path.join(RAIZ, "notebooks", "%s*.ipynb" % (prefixo[0] if prefixo else "?"))))
         if len(achados) != 1:
-            print("uso: make testar-trilha args=\"--notebook 03\"   (o número do notebook, de 01 a 07)")
+            print("uso: make testar-trilha args=\"--notebook 03\"   (o número do notebook, de 01 a 11)")
             return 2
         return 0 if rodar(achados[0], salvar) else 1
 
@@ -66,6 +66,10 @@ def main():
         if not rodar(caminho, salvar):
             return 1
     print()
+    # a etapa 11 entrega a consulta da IA com o defeito de proposito e o aluno a
+    # corrige na mao; aqui aplicamos o gabarito de ds_receita_uf antes de conferir
+    from liga import gabarito
+    gabarito.aplicar("ds_receita_uf")
     ok = conferiu("todas")
     print(("%s✅ Trilha executada e todas as tabelas conferidas.%s" if ok
            else "%s❌ Alguma tabela não conferiu.%s") % (V if ok else R, F))

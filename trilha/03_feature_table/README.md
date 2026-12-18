@@ -1,6 +1,6 @@
 # 3️⃣ A feature table do cliente
 
-> ⬅️ Anterior: [2. O notebook herdado](../02_notebook_herdado/README.md) · [README principal](../../README.md) · Etapa 3 de 8
+> ⬅️ Anterior: [2. O notebook herdado](../02_notebook_herdado/README.md) · [README principal](../../README.md) · Etapa 3 de 12
 
 | | |
 |---|---|

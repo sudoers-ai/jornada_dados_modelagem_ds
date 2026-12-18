@@ -8,7 +8,7 @@ Você vai consultá-la durante a trilha inteira.
 | Pasta / arquivo | O que é | Quando usar |
 |---|---|---|
 | [`dbml/dw_recebido.dbml`](./dbml/dw_recebido.dbml) | o Data Warehouse que você **recebe**: 7 dimensões e 4 fatos, com a explicação de cada coluna | etapa 1, e sempre que tiver dúvida sobre uma coluna do DW |
-| [`dbml/analytics.dbml`](./dbml/analytics.dbml) | o **contrato** das cinco tabelas que você constrói: grão, colunas e a regra de cada uma | etapas 3 a 7. É este arquivo que o `make conferir` lê |
+| [`dbml/analytics.dbml`](./dbml/analytics.dbml) | o **contrato** das nove tabelas que você constrói: grão, colunas e a regra de cada uma | etapas 3 a 11. É este arquivo que o `make conferir` lê |
 | [`img/`](./img/) | os dois modelos desenhados como diagrama | para olhar sem abrir o `.dbml` |
 | [`gabarito/`](./gabarito/) | o SQL de referência de cada tabela | só quando travar (`make gabarito t=<tabela>`) |
 
@@ -47,7 +47,9 @@ existir; a chave (`pk`) não pode se repetir; e o conteúdo é comparado com uma
 ## Sobre o gabarito
 
 O notebook de cada etapa já traz o SQL da tabela, comentado, para você ler e
-rodar. O gabarito é o mesmo SQL, guardado aqui para duas situações:
+rodar. (A exceção é a etapa 11: lá o notebook traz uma consulta **com um defeito**, feita
+por IA, e você grava a versão corrigida — que é o gabarito.) O gabarito é o mesmo SQL,
+guardado aqui para duas situações:
 
 * você editou a célula, quebrou a tabela e não sabe voltar: `make gabarito t=<tabela>`;
 * você quer pular uma etapa e precisa da tabela dela (a etapa 4 depende da 3).

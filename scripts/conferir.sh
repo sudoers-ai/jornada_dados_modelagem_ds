@@ -14,6 +14,10 @@
 #   scripts/conferir.sh 5   painel cliente x mes   (trilha/05_painel)
 #   scripts/conferir.sh 6   serie temporal         (trilha/06_serie_temporal)
 #   scripts/conferir.sh 7   rotulo por regra       (trilha/07_rotulo_por_regra)
+#   scripts/conferir.sh 8   JSON e arrays          (trilha/08_json_e_arrays)
+#   scripts/conferir.sh 9   coorte e funil         (trilha/09_coorte_e_funil)
+#   scripts/conferir.sh 10  camada de metricas     (trilha/10_camada_de_metricas)
+#   scripts/conferir.sh 11  conferencia por IA     (trilha/11_conferencia_ia)
 #
 # As conferencias em si estao em liga/trilha.py. Para conferir UMA TABELA,
 # o comando continua sendo:  make conferir t=fs_cliente
@@ -23,11 +27,12 @@ cd "$(dirname "$0")/.." && . scripts/comum.sh
 
 e="${1:-}"
 case "$e" in
-  [0-7]) ;;
+  0|[1-9]|1[01]) ;;
   *)
-    echo "uso: make conferir e=N   (N é a etapa, de 0 a 7)"
+    echo "uso: make conferir e=N   (N é a etapa, de 0 a 11)"
     echo "     0 ambiente | 1 conhecer o DW | 2 notebook herdado | 3 feature table"
     echo "     4 tabela de treino | 5 painel | 6 série temporal | 7 rótulo por regra"
+    echo "     8 JSON e arrays | 9 coorte e funil | 10 camada de métricas | 11 conferência IA"
     echo "     Para conferir uma tabela só: make conferir t=fs_cliente"
     echo "     Para conferir um chamado:    make conferir c=j1"
     exit 1 ;;
