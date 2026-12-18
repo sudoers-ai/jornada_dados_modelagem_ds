@@ -56,11 +56,15 @@ make status
   5 painel            ⬜ analytics.ds_cliente_mes
   6 série temporal    ⬜ analytics.ds_peso_dia
   7 rótulo por regra  ⬜ analytics.ds_entrega
+  8 JSON e arrays     ⬜ analytics.fs_pedido_cesta
+  9 coorte e funil    ⬜ analytics.ds_coorte
+  10 camada de métricas  ⬜ analytics.ds_metricas_mes
+  11 conferência IA    ⬜ analytics.ds_receita_uf
 
   ➡️  Continue na etapa 1 - Conhecer o DW
      roteiro:  trilha/01_conhecer_o_dw/README.md
      notebook: 01_conhecer_o_dw.ipynb   (no JupyterLab: http://localhost:8899)
-  O detalhe de uma etapa, item por item: make conferir e=1   (de 0 a 7)
+  O detalhe de uma etapa, item por item: make conferir e=1   (de 0 a 11)
 ```
 
 A primeira linha tem que dizer `2 de 2 prontos`, com as duas bolinhas verdes. Se não

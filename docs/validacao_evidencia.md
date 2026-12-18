@@ -28,7 +28,7 @@ olham o estado do ambiente e não mexem no seu trabalho:
 
 ```bash
 make status          # os serviços e o resumo de cada etapa (onde eu parei?)
-make conferir e=4    # uma etapa, item por item, de 0 a 7 (fiz certo?)
+make conferir e=4    # uma etapa, item por item, de 0 a 11 (fiz certo?)
 ```
 
 | Etapa | `make conferir` | O que ele olha | Evidência de sucesso |

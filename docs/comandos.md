@@ -33,7 +33,7 @@ raiz** do repositório.
 |---|---|---|
 | `make jupyter` | — | mostra o endereço do JupyterLab |
 | `make psql` | `docker exec -it modelagem_ds_postgres psql -U sudoers -d liga_sudoers_dw` | SQL direto no DW (saia com `\q`) |
-| `make sql f=arquivo.sql` | `docker compose exec jupyter psql -f arquivo.sql` | roda um arquivo `.sql` no DW |
+| `make sql f=arquivo.sql` | `docker compose exec -T jupyter psql -v ON_ERROR_STOP=1 -f arquivo.sql` | roda um arquivo `.sql` no DW |
 
 ## Chamados do dia a dia
 
@@ -51,7 +51,7 @@ Os quatro rodam `python -m liga.cenarios` dentro do container do Jupyter.
 
 | `make` | Equivalente no notebook | Para quê |
 |---|---|---|
-| `make conferir e=3` | — | fiz certo: confere a **etapa** 3 (de 0 a 7), item por item |
+| `make conferir e=3` | — | fiz certo: confere a **etapa** 3 (de 0 a 11), item por item |
 | `make progresso` | `progresso()` | o seu placar |
 | `make conferir` | — | confere todas as suas tabelas |
 | `make conferir t=fs_cliente` | `conferir("fs_cliente")` | confere uma tabela contra o contrato |
