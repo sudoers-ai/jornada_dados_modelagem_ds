@@ -65,16 +65,35 @@ parou, e `make conferir e=N` confere a etapa `N`, item por item.
 ### 7) Rótulo por regra — extra (opcional)
 
 * [ ] `make conferir t=ds_entrega` deu ✅ (4.599 linhas)
-* [ ] `make progresso` mostra **6 de 6**
 * [ ] `make conferir e=7`: **Etapa 7 conferida**
-* [ ] `make status` termina com **🏁 Trilha guiada concluída**
 
-### 8) Desafios
+### 8) JSON e arrays: a cesta — conta para a disciplina
+
+* [ ] `make conferir t=fs_pedido_cesta` deu ✅ (5.000 linhas)
+* [ ] `make conferir e=8`: **Etapa 8 conferida**
+
+### 9) Coorte e funil — conta para a disciplina
+
+* [ ] `make conferir t=ds_coorte` deu ✅ (15 linhas)
+* [ ] `make conferir e=9`: **Etapa 9 conferida**
+
+### 10) Camada de métricas — conta para a disciplina
+
+* [ ] `make conferir t=ds_metricas_mes` deu ✅ (5 linhas)
+* [ ] `make conferir e=10`: **Etapa 10 conferida**
+
+### 11) Conferência de consulta por IA — conta para a disciplina
+
+* [ ] `make conferir t=ds_receita_uf` deu ✅ (10 linhas)
+* [ ] `make conferir e=11`: **Etapa 11 conferida**
+* [ ] `make progresso` termina com **6 de 6 etapas com prova concluídas** e **🏁 Trilha completa**
+
+### 12) Desafios
 
 * [ ] Escolhi o meu nível em [desafios/desafios.md](../desafios/desafios.md)
 * [ ] Entregáveis prontos
 
-### 9) Chamados do dia a dia
+### 13) Chamados do dia a dia
 
 * [ ] `make cenarios` lista os chamados do Júnior, do Pleno e do Sênior
 * [ ] Abri o primeiro: `make cenario c=j1`

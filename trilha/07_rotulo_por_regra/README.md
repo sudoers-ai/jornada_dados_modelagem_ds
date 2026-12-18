@@ -61,7 +61,7 @@ make progresso
 ```
 
 ```text
-  ██████░░░░  6 de 10 etapas com prova concluídas
+  ██░░░░  2 de 6 etapas com prova concluídas
 ```
 
 ## ✔️ Confira a etapa 7
