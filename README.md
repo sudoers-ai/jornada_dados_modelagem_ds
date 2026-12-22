@@ -535,10 +535,6 @@ Aulas do [Curso do Data Science até o Machine Learning](https://www.youtube.com
 **Nomes parecidos, com Python**
 
 - [Similaridade entre String](https://medium.com/@aquino.vale/similaridade-entre-string-70f8dc2975c6) — artigo
-
-🇬🇧 Desafio Bilíngue: leia este artigo em inglês e converse sobre ele com o Cogno, em inglês, para ganhar a insígnia Bilíngue.
-
-- [Why a Data Mart?](https://medium.com/@aquino.vale/why-a-data-mart-9fc79c5e6d60)
 <!-- videos:fim aprofundar -->
 
 Deixe seu like e comentário nos vídeos do YouTube, isso ajuda e incentiva nosso trabalho.
