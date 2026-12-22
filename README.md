@@ -120,7 +120,7 @@ cd jornada_dados_modelagem_ds
 
 É a mesma pasta do botão **Instalar**, então a Jornada reconhece a cópia. Se ela já estiver aberta, recarregue a página.
 
-Já baixou em outra pasta e ainda não clicou em **Instalar**? Mova a pasta do curso para `~/jornada` e recarregue a página. Se já clicou, peça ajuda na Recepção da Liga antes de mover.
+Já baixou em outra pasta e ainda não clicou em **Instalar**? No terminal, crie a pasta com `mkdir -p ~/jornada`, mova o curso com `mv ~/jornada_dados_modelagem_ds ~/jornada/` (se você baixou em outro lugar, troque `~/jornada_dados_modelagem_ds` por ele) e recarregue a página. Se já clicou, peça ajuda na Recepção da Liga antes de mover.
 
 (No Windows você já fez isso no [guia de preparação](./docs/windows.md).)
 
