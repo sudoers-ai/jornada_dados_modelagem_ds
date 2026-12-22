@@ -108,16 +108,19 @@ GNU Make 4.3
 
 ## Passo 4 — Baixar o repositório no lugar certo
 
-No terminal do Ubuntu:
+No terminal do Ubuntu, uma linha de cada vez:
 
 ```bash
-cd ~
+mkdir -p ~/jornada
+cd ~/jornada
 git clone https://github.com/sudoers-ai/jornada_dados_modelagem_ds.git
 cd jornada_dados_modelagem_ds
 ```
 
+É a mesma pasta do botão **Instalar**, então a Jornada reconhece a cópia. Se ela já estiver aberta, recarregue a página.
+
 > ⚠️ **Clone dentro do Linux (`~`), e não numa pasta do Windows
-> (`/mnt/c/...`).** O `cd ~` da primeira linha existe para isso. O Docker
+> (`/mnt/c/...`).** O `cd ~/jornada` existe para isso. O Docker
 > fica muito mais lento quando lê arquivos que estão no disco do Windows, e
 > os finais de linha podem quebrar os scripts.
 
@@ -139,7 +142,7 @@ Python, Anaconda nem Jupyter no Windows.
 > na pasta `notebooks`, com os sete notebooks da trilha.
 
 **Onde ficam os notebooks que você salva.** Dentro do Linux, em
-`~/jornada_dados_modelagem_ds/notebooks`. O `Ctrl + S` do JupyterLab grava
+`~/jornada/jornada_dados_modelagem_ds/notebooks`. O `Ctrl + S` do JupyterLab grava
 direto lá, e o seu trabalho continua lá depois de `make derruba`.
 
 **Colar no terminal.** No terminal do Ubuntu, cole com `Ctrl+Shift+V` ou com
@@ -160,12 +163,12 @@ JupyterLab, abra outro Ubuntu pelo menu Iniciar, ou uma nova aba no Windows
 Terminal, e entre na pasta:
 
 ```bash
-cd ~/jornada_dados_modelagem_ds
+cd ~/jornada/jornada_dados_modelagem_ds
 ```
 
 **Ao fim da aula.** `make derruba` para os containers e mantém o seu
 progresso. Na próxima aula: abra o Docker Desktop, abra o Ubuntu,
-`cd ~/jornada_dados_modelagem_ds` e `make subir`.
+`cd ~/jornada/jornada_dados_modelagem_ds` e `make subir`.
 
 ---
 
@@ -178,13 +181,13 @@ progresso. Na próxima aula: abra o Docker Desktop, abra o Ubuntu,
 | `The command 'docker' could not be found in this WSL 2 distro` | A integração com o WSL está desligada | Passo 2, item 4 |
 | `wsl --install` não é reconhecido | Windows desatualizado | Rode o Windows Update e tente de novo |
 | Erro de virtualização ao instalar o WSL ou o Docker | A virtualização está desligada no BIOS/UEFI | Ligue *Intel VT-x* ou *AMD-V* (ou *SVM*) no BIOS do computador |
-| Tudo muito lento | O repositório está em `/mnt/c/...` | Rode `pwd`. Se o caminho começar com `/mnt/`, clone de novo dentro de `~` (passo 4) |
-| `$'\r': command not found` ou `bad interpreter` | Os arquivos foram baixados com final de linha do Windows | Clone de novo **pelo terminal do Ubuntu**, dentro de `~` |
+| Tudo muito lento | O repositório está em `/mnt/c/...` | Rode `pwd`. Se o caminho começar com `/mnt/`, clone de novo dentro de `~/jornada` (passo 4) |
+| `$'\r': command not found` ou `bad interpreter` | Os arquivos foram baixados com final de linha do Windows | Clone de novo **pelo terminal do Ubuntu**, dentro de `~/jornada` |
 | O computador fica sem memória | O WSL usa, por padrão, até metade da RAM | Feche o que não estiver usando. A trilha roda com 8 GB de RAM |
 | `http://localhost:8899` não abre no navegador | O JupyterLab ainda está subindo, ou o Docker foi fechado | `make status`. Espere aparecer `2 de 2 prontos` |
 | `ports are not available` ou `address already in use` no `make subir` | Outro programa do Windows usa a porta 8899 ou a 5450 | Abra o arquivo `.env` (`nano .env`), troque `PORTA_JUPYTER=8899` por `PORTA_JUPYTER=8999` (ou `PORTA_POSTGRES=5450` por `5550`), salve com `Ctrl+O`, `Enter`, `Ctrl+X` e rode `make subir` de novo. O endereço passa a ser http://localhost:8999 |
 | O JupyterLab abre mas pede *token* ou senha | Você abriu outro Jupyter, o seu do Windows | Confira o endereço: tem que ser a porta **8899** |
-| `Permission denied` ao salvar um notebook | O repositório foi clonado com `sudo` ou dentro de `/mnt/c` | Clone de novo, **sem** `sudo`, dentro de `~` (passo 4) |
+| `Permission denied` ao salvar um notebook | O repositório foi clonado com `sudo` ou dentro de `/mnt/c` | Clone de novo, **sem** `sudo`, dentro de `~/jornada` (passo 4) |
 
 Não resolveu? Rode `make diagnostico` no terminal do Ubuntu, copie a saída e
 mande ao instrutor. Veja também o [FAQ geral](./faq.md).
