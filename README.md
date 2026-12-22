@@ -497,6 +497,12 @@ Cortes rápidos sobre modelagem, métricas de classificação e o papel da ciên
 - [Matriz de Confusão: o que a Precisão e o Recall NÃO te contam](https://www.youtube.com/shorts/BJUpDDMw948)
 - [Sensibilidade: quantos doentes seu modelo encontra?](https://www.youtube.com/shorts/qAgx8YLSyNQ)
 - [Especificidade: os negativos que o modelo acerta](https://www.youtube.com/shorts/phW8kudmbnI)
+- [Acurácia: a métrica mais usada (e a mais perigosa)](https://www.youtube.com/shorts/NpTYKzUGZ4c)
+- [Quando NÃO usar a Acurácia](https://www.youtube.com/shorts/kRQX43zV_2Y)
+- [Matriz de Confusão: onde mora o Recall](https://www.youtube.com/shorts/XFm_OKrgxCA)
+- [Como avaliar seu modelo pela Matriz de Confusão](https://www.youtube.com/shorts/hq9AOHdr2qk)
+- [Os erros do modelo ficam fora da diagonal](https://www.youtube.com/shorts/5DfdQbnW1H4)
+- [Sensibilidade x Especificidade: qual importa mais?](https://www.youtube.com/shorts/uSo_NZBlDD8)
 - [LIME: modelos interpretáveis localmente](https://www.youtube.com/shorts/X1v16FyS6ZM)
 
 **Correlação**
