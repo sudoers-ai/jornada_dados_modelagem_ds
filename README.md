@@ -109,11 +109,16 @@ Além do Docker, falta só o `make`, que não vem com o Docker:
 
 ### 1. Baixe o repositório
 
+Digite uma linha de cada vez:
+
 ```bash
-cd ~
+mkdir -p ~/jornada
+cd ~/jornada
 git clone https://github.com/sudoers-ai/jornada_dados_modelagem_ds.git
 cd jornada_dados_modelagem_ds
 ```
+
+É a mesma pasta do botão **Instalar**, então a Jornada reconhece a cópia. Se ela já estiver aberta, recarregue a página.
 
 (No Windows você já fez isso no [guia de preparação](./docs/windows.md).)
 
