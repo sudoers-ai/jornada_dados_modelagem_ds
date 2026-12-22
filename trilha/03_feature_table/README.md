@@ -151,11 +151,12 @@ passou.)
 
 | O que apareceu | O que fazer |
 |---|---|
-| `❌ O banco recusou o comando` | Leia a mensagem: é um erro de SQL. Se você editou a célula, desfaça com `Ctrl + Z`. Se não sabe o que mudou, restaure com `make gabarito t=fs_cliente` |
+| `❌ O banco recusou o comando` | Leia a mensagem: é um erro de SQL. Se você editou a célula, desfaça com `Ctrl + Z` |
 | `❌ ... linhas diferentes da referência` | A conferência diz a coluna, um exemplo e uma dica. Compare o exemplo com a regra do contrato |
 | `linhas: 90.501 (esperado 90.500)` ou parecido | Erro de grão: algum `JOIN` multiplicou linhas. Confira o *as-of join* com a `dim_pessoas` (`<` em `dt_fim`, não `<=`) |
 | Quero recomeçar do zero | `make refazer t=fs_cliente` apaga a sua tabela |
-| Travei de vez | `make gabarito t=fs_cliente` aplica a resposta pronta |
+
+🧭 **Travou?** Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve. Leia o «Se deu errado» da etapa, rode `make conferir e=3` para ver o que falta e peça ajuda na **Recepção** da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.
 
 ## ✅ Antes de seguir
 

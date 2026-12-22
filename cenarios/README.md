@@ -31,8 +31,8 @@ estado do aluno, em `.cenarios.json` e na pasta `chamados/`, os dois fora do git
 
 ## As regras
 
-* **Nenhum atalho resolve.** O defeito fica numa peça nova (o schema `chamados`), que nem o
-  `make gabarito` nem o `make carregar` consertam.
+* **Nenhum atalho resolve.** O defeito fica numa peça nova (o schema `chamados`), que o
+  `make carregar` não conserta.
 * **Só vale com o chamado aberto:** sem o `make cenario`, o `make conferir c=` reprova.
 * **A última linha diz o que falta**, em português: é ela que a Jornada mostra.
 * **O repositório não sabe do placar.** O relógio, o preço das dicas e o placar são da Jornada.

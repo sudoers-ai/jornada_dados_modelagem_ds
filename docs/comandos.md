@@ -57,7 +57,6 @@ Os quatro rodam `python -m liga.cenarios` dentro do container do Jupyter.
 | `make conferir t=fs_cliente` | `conferir("fs_cliente")` | confere uma tabela contra o contrato |
 | `make avaliar t=legado` | `avaliar("legado")` | o notebook herdado: notebook × produção |
 | `make avaliar t=fraude` | `avaliar("fraude")` | a sua tabela de treino: notebook × produção |
-| `make gabarito t=fs_cliente` | — | aplica a resposta pronta de uma tabela |
 | `make refazer t=fs_cliente` | — | apaga uma tabela sua para refazer do zero |
 
 As tabelas, na ordem da trilha: `fs_cliente`, `ds_pedido_fraude`,
@@ -97,5 +96,5 @@ Fora do `make`, na sua máquina (os dois precisam do `python3`):
 
 | Comando | Para quê |
 |---|---|
-| `python3 tests/conferir_docs.py` | links, comandos `make` citados, gabaritos e notebooks dizem a mesma coisa (não precisa do Docker) |
+| `python3 tests/conferir_docs.py` | links, comandos `make` citados e notebooks dizem a mesma coisa (não precisa do Docker) |
 | `make limpar SIM=1 && python3 tests/seguir_trilha.py --comparar` | segue a trilha do zero, como está escrita: roda cada comando marcado no README e nos roteiros (incluídos os `make conferir e=N`) e compara com a saída mostrada |

@@ -22,7 +22,9 @@ comprova que deu certo) e **entregáveis** (o que você vai postar ou commitar).
 > um SQL seu pelo terminal: `make sql f=entregas/arquivo.sql`.
 >
 > **Antes de mexer nas tabelas da trilha**, guarde o estado que passa nas
-> provas. Se algo quebrar, `make gabarito t=<tabela>` devolve a versão certa.
+> provas.
+>
+> 🧭 **Travou?** Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve. Leia o «Se deu errado» da etapa, rode `make conferir t=<tabela>` para ver o que falta e peça ajuda na **Recepção** da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.
 
 ---
 
@@ -33,7 +35,7 @@ tabela.
 
 ### Tarefas
 
-1. Concluir as etapas 1 a 7 **sem usar nenhum gabarito**.
+1. Concluir as etapas 1 a 7.
 2. Rodar as provas e guardar a saída: `make avaliar t=legado`,
    `make conferir`, `make avaliar t=fraude` e `make progresso`.
 3. Escrever, em uma frase cada, o **grão** das cinco tabelas que você

@@ -36,9 +36,8 @@ o engenheiro poderia ter guardado para facilitar a vida do cientista de dados?
 ## Ideia 2 — As tabelas `analytics` como modelos dbt
 
 O `jornada_dados` tem um projeto dbt sobre a camada *gold*. As cinco tabelas
-desta disciplina são candidatas naturais a modelos dbt: cada gabarito em
-[`modelagem/gabarito/`](../modelagem/gabarito/) é um `SELECT` que vira um
-arquivo `.sql` de modelo, e o contrato `analytics.dbml` vira o `schema.yml`
+desta disciplina são candidatas naturais a modelos dbt: cada tabela é um
+`SELECT` que vira um arquivo `.sql` de modelo, e o contrato `analytics.dbml` vira o `schema.yml`
 com os testes `unique` (o grão) e `not_null`. É o desafio Sênior nº 4, levado
 a sério.
 

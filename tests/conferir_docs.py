@@ -15,6 +15,7 @@ O que e conferido:
   5. os notebooks estao em dia com as fontes em scripts/notebooks/;
   6. os notebooks estao SEM saida: o aluno os recebe limpos, e o
      `make status` usa as celulas rodadas do notebook 01 para marcar a etapa 1.
+  7. o atalho do gabarito (alvo, script e oferta) nao voltou ao publico.
 """
 import json
 import os
@@ -135,6 +136,18 @@ for nb in sorted(arquivos(".ipynb")):
     if rodadas:
         erros.append("%s: tem %d celula(s) com saida. O aluno recebe os notebooks limpos: "
                      "git checkout %s (ou rode scripts/gerar_notebooks.py)" % (nb, len(rodadas), nb))
+
+# 7. o atalho do gabarito e privado: nem o alvo, nem o script, nem a oferta voltam -----
+# (modelagem/gabarito/ fica: a conferencia monta a referencia a partir dele)
+for c in ("liga/gabarito.py", "scripts/gabarito.sh"):
+    if os.path.exists(os.path.join(RAIZ, c)):
+        erros.append("%s: arquivo de gabarito no publico" % c)
+for alvo in re.findall(r"^(gabarito[\w-]*):", ler("Makefile"), re.M):
+    erros.append("Makefile: o alvo `make %s` voltou ao publico" % alvo)
+for ext in (".md", ".py", ".sh", ".txt", ".ipynb"):
+    for c in arquivos(ext):
+        if not c.startswith(("tests" + os.sep, "carga" + os.sep)) and "make gabarito" in ler(c):
+            erros.append("%s: oferece `make gabarito`" % c)
 
 print("links: %d   comandos make: %d   gabaritos: %d   notebooks: %d" % (n_links, n_make, n_gab, n_nb))
 if erros:

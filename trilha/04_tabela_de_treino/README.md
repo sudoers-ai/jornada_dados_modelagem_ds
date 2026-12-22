@@ -130,12 +130,13 @@ passou.)
 
 | O que apareceu | O que fazer |
 |---|---|
-| `relation "analytics.fs_cliente" does not exist` | A etapa 3 não foi feita. Volte a ela, ou rode `make gabarito t=fs_cliente` |
+| `relation "analytics.fs_cliente" does not exist` | A etapa 3 não foi feita. Volte a ela |
 | `❌ is_fraude: ... linhas diferentes` | O rótulo dos últimos 7 dias tem que ser **nulo**, não `false` |
 | `❌ qtd_outras_contas_no_dispositivo` | Conte só as **outras** pessoas, e só as que usaram o aparelho **antes** desta compra |
 | `linhas: 15.000 (esperado 5.000)` ou parecido | Os itens não foram agregados antes da junção (grão de item) |
 | O `avaliar("fraude")` dá números diferentes dos acima | Rode `make conferir t=ds_pedido_fraude`. Se a conferência der ✅, os números batem |
-| Travei | `make gabarito t=ds_pedido_fraude` |
+
+🧭 **Travou?** Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve. Leia o «Se deu errado» da etapa, rode `make conferir e=4` para ver o que falta e peça ajuda na **Recepção** da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.
 
 ## ✅ Antes de seguir
 

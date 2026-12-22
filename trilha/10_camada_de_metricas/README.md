@@ -66,7 +66,8 @@ make conferir e=10
 | `❌ receita` | só pedidos válidos (sem cancelados e devolvidos) |
 | `❌ qtd_novos_clientes` | quem teve a **1ª** compra válida naquele mês |
 | `❌ receita_acumulada` | `sum(receita) OVER (ORDER BY mes)` |
-| Travei | `make gabarito t=ds_metricas_mes` |
+
+🧭 **Travou?** Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve. Leia o «Se deu errado» da etapa, rode `make conferir e=10` para ver o que falta e peça ajuda na **Recepção** da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.
 
 ## ✅ Antes de seguir
 
