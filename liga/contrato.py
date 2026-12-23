@@ -11,18 +11,18 @@ from liga.banco import RAIZ
 
 ARQUIVO = os.path.join(RAIZ, "modelagem", "dbml", "analytics.dbml")
 
-# ordem da trilha: tabela -> (etapa, pasta do roteiro, gabarito, dependencias)
+# ordem da trilha: tabela -> (etapa, pasta do roteiro, SQL de referencia, dependencias)
 TABELAS = {
-    "fs_cliente":       (3, "trilha/03_feature_table",  "modelagem/gabarito/01_fs_cliente.sql", []),
-    "ds_pedido_fraude": (4, "trilha/04_tabela_de_treino", "modelagem/gabarito/02_ds_pedido_fraude.sql",
+    "fs_cliente":       (3, "trilha/03_feature_table",  "modelagem/referencia/01_fs_cliente.sql", []),
+    "ds_pedido_fraude": (4, "trilha/04_tabela_de_treino", "modelagem/referencia/02_ds_pedido_fraude.sql",
                          ["fs_cliente"]),
-    "ds_cliente_mes":   (5, "trilha/05_painel",          "modelagem/gabarito/03_ds_cliente_mes.sql", []),
-    "ds_peso_dia":      (6, "trilha/06_serie_temporal",  "modelagem/gabarito/04_ds_peso_dia.sql", []),
-    "ds_entrega":       (7, "trilha/07_rotulo_por_regra", "modelagem/gabarito/05_ds_entrega.sql", []),
-    "fs_pedido_cesta":  (8, "trilha/08_json_e_arrays", "modelagem/gabarito/06_fs_pedido_cesta.sql", []),
-    "ds_coorte":        (9, "trilha/09_coorte_e_funil", "modelagem/gabarito/07_ds_coorte.sql", []),
-    "ds_metricas_mes":  (10, "trilha/10_camada_de_metricas", "modelagem/gabarito/08_ds_metricas_mes.sql", []),
-    "ds_receita_uf":    (11, "trilha/11_conferencia_ia", "modelagem/gabarito/09_ds_receita_uf.sql", []),
+    "ds_cliente_mes":   (5, "trilha/05_painel",          "modelagem/referencia/03_ds_cliente_mes.sql", []),
+    "ds_peso_dia":      (6, "trilha/06_serie_temporal",  "modelagem/referencia/04_ds_peso_dia.sql", []),
+    "ds_entrega":       (7, "trilha/07_rotulo_por_regra", "modelagem/referencia/05_ds_entrega.sql", []),
+    "fs_pedido_cesta":  (8, "trilha/08_json_e_arrays", "modelagem/referencia/06_fs_pedido_cesta.sql", []),
+    "ds_coorte":        (9, "trilha/09_coorte_e_funil", "modelagem/referencia/07_ds_coorte.sql", []),
+    "ds_metricas_mes":  (10, "trilha/10_camada_de_metricas", "modelagem/referencia/08_ds_metricas_mes.sql", []),
+    "ds_receita_uf":    (11, "trilha/11_conferencia_ia", "modelagem/referencia/09_ds_receita_uf.sql", []),
 }
 
 

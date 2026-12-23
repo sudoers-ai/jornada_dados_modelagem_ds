@@ -83,7 +83,7 @@ saída. O certo é olhar só as entregas **concluídas antes** de o caminhão pa
 
 ## 7.4 Construindo a tabela
 === code
-@gabarito 05_ds_entrega.sql
+@referencia 05_ds_entrega.sql
 === code
 conferir("ds_entrega")
 === md

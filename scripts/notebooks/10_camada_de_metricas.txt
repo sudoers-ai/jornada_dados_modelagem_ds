@@ -42,7 +42,7 @@ série inteira: **receita acumulada** é a receita somada mês a mês, com uma j
 
 ## 10.3 Construindo a tabela
 === code
-@gabarito 08_ds_metricas_mes.sql
+@referencia 08_ds_metricas_mes.sql
 === code
 conferir("ds_metricas_mes")
 === md

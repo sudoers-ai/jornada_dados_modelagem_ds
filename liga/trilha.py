@@ -306,7 +306,7 @@ def etapa_de_tabela(n):
                  "faça antes a etapa %d (%s)." % (contrato.TABELAS[dep][0], roteiro(contrato.TABELAS[dep][0])))
     nota("A conferência de uma tabela só: make conferir t=%s   (no notebook: conferir(\"%s\"))"
          % (tabela, tabela),
-         "🧭 Travou? Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve. Leia o «Se deu errado» da etapa, rode `make conferir t=%s` para ver o que falta e peça ajuda na Recepção da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta." % tabela)
+         "🧭 Travou? A trilha é guiada e o notebook da etapa explica o SQL; os chamados você resolve sozinho. Leia o «Se deu errado» da etapa, rode `make conferir t=%s` para ver o que falta e peça ajuda na Recepção da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta." % tabela)
 
 
 # --------------------------------------------------------------------------

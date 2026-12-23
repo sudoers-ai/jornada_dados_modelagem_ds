@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Confere se a documentacao, os notebooks e os gabaritos dizem a MESMA coisa.
+Confere se a documentacao, os notebooks e o SQL de referencia dizem a MESMA coisa.
 
 Ferramenta de quem MANTEM o repositorio. Roda sem banco e sem Docker:
 
@@ -11,7 +11,7 @@ O que e conferido:
   2. todo `make <alvo>` citado existe no Makefile;
   3. todo `t=<tabela>` citado e uma tabela (ou avaliacao) que existe, e todo
      `e=<etapa>` citado e uma etapa da trilha (0 a 7);
-  4. cada notebook traz, na celula de construcao, o SQL IGUAL ao gabarito;
+  4. cada notebook traz, na celula de construcao, o SQL IGUAL ao de modelagem/referencia/;
   5. os notebooks estao em dia com as fontes em scripts/notebooks/;
   6. os notebooks estao SEM saida: o aluno os recebe limpos, e o
      `make status` usa as celulas rodadas do notebook 01 para marcar a etapa 1.
@@ -94,19 +94,19 @@ for arq, texto in textos():
                     erros.append("%s: `make conferir e=%s`: a trilha vai da etapa 0 a %d"
                                  % (arq, e, len(ETAPAS) - 2))
 
-# 4. o SQL do notebook e o do gabarito -------------------------------------
-n_gab = 0
+# 4. o SQL do notebook e o da referencia -----------------------------------
+n_ref = 0
 for fonte in sorted(arquivos(".txt")):
     if not fonte.startswith(os.path.join("scripts", "notebooks")):
         continue
-    for gab in re.findall(r"^@gabarito (\S+)", ler(fonte), re.M):
+    for ref in re.findall(r"^@referencia (\S+)", ler(fonte), re.M):
         nb = os.path.join("notebooks", os.path.basename(fonte).replace(".txt", ".ipynb"))
         codigo = "\n".join("".join(c["source"]) for c in json.loads(ler(nb))["cells"]
                            if c["cell_type"] == "code")
-        n_gab += 1
-        if normalizar(ler(os.path.join("modelagem", "gabarito", gab))) not in normalizar(codigo):
-            erros.append("%s: o SQL nao e igual a modelagem/gabarito/%s (rode scripts/gerar_notebooks.py)"
-                         % (nb, gab))
+        n_ref += 1
+        if normalizar(ler(os.path.join("modelagem", "referencia", ref))) not in normalizar(codigo):
+            erros.append("%s: o SQL nao e igual a modelagem/referencia/%s (rode scripts/gerar_notebooks.py)"
+                         % (nb, ref))
 
 # 5. notebooks em dia com as fontes ----------------------------------------
 n_nb = 0
@@ -121,7 +121,7 @@ for fonte in sorted(arquivos(".txt")):
     md_fonte = [b.strip() for b in re.split(r"^=== \w+\n", ler(fonte), flags=re.M)[1:]]
     cel = ["".join(c["source"]).strip() for c in json.loads(ler(nb))["cells"]]
     for bloco in md_fonte:
-        if bloco.startswith("@gabarito"):
+        if bloco.startswith("@referencia"):
             continue
         if bloco not in cel:
             erros.append("%s: desatualizado em relacao a %s (rode scripts/gerar_notebooks.py)" % (nb, fonte))
@@ -138,7 +138,7 @@ for nb in sorted(arquivos(".ipynb")):
                      "git checkout %s (ou rode scripts/gerar_notebooks.py)" % (nb, len(rodadas), nb))
 
 # 7. o atalho do gabarito e privado: nem o alvo, nem o script, nem a oferta voltam -----
-# (modelagem/gabarito/ fica: a conferencia monta a referencia a partir dele)
+# (modelagem/referencia/ fica: a conferencia monta a referencia a partir dela)
 for c in ("liga/gabarito.py", "scripts/gabarito.sh"):
     if os.path.exists(os.path.join(RAIZ, c)):
         erros.append("%s: arquivo de gabarito no publico" % c)
@@ -149,10 +149,10 @@ for ext in (".md", ".py", ".sh", ".txt", ".ipynb"):
         if not c.startswith(("tests" + os.sep, "carga" + os.sep)) and "make gabarito" in ler(c):
             erros.append("%s: oferece `make gabarito`" % c)
 
-print("links: %d   comandos make: %d   gabaritos: %d   notebooks: %d" % (n_links, n_make, n_gab, n_nb))
+print("links: %d   comandos make: %d   referências: %d   notebooks: %d" % (n_links, n_make, n_ref, n_nb))
 if erros:
     for e in erros:
         print("%s❌%s %s" % (R, F, e))
     print("%s%d problema(s).%s" % (R, len(erros), F))
     sys.exit(1)
-print("%s✅ Documentação, notebooks e gabaritos consistentes.%s" % (V, F))
+print("%s✅ Documentação, notebooks e referências consistentes.%s" % (V, F))
