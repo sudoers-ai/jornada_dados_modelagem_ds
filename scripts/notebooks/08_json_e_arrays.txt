@@ -60,7 +60,7 @@ quantidade e valor — cabe numa coluna só.
 
 Leia o SQL (os dois `array_agg` e o `jsonb_agg`) e rode:
 === code
-@gabarito 06_fs_pedido_cesta.sql
+@referencia 06_fs_pedido_cesta.sql
 === code
 conferir("fs_pedido_cesta")
 === md

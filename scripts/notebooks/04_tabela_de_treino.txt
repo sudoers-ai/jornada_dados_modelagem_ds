@@ -100,7 +100,7 @@ confirmados** como fraude no momento da compra — um bom desafio para depois.
 
 ## 4.5 Construindo a tabela
 === code
-@gabarito 02_ds_pedido_fraude.sql
+@referencia 02_ds_pedido_fraude.sql
 === md
 ## 4.6 A prova
 === code

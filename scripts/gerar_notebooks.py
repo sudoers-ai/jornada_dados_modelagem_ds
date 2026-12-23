@@ -6,9 +6,9 @@ scripts/notebooks/*.txt. So para quem MANTEM o repositorio.
     docker compose exec jupyter python scripts/gerar_notebooks.py
 
 Formato da fonte: blocos separados por linhas `=== md` e `=== code`.
-Uma celula de codigo com uma unica linha `@gabarito arquivo.sql` vira
-`executar(\"\"\"<conteudo de modelagem/gabarito/arquivo.sql>\"\"\")`: o SQL do
-notebook e o do gabarito sao, literalmente, o mesmo arquivo.
+Uma celula de codigo com uma unica linha `@referencia arquivo.sql` vira
+`executar(\"\"\"<conteudo de modelagem/referencia/arquivo.sql>\"\"\")`: o SQL do
+notebook e o da referencia sao, literalmente, o mesmo arquivo.
 """
 import glob
 import os
@@ -41,9 +41,9 @@ def main():
                 if tipo == "md":
                     nb.cells.append(nbformat.v4.new_markdown_cell(conteudo))
                     continue
-                if conteudo.startswith("@gabarito "):
+                if conteudo.startswith("@referencia "):
                     arquivo = conteudo.split(None, 1)[1].strip()
-                    with open(os.path.join(RAIZ, "modelagem", "gabarito", arquivo), encoding="utf-8") as g:
+                    with open(os.path.join(RAIZ, "modelagem", "referencia", arquivo), encoding="utf-8") as g:
                         conteudo = 'executar("""\n%s\n""")' % g.read().strip()
                 nb.cells.append(nbformat.v4.new_code_cell(conteudo))
         saida = os.path.join(RAIZ, "notebooks", os.path.basename(fonte)[:-4] + ".ipynb")

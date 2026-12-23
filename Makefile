@@ -36,7 +36,7 @@ LIGA_CMD_CONFERIR  := $(NO_JUPYTER) bash carga/conferir_momento.sh
 include liga.mk
 
 .PHONY: guarda-apagar ajuda verificar subir carregar status derruba limpar logs consertar diagnostico \
-        jupyter psql sql conferir progresso avaliar gabarito refazer testar-trilha \
+        jupyter psql sql conferir progresso avaliar refazer testar-trilha \
         cenario dica cenarios testar-cenarios \
         testar-docs testar-sem-solucao testar-com-solucao
 
@@ -120,10 +120,6 @@ avaliar:     ## treina um modelo na tabela e compara notebook x producao (t=lega
 	@bash scripts/esperar.sh
 	@$(NO_JUPYTER) python -m liga.avaliar $(t)
 
-gabarito:    ## aplica a RESPOSTA de uma tabela (make gabarito t=fs_cliente)
-	@test -n "$(t)" || (echo "uso: make gabarito t=<tabela>" && exit 1)
-	@$(NO_JUPYTER) python -m liga.gabarito $(t)
-
 refazer:     ## apaga uma tabela sua para refazer do zero (make refazer t=fs_cliente)
 	@test -n "$(t)" || (echo "uso: make refazer t=<tabela>" && exit 1)
 	@$(NO_JUPYTER) psql -q -c "DROP TABLE IF EXISTS analytics.$(t) CASCADE" && echo "analytics.$(t) apagada."
@@ -172,6 +168,6 @@ testar-sem-solucao: guarda-apagar ## (prova publica) etapas e chamados reprovam 
 testar-com-solucao: subir ## (prova privada) aplica SOLUCOES=<pasta>: solucoes aprovam, erradas reprovam
 	@test -n "$(SOLUCOES)" || { echo "uso: make testar-com-solucao SOLUCOES=<pasta>"; exit 1; }
 	@test -d "$(SOLUCOES)" || { echo "A pasta de soluções não existe: $(SOLUCOES)"; exit 1; }
-	@$(MAKE) --no-print-directory testar-trilha
+	@bash scripts/trilha_privada.sh "$(SOLUCOES)" $(MAKE) --no-print-directory testar-trilha
 	@$(MAKE) --no-print-directory testar-cenarios s=$(SOLUCOES)
 	@$(MAKE) --no-print-directory testar-docs

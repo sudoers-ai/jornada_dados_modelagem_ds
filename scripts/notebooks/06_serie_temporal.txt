@@ -76,7 +76,7 @@ E a média móvel usa `ROWS BETWEEN 7 PRECEDING AND 1 PRECEDING`: os 7 dias **an
 
 ## 6.4 Construindo a tabela
 === code
-@gabarito 04_ds_peso_dia.sql
+@referencia 04_ds_peso_dia.sql
 === code
 conferir("ds_peso_dia")
 === md

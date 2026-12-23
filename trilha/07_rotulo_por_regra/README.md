@@ -111,7 +111,8 @@ passou.)
 | `❌ atrasou` | Nulo para saídas dos últimos 10 dias antes da foto. Nos outros, compare `dt_entrega` com `dt_entrega_prevista` (não use `is_atrasada`) |
 | `❌ taxa_atraso_transportadora` | Só entregas com `dt_entrega` **antes** do `dt_saida` deste caminhão |
 | `❌ particao` | Veja a regra da partição no contrato (`analytics.dbml`) |
-| Travei | `make gabarito t=ds_entrega` |
+
+🧭 **Travou?** A trilha é guiada e o notebook da etapa explica o SQL; os chamados você resolve sozinho. Leia o «Se deu errado» da etapa, rode `make conferir e=7` para ver o que falta e peça ajuda na **Recepção** da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.
 
 ## ✅ Antes de seguir
 

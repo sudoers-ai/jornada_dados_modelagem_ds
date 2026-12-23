@@ -78,7 +78,7 @@ simplesmente sumiria, e a retenção pareceria maior do que é.
 
 ## 9.4 Construindo a tabela
 === code
-@gabarito 07_ds_coorte.sql
+@referencia 07_ds_coorte.sql
 === code
 conferir("ds_coorte")
 === md

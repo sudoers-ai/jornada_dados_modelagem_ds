@@ -67,7 +67,7 @@ entre um número de notebook e um número de produção.
 4. **Dois comandos dizem onde você está.** `make status` mostra o que já foi feito em
    cada etapa e qual é a próxima; `make conferir e=N` confere a etapa `N`, item por item.
    (No notebook, `progresso()` mostra o mesmo avanço em forma de placar.)
-5. **Travou?** Toda tabela tem gabarito: `make gabarito t=<tabela>`.
+5. 🧭 **Travou?** A trilha é guiada e o notebook da etapa explica o SQL; os chamados você resolve sozinho. Leia o «Se deu errado» da etapa, rode `make conferir e=N` para ver o que falta e peça ajuda na **Recepção** da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.
 
 ---
 
@@ -439,8 +439,6 @@ Cada chamado do Júnior e do Pleno entrega uma view no schema `chamados` e o arq
 a cria, `chamados/j1.sql` (no JupyterLab, a pasta `chamados` fica na raiz). Você corrige o
 arquivo, recria a view com `make sql f=chamados/j1.sql` e confere. O problema está
 sempre na consulta: mexer nas tabelas do DW não resolve, e o `make conferir` percebe.
-O `make gabarito` também não fecha chamado.
-
 No 🟢 Júnior, o pedido diz onde olhar (cerca de 1 hora por chamado). No 🟡 Pleno, o pedido
 traz só o sintoma: a causa fica escondida, e o trabalho começa pela investigação (cerca de
 2 horas por chamado). No 🔴 Sênior (cerca de 3 horas por chamado), o pedido diz o que
@@ -558,7 +556,7 @@ Deixe seu like e comentário nos vídeos do YouTube, isso ajuda e incentiva noss
 * [❓ FAQ](./docs/faq.md) — erros comuns e como resolver
 * [⌨️ Comandos](./docs/comandos.md) — todo `make` e o que ele faz
 * [👩‍💻 Perfis](./docs/perfis.md) — cientista de dados, engenheiro de ML, analytics engineer
-* [📐 Os modelos e o contrato](./modelagem/README.md) — os `.dbml`, os diagramas e o gabarito
+* [📐 Os modelos e o contrato](./modelagem/README.md) — os `.dbml` e os diagramas
 * [🏗️ De onde vem o DW](./carga/README.md) — o gerador, o transacional e o ETL
 * [🔗 Integração com os outros repositórios](./integracao/README.md) — **opcional**
 

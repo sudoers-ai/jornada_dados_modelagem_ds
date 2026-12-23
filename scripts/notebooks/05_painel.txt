@@ -82,7 +82,7 @@ Duas decisões de negócio também estão no SQL, e vale lê-las:
 
 ## 5.4 Construindo a tabela
 === code
-@gabarito 03_ds_cliente_mes.sql
+@referencia 03_ds_cliente_mes.sql
 === code
 conferir("ds_cliente_mes")
 === md

@@ -10,7 +10,6 @@ Você vai consultá-la durante a trilha inteira.
 | [`dbml/dw_recebido.dbml`](./dbml/dw_recebido.dbml) | o Data Warehouse que você **recebe**: 7 dimensões e 4 fatos, com a explicação de cada coluna | etapa 1, e sempre que tiver dúvida sobre uma coluna do DW |
 | [`dbml/analytics.dbml`](./dbml/analytics.dbml) | o **contrato** das nove tabelas que você constrói: grão, colunas e a regra de cada uma | etapas 3 a 11. É este arquivo que o `make conferir` lê |
 | [`img/`](./img/) | os dois modelos desenhados como diagrama | para olhar sem abrir o `.dbml` |
-| [`gabarito/`](./gabarito/) | o SQL de referência de cada tabela | só quando travar (`make gabarito t=<tabela>`) |
 
 ## Como ver um `.dbml` como diagrama
 
@@ -42,16 +41,10 @@ Table fs_cliente {
 
 A conferência usa o contrato de três formas: as colunas e os tipos têm que
 existir; a chave (`pk`) não pode se repetir; e o conteúdo é comparado com uma
-**referência** construída a partir do gabarito.
-
-## Sobre o gabarito
+**referência**.
 
 O notebook de cada etapa já traz o SQL da tabela, comentado, para você ler e
 rodar. (A exceção é a etapa 11: lá o notebook traz uma consulta **com um defeito**, feita
-por IA, e você grava a versão corrigida — que é o gabarito.) O gabarito é o mesmo SQL,
-guardado aqui para duas situações:
+por IA, e você grava a versão corrigida.)
 
-* você editou a célula, quebrou a tabela e não sabe voltar: `make gabarito t=<tabela>`;
-* você quer pular uma etapa e precisa da tabela dela (a etapa 4 depende da 3).
-
-Nos desafios, o Júnior pede para concluir a trilha **sem** usar o gabarito.
+🧭 **Travou?** A trilha é guiada e o notebook da etapa explica o SQL; os chamados você resolve sozinho. Leia o «Se deu errado» da etapa, rode `make conferir e=N` para ver o que falta e peça ajuda na **Recepção** da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.

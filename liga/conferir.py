@@ -80,13 +80,13 @@ def _colunas_reais(cur, schema, tabela):
 
 
 def construir_referencia(cur, tabela):
-    """Constroi referencia.<tabela> (e as dependencias) a partir do gabarito, se faltar."""
-    _, _, gabarito, deps = contrato.TABELAS[tabela]
+    """Constroi referencia.<tabela> (e as dependencias) a partir do SQL em modelagem/referencia, se faltar."""
+    _, _, arquivo, deps = contrato.TABELAS[tabela]
     for dep in deps:
         construir_referencia(cur, dep)
     if _colunas_reais(cur, "referencia", tabela):
         return
-    with open(os.path.join(RAIZ, gabarito), encoding="utf-8") as fh:
+    with open(os.path.join(RAIZ, arquivo), encoding="utf-8") as fh:
         texto = fh.read().replace("analytics.", "referencia.")
     cur.execute("CREATE SCHEMA IF NOT EXISTS referencia")
     cur.execute("SET client_min_messages = warning")
@@ -234,7 +234,7 @@ def _final(tabela, etapa, linhas_saida, pend, silencioso):
         if pend:
             print("%s❌ %d pendência(s) em analytics.%s.%s Corrija e confira de novo."
                   % (R, len(pend), tabela, F))
-            print("   %sTravou? `make gabarito t=%s` aplica a resposta pronta.%s" % (C, tabela, F))
+            print("🧭 Travou? A trilha é guiada e o notebook da etapa explica o SQL; os chamados você resolve sozinho. Leia o «Se deu errado» da etapa, rode `make conferir t=%s` para ver o que falta e peça ajuda na Recepção da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta." % tabela)
         else:
             print("%s✅ analytics.%s conferida. Etapa %d concluída!%s" % (V, tabela, etapa, F))
         print()

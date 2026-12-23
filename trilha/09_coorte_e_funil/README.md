@@ -65,7 +65,8 @@ make conferir e=9
 | `❌ linhas` menos que 15 | faltou a **grade**: use um `JOIN` entre as coortes e os meses, não só os meses com recompra |
 | `❌ qtd_ativos` | conte clientes **distintos** da coorte (`count(DISTINCT id_pessoa)`) |
 | `❌ taxa_retencao` | `qtd_ativos / qtd_clientes`; `0` nos meses sem recompra, não nulo |
-| Travei | `make gabarito t=ds_coorte` |
+
+🧭 **Travou?** A trilha é guiada e o notebook da etapa explica o SQL; os chamados você resolve sozinho. Leia o «Se deu errado» da etapa, rode `make conferir e=9` para ver o que falta e peça ajuda na **Recepção** da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.
 
 ## ✅ Antes de seguir
 

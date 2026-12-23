@@ -124,9 +124,10 @@ notebook de novo desde o início: menu **Run → Run All Cells**.
 ### `❌ O banco recusou o comando: ...`
 
 O SQL da célula tem um erro, e o banco diz qual. Se você editou a célula e não
-sabe o que mudou, desfaça com `Ctrl + Z` ou restaure a tabela com
-`make gabarito t=<tabela>`. Para voltar o notebook inteiro ao original:
-`git checkout notebooks/<arquivo>.ipynb`.
+sabe o que mudou, desfaça com `Ctrl + Z`. Para voltar o
+notebook inteiro ao original: `git checkout notebooks/<arquivo>.ipynb`.
+
+🧭 **Travou?** A trilha é guiada e o notebook da etapa explica o SQL; os chamados você resolve sozinho. Leia o «Se deu errado» da etapa, rode `make conferir e=N` para ver o que falta e peça ajuda na **Recepção** da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.
 
 ### `could not connect to server` ou `Connection refused`
 
@@ -140,8 +141,7 @@ ou `make carregar`.
 
 ### `relation "analytics.fs_cliente" does not exist`
 
-A etapa 4 depende da tabela da etapa 3. Faça a etapa 3, ou aplique a resposta
-dela: `make gabarito t=fs_cliente`.
+A etapa 4 depende da tabela da etapa 3. Faça a etapa 3.
 
 ### A célula fica com `[*]` e não termina
 
@@ -201,12 +201,6 @@ dataset.
 Os dados são gerados com **semente fixa** e a foto do DW é sempre a mesma
 (1º de setembro de 2026): todo aluno vê exatamente os mesmos números. Se não
 bater, a tabela está diferente: rode `make conferir t=<tabela>`.
-
-### Apliquei o gabarito e a conferência continua falhando
-
-Rode `make carregar args=--limpar` (apaga tudo e carrega o DW de novo) e
-`make gabarito t=<tabela>` para cada etapa na ordem. Se persistir, mande o
-`make diagnostico` ao instrutor.
 
 ---
 
