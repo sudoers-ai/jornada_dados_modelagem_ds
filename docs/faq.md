@@ -56,7 +56,7 @@ Saia da sessão e entre de novo (ou reinicie). No Windows, abra o Docker Desktop
 
 Confira as três regras do [guia do Windows](./windows.md): comandos no
 terminal do **Ubuntu** (não no PowerShell), Docker Desktop **aberto**, e
-repositório clonado dentro de `~` (não em `/mnt/c`).
+repositório clonado dentro de `~/jornada` (não em `/mnt/c`).
 
 ### `make: command not found`
 
